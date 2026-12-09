@@ -56,6 +56,54 @@ describe("replay", () => {
   });
 });
 
+const countGuiltyNeighbours = (person: number, guilty: number[]): Compiled => {
+  const n = guilty.filter((g) => ((rect.neighbourMask[person]! >>> g) & 1) === 1).length;
+  return compileClue({ kind: "countNeighbours", person, status: "guilty", n }, rect, roster);
+};
+const without = (...unknown: number[]) => everyone.filter((p) => !unknown.includes(p));
+
+describe("replay metrics", () => {
+  it("counts a level-2 step and the one-move steps before the level-1 steps", () => {
+    // Neighbours: 4 = {0,1,5,8,9}, 5 = {0,1,2,4,6,8,9,10}, 6 = {1,2,3,5,7,9,10,11}.
+    // Unknown 0,1,2; the only guilty person is 1. Clues from the start people 4, 5, 6 each
+    // say "1 guilty neighbour", i.e. exactly one guilty among {0,1}, {0,1,2}, {1,2}.
+    // Initially the only consistent assignment is {1}, so 3 provable (not counted).
+    // Step 1: no single clue proves anything; clues 4+5 prove 2 innocent -> level 2.
+    // Step 2: provable now {0,1} (2 entries, not counted); clue 6 alone proves 1 guilty -> level 1.
+    // Step 3: provable {0} (1 entry, counted); clue 4 alone proves 0 innocent -> level 1.
+    const speakers = [4, 5, 6];
+    const clues = new Map(speakers.map((s) => [s, countGuiltyNeighbours(s, [1])]));
+    const r = replay({ size: rect.size, answer: bit(1), start: without(0, 1, 2), clues });
+    expect(r.steps).toEqual([
+      { level: 2, clueIds: ["4", "5"], pos: 2, status: "innocent" },
+      { level: 1, clueIds: ["6"], pos: 1, status: "guilty" },
+      { level: 1, clueIds: ["4"], pos: 0, status: "innocent" },
+    ]);
+    expect(r).toMatchObject({ completed: true });
+    expect(r.metrics).toEqual({ steps: 3, maxLevel: 2, level2Steps: 1, level3Steps: 0, onlyOneMoveSteps: 1 });
+  });
+
+  it("counts one-move steps with knowledge from before each step, and shows start clues from the start", () => {
+    // Unknown 0,1; guilty is 0. Only clue holders: 2 (start person) and 1 (revealed once 1 is marked).
+    // Clue 2: neighbours {1,3,5,6,7} hold 0 guilty -> proves 1 innocent (level 1). It is visible
+    // only because start people's clues count from the start.
+    // Before step 1 provable = {1}: 1 entry, counted. After marking 1, clue 1 (neighbours
+    // {0,2,4,5,6}, 1 guilty) becomes visible and proves 0 guilty (level 1). Before step 2 provable = {0}:
+    // 1 entry, counted. Pre-step counting gives 2; counting after each step would give 1
+    // (after step 1: {0}; after step 2: nothing).
+    const clues = new Map([
+      [2, countGuiltyNeighbours(2, [0])],
+      [1, countGuiltyNeighbours(1, [0])],
+    ]);
+    const r = replay({ size: rect.size, answer: bit(0), start: without(0, 1), clues });
+    expect(r.steps).toEqual([
+      { level: 1, clueIds: ["2"], pos: 1, status: "innocent" },
+      { level: 1, clueIds: ["1"], pos: 0, status: "guilty" },
+    ]);
+    expect(r.metrics).toEqual({ steps: 2, maxLevel: 1, level2Steps: 0, level3Steps: 0, onlyOneMoveSteps: 2 });
+  });
+});
+
 const m = (o: Partial<Metrics>): Metrics => ({
   steps: 0, maxLevel: 1, level2Steps: 0, level3Steps: 0, onlyOneMoveSteps: 0, ...o,
 });
