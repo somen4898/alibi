@@ -96,3 +96,22 @@ describe("soundness property", () => {
     }
   });
 });
+
+describe("invalid positions", () => {
+  const k = { known: bit(1), guilty: 0 };
+  const clues = [compile(nb(0, 1))];
+  it.each([20, -1, 1.5])("isProvable throws RangeError for pos %s", (pos) => {
+    expect(() => isProvable(rect.size, clues, k, pos, "innocent")).toThrow(RangeError);
+    expect(() => isProvable(rect.size, clues, k, pos, "guilty")).toThrow(`invalid position ${pos} (map has 20 positions)`);
+  });
+  it.each([20, -1, 1.5])("counterexample throws RangeError for pos %s", (pos) => {
+    expect(() => counterexample(rect.size, clues, k, pos, "guilty")).toThrow(RangeError);
+    expect(() => counterexample(rect.size, clues, k, pos, "innocent")).toThrow(`invalid position ${pos} (map has 20 positions)`);
+  });
+  it.each([20, -1, 1.5])("Analysis.witness throws RangeError for pos %s", (pos) => {
+    expect(() => analyse(rect.size, [], none).witness(pos, "guilty")).toThrow(RangeError);
+  });
+  it("still accepts the last valid position", () => {
+    expect(isProvable(rect.size, [], none, 19, "guilty")).toBe(false);
+  });
+});

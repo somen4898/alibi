@@ -59,10 +59,16 @@ export function analyse(size: number, clues: Compiled[], k: Knowledge, within?: 
     alwaysGuilty: (and & free) >>> 0,
     alwaysInnocent: (~or & free) >>> 0,
     witness: (pos, status) => {
+      checkPos(size, pos);
       const w = (status === "guilty" ? guiltyWit : innocentWit)[pos];
       return w === undefined || w < 0 ? null : w >>> 0;
     },
   };
+}
+
+function checkPos(size: number, pos: number): void {
+  if (!Number.isInteger(pos) || pos < 0 || pos >= size)
+    throw new RangeError(`invalid position ${pos} (map has ${size} positions)`);
 }
 
 export function provable(an: Analysis): { pos: number; status: Status }[] {
@@ -87,6 +93,7 @@ export function isProvable(
   pos: number,
   status: Status,
 ): boolean | null {
+  checkPos(size, pos);
   if (isKnown(k, pos)) return null;
   const an = analyse(size, clues, k);
   return an.witness(pos, status === "guilty" ? "innocent" : "guilty") === null;
@@ -100,6 +107,7 @@ export function counterexample(
   pos: number,
   status: Status,
 ): number | null {
+  checkPos(size, pos);
   if (isKnown(k, pos)) return null;
   return analyse(size, clues, k).witness(pos, status === "guilty" ? "innocent" : "guilty");
 }
