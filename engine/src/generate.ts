@@ -23,6 +23,8 @@ export type GenerateOptions = {
   names: string[];
   roles: string[];
   maxAttempts?: number;
+  /** Called with the 1-based attempt number before each attempt. */
+  onAttempt?: (n: number) => void;
 };
 
 export class GenerationError extends Error {
@@ -151,6 +153,7 @@ export function generateCase(o: GenerateOptions): CaseFile {
     throw new GenerationError(`need ${o.map.size} names, got ${o.names.length}`);
   const maxAttempts = o.maxAttempts ?? 200;
   for (let i = 0; i < maxAttempts; i++) {
+    o.onAttempt?.(i + 1);
     const c = attempt(o, seeded(`${o.seed}#${i}`));
     if (c) return c;
   }
