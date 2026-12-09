@@ -1,0 +1,129 @@
+import { readFileSync } from "node:fs";
+import fc from "fast-check";
+import { describe, expect, it } from "vitest";
+import { fromJSON, toJSON, verifyCase } from "../src/case.ts";
+import { generateCase } from "../src/generate.ts";
+import type { GenerateOptions } from "../src/generate.ts";
+import { parseMap } from "../src/map.ts";
+import { PLACEHOLDER_NAMES, PLACEHOLDER_ROLES } from "../src/placeholder-cast.ts";
+import type { Label } from "../src/rate.ts";
+
+const load = (name: string) =>
+  parseMap(JSON.parse(readFileSync(new URL(`../maps/${name}.json`, import.meta.url), "utf8")));
+const rect = load("rect-5x4");
+const round = load("round-table-10");
+const TIMEOUT = 60_000;
+
+const options = (map: typeof rect, target: Label, seed = "t"): GenerateOptions => ({
+  id: "2026-12-14",
+  map,
+  target,
+  seed,
+  names: PLACEHOLDER_NAMES,
+  roles: PLACEHOLDER_ROLES,
+});
+
+describe("placeholder cast", () => {
+  it("has 30 distinct names and 6 distinct roles", () => {
+    expect(new Set(PLACEHOLDER_NAMES).size).toBe(30);
+    expect(new Set(PLACEHOLDER_ROLES).size).toBe(6);
+  });
+});
+
+describe("generateCase", () => {
+  for (const map of [rect, round])
+    for (const target of ["Easy", "Medium", "Hard"] as const)
+      it(`generates a verified ${target} case on ${map.id}`, { timeout: TIMEOUT }, () => {
+        const c = generateCase(options(map, target));
+        const v = verifyCase(c, map);
+        expect(v.problems).toEqual([]);
+        expect(v.ok).toBe(true);
+        expect(v.label).toBe(target);
+        expect(c.difficulty.label).toBe(target);
+        expect(c.map).toBe(map.id);
+        expect(c.people.map((p) => p.pos)).toEqual([...Array(map.size).keys()]);
+        expect(new Set(c.people.map((p) => p.name)).size).toBe(map.size);
+        expect(c.start).toHaveLength(1);
+      });
+
+  it("is deterministic for the same options", { timeout: TIMEOUT }, () => {
+    expect(toJSON(generateCase(options(rect, "Medium")))).toBe(toJSON(generateCase(options(rect, "Medium"))));
+  });
+
+  it("gives different cases for different seeds", { timeout: TIMEOUT }, () => {
+    expect(toJSON(generateCase(options(round, "Easy", "a")))).not.toBe(
+      toJSON(generateCase(options(round, "Easy", "b"))),
+    );
+  });
+
+  it("throws GenerationError when no attempt is accepted", () => {
+    expect(() => generateCase({ ...options(round, "Fiendish"), maxAttempts: 1 })).toThrow(
+      expect.objectContaining({ name: "GenerationError" }),
+    );
+  });
+
+  it("every generated rect-5x4 Medium case verifies, over random seeds", { timeout: TIMEOUT }, () => {
+    fc.assert(
+      fc.property(fc.string({ minLength: 1, maxLength: 12 }), (seed) => {
+        const c = generateCase(options(rect, "Medium", seed));
+        const v = verifyCase(c, rect);
+        expect(v.problems).toEqual([]);
+        expect(v.label).toBe("Medium");
+      }),
+      { numRuns: 25 },
+    );
+  });
+});
+
+describe("case JSON", () => {
+  it("round-trips toJSON -> fromJSON -> toJSON identically, with 2-space indent", { timeout: TIMEOUT }, () => {
+    const s = toJSON(generateCase(options(round, "Medium")));
+    expect(toJSON(fromJSON(s))).toBe(s);
+    expect(s.split("\n")[1]).toMatch(/^ {2}"/);
+  });
+
+  it("stores clues keyed by position with text and scope, flavour scope empty", { timeout: TIMEOUT }, () => {
+    const c = generateCase(options(rect, "Easy"));
+    for (const [id, clue] of Object.entries(c.clues)) {
+      expect(Number(id)).toBeGreaterThanOrEqual(0);
+      expect(Number(id)).toBeLessThan(rect.size);
+      expect(clue.text.length).toBeGreaterThan(0);
+      if (clue.kind === "flavour") expect(clue.scope).toEqual([]);
+      else expect(clue.scope.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("verifyCase catches tampering", () => {
+  const base = () => generateCase(options(rect, "Medium"));
+
+  it("a flipped answer bit", { timeout: TIMEOUT }, () => {
+    const c = base();
+    const pos = [...Array(rect.size).keys()].find((p) => !c.start.includes(p))!;
+    const v = verifyCase({ ...c, answer: (c.answer ^ (1 << pos)) >>> 0 }, rect);
+    expect(v.ok).toBe(false);
+    expect(v.problems.length).toBeGreaterThan(0);
+  });
+
+  it("a stored scope that differs from the compiled clue", { timeout: TIMEOUT }, () => {
+    const c = base();
+    const [id, clue] = Object.entries(c.clues).find(([, x]) => x.kind !== "flavour")!;
+    const v = verifyCase({ ...c, clues: { ...c.clues, [id]: { ...clue, scope: clue.scope.slice(1) } } }, rect);
+    expect(v.ok).toBe(false);
+    expect(v.problems.join(" ")).toContain(id);
+  });
+
+  it("a stored label that differs from the recomputed one", { timeout: TIMEOUT }, () => {
+    const c = base();
+    const v = verifyCase({ ...c, difficulty: { ...c.difficulty, label: "Fiendish" } }, rect);
+    expect(v.ok).toBe(false);
+    expect(v.label).toBe("Medium");
+  });
+
+  it("a removed clue that leaves the case unsolvable", { timeout: TIMEOUT }, () => {
+    const c = base();
+    const clues = Object.fromEntries(Object.entries(c.clues).filter(([id]) => !c.start.includes(Number(id))));
+    const v = verifyCase({ ...c, clues }, rect);
+    expect(v.ok).toBe(false);
+  });
+});
