@@ -12,6 +12,10 @@ const names = [
 ];
 const roster: Roster = names.map((name, i) => ({ name, role: i % 2 ? "cook" : "maid" }));
 const render = (c: Clue, seed: string): string => renderClue(c, rect, roster, seeded(seed));
+const NUMBER_WORDS = [
+  "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+  "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+];
 const seeds = Array.from({ length: 50 }, (_, i) => `seed-${i}`);
 
 const samples: { clue: Clue; mentions: string[] }[] = [
@@ -81,21 +85,73 @@ describe("renderClue", () => {
   });
 
   it("agrees grammatically for every n from 0 to 20", () => {
-    const words = [
-      "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-      "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
-    ];
     for (let n = 0; n <= 20; n++)
       for (const status of ["guilty", "innocent"] as const)
         for (const seed of seeds) {
           const text = render({ kind: "countInGroup", group: "edges", status, n }, seed).toLowerCase();
-          const count = n === 0 ? "no" : `exactly ${words[n]}`;
+          const count = n === 0 ? "no" : `exactly ${NUMBER_WORDS[n]}`;
           if (n === 1) {
             expect(text).toContain(`${count} ${status} person`);
             expect(text).not.toMatch(/people|\bare\b/);
           } else {
             expect(text).toContain(`${count} ${status} people`);
             expect(text).not.toMatch(/\bperson\b|\bis\b/);
+          }
+        }
+  });
+
+  it("says between excludes both endpoints in every phrasing", () => {
+    const clue: Clue = { kind: "between", line: "row 1 west to east", from: 0, to: 3, status: "guilty", n: 2 };
+    const texts = new Set(seeds.map((s) => render(clue, s)));
+    expect(texts.size).toBeGreaterThanOrEqual(3);
+    for (const t of texts) expect(t, t).toMatch(/not counting|leaving those two out/);
+  });
+
+  it("never says 'include' for neighbour counts", () => {
+    const clue: Clue = { kind: "countNeighbours", person: 2, status: "guilty", n: 2 };
+    for (const seed of seeds) expect(render(clue, seed)).not.toMatch(/include/i);
+  });
+
+  it("says the person is counted in every memberOfCount phrasing", () => {
+    const clue: Clue = { kind: "memberOfCount", person: 4, group: "row 2", status: "guilty", n: 2 };
+    const texts = new Set(seeds.map((s) => render(clue, s)));
+    expect(texts.size).toBeGreaterThanOrEqual(3);
+    for (const t of texts) expect(t, t).toMatch(/counting Edith|Edith included/);
+  });
+
+  it("pluralises role names", () => {
+    const r: Roster = names.map((name) => ({ name, role: "x" }));
+    const plural = (role: string): string => {
+      const rr = r.map((p, i) => (i === 0 ? { ...p, role } : p));
+      return renderClue({ kind: "countInGroup", group: `role:${role}`, status: "guilty", n: 1 }, rect, rr, seeded("p"));
+    };
+    expect(plural("witch")).toContain("the witches");
+    expect(plural("lady")).toContain("the ladies");
+    expect(plural("cook")).toContain("the cooks");
+    expect(plural("boss")).toContain("the bosses");
+    expect(plural("fox")).toContain("the foxes");
+    expect(plural("day")).toContain("the days");
+  });
+
+  it("agrees grammatically for every n on neighbour, member and between clues", () => {
+    for (let n = 0; n <= 20; n++)
+      for (const status of ["guilty", "innocent"] as const)
+        for (const seed of seeds) {
+          const clues: Clue[] = [
+            { kind: "countNeighbours", person: 2, status, n },
+            { kind: "memberOfCount", person: 4, group: "row 2", status, n },
+            { kind: "between", line: "row 1 west to east", from: 0, to: 3, status, n },
+          ];
+          for (const c of clues) {
+            const text = render(c, seed).toLowerCase();
+            const count = n === 0 ? "no" : `exactly ${NUMBER_WORDS[n]}`;
+            if (n === 1) {
+              expect(text, text).toContain(`${count} ${status} person`);
+              expect(text, text).not.toMatch(/people|\bare\b/);
+            } else {
+              expect(text, text).toContain(`${count} ${status} people`);
+              expect(text, text).not.toMatch(/\bperson\b|people is\b/);
+            }
           }
         }
   });

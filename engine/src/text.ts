@@ -13,12 +13,12 @@ export const TEMPLATES = {
     "{person} has {n} {status} among their neighbours.",
     "Look at {person}'s neighbours: {n} {status} {is} there.",
     "Among the neighbours of {person}, {n} {status} {is} to be found.",
-    "{person}'s neighbours include {n} {status}.",
+    "{person}'s neighbours contain {n} {status}.",
   ],
   memberOfCount: [
-    "{person} is {adj}, and across {group} there {is} {n} {status} in total.",
-    "{person} belongs to {group} and is {adj}; in all, {n} {status} {is} in that group.",
-    "{person} is {adj}. Look at {group}, which {person} is part of, and you will find {n} {status}.",
+    "{person} is {adj}, and across {group} there {is} {n} {status} in total, counting {person}.",
+    "{person} belongs to {group} and is {adj}; in all, {n} {status} {is} in that group, {person} included.",
+    "{person} is {adj}. Look at {group}, which {person} is part of, and you will find {n} {status}, counting {person}.",
   ],
   compareGroups: {
     more: [
@@ -43,9 +43,9 @@ export const TEMPLATES = {
     "Count the {people} in {group} and the total is {parity}, not {notParity}.",
   ],
   between: [
-    "Between {person} and {other} along {group}, there {is} {n} {status}.",
-    "Looking along {group}, {n} {status} {is} in between {person} and {other}.",
-    "Along {group}, {person} and {other} have {n} {status} between them.",
+    "Between {person} and {other} along {group}, not counting either of them, there {is} {n} {status}.",
+    "Looking along {group}, {n} {status} {is} in between {person} and {other}, leaving those two out.",
+    "Along {group}, {person} and {other} have {n} {status} between them, not counting the two of them.",
   ],
 } as const;
 
@@ -60,8 +60,11 @@ const numberWord = (n: number): string => NUMBER_WORDS[n] ?? `exactly ${n}`;
 
 const personName = (roster: Roster, i: number): string => roster[i]?.name ?? `position ${i}`;
 
+const pluralise = (word: string): string =>
+  /(s|x|z|ch|sh)$/.test(word) ? `${word}es` : /[^aeiou]y$/.test(word) ? `${word.slice(0, -1)}ies` : `${word}s`;
+
 function groupName(roster: Roster, id: string): string {
-  if (id.startsWith("role:")) return `the ${id.slice("role:".length)}s`;
+  if (id.startsWith("role:")) return `the ${pluralise(id.slice("role:".length))}`;
   if (id.startsWith("neighbours:")) return `${personName(roster, Number(id.slice("neighbours:".length)))}'s neighbours`;
   return id;
 }
