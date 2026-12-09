@@ -38,9 +38,9 @@ export function resolveGroup(map: MapDef, roster: Roster, id: string): number {
     return maskOf(members);
   }
   if (id.startsWith("neighbours:")) {
-    const i = Number(id.slice("neighbours:".length));
-    checkPerson(map, i);
-    return map.neighbourMask[i]!;
+    const rest = id.slice("neighbours:".length);
+    if (!/^\d+$/.test(rest) || Number(rest) >= map.size) throw new ClueError(`unknown group "${id}"`);
+    return map.neighbourMask[Number(rest)]!;
   }
   const mask = Object.hasOwn(map.groups, id) ? map.groups[id] : undefined;
   if (mask === undefined) throw new ClueError(`unknown group "${id}"`);

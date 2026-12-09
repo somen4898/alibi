@@ -132,6 +132,16 @@ describe("bad references", () => {
     expect(() => resolveGroup(rect, rectRoster, "role:butler")).toThrow(/butler/);
     expect(() => resolveGroup(rect, rectRoster, "neighbours:99")).toThrow(/99/);
   });
+  it.each(["neighbours:", "neighbours: 2", "neighbours:0x2", "neighbours:1e0", "neighbours:20", "neighbours:-1"])(
+    "rejects malformed or out-of-range neighbours id %j",
+    (id) => {
+      expect(() => resolveGroup(rect, rectRoster, id)).toThrow(ClueError);
+      expect(() => resolveGroup(rect, rectRoster, id)).toThrow(`unknown group "${id}"`);
+    },
+  );
+  it("accepts the last valid neighbours index", () => {
+    expect(resolveGroup(rect, rectRoster, "neighbours:19")).toBe(rect.neighbourMask[19]);
+  });
   it("resolves role and neighbours", () => {
     expect(resolveGroup(rect, rectRoster, "neighbours:0")).toBe(rect.neighbourMask[0]);
     expect(resolveGroup(rect, rectRoster, "role:maid")).toBe(maskOf([...Array(10).keys()].map((i) => i * 2)));
