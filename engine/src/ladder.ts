@@ -24,7 +24,13 @@ function firstProof(
   return proofs[0] ?? null;
 }
 
-export function easiestStep(size: number, visible: VisibleClue[], k: Knowledge): Step | null {
+/** Returns `null` rather than searching above `maxLevel` (level 3 enumerates every unknown). */
+export function easiestStep(
+  size: number,
+  visible: VisibleClue[],
+  k: Knowledge,
+  maxLevel: 1 | 2 | 3 = 3,
+): Step | null {
   const clues = [...visible].sort(byId);
   const found = (level: 1 | 2 | 3, used: VisibleClue[], p: { pos: number; status: Status } | null): Step | null =>
     p === null ? null : { level, clueIds: used.map((c) => c.id), ...p };
@@ -33,6 +39,7 @@ export function easiestStep(size: number, visible: VisibleClue[], k: Knowledge):
     const s = found(1, [c], firstProof(size, [c], k, c.compiled.scope));
     if (s) return s;
   }
+  if (maxLevel === 1) return null;
   for (let i = 0; i < clues.length; i++) {
     for (let j = i + 1; j < clues.length; j++) {
       const pair = [clues[i]!, clues[j]!];
@@ -41,6 +48,7 @@ export function easiestStep(size: number, visible: VisibleClue[], k: Knowledge):
       if (s) return s;
     }
   }
+  if (maxLevel === 2) return null;
   return found(3, clues, firstProof(size, clues, k));
 }
 

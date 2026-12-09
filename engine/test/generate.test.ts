@@ -2,10 +2,12 @@ import { readFileSync } from "node:fs";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { fromJSON, toJSON, verifyCase } from "../src/case.ts";
+import { compileClue } from "../src/clue.ts";
 import { generateCase } from "../src/generate.ts";
 import type { GenerateOptions } from "../src/generate.ts";
 import { parseMap } from "../src/map.ts";
 import { PLACEHOLDER_NAMES, PLACEHOLDER_ROLES } from "../src/placeholder-cast.ts";
+import { replay } from "../src/rate.ts";
 import type { Label } from "../src/rate.ts";
 
 const load = (name: string) =>
@@ -126,4 +128,46 @@ describe("verifyCase catches tampering", () => {
     const v = verifyCase({ ...c, clues }, rect);
     expect(v.ok).toBe(false);
   });
+});
+
+// Independent oracle: plain loops over all 2^10 assignments, no analyse or forEachSubmask.
+describe("fairness oracle (brute force on round-table-10)", () => {
+  const ALL = 1 << round.size;
+  const consistent = (tests: ((a: number) => boolean)[], known: number, answer: number): number[] => {
+    const out: number[] = [];
+    for (let a = 0; a < ALL; a++) {
+      if (((a ^ answer) & known) !== 0) continue;
+      if (tests.every((t) => t(a))) out.push(a);
+    }
+    return out;
+  };
+
+  for (const seed of ["t", "a", "b", "oracle"])
+    for (const target of ["Easy", "Medium", "Hard"] as const)
+      it(`${target} seed "${seed}": exactly one solution and every replay step is forced`, () => {
+        const c = generateCase(options(round, target, seed));
+        const roster = c.people.map((p) => ({ name: p.name, role: p.role }));
+        const logic = new Map(
+          Object.entries(c.clues)
+            .filter(([, x]) => x.kind !== "flavour")
+            .map(([id, x]) => [Number(id), compileClue(x, round, roster)]),
+        );
+        const startMask = c.start.reduce((m, p) => m | (1 << p), 0);
+
+        expect(consistent([...logic.values()].map((x) => x.test), startMask, c.answer)).toEqual([c.answer]);
+
+        let known = startMask;
+        const visible = new Set(c.start.filter((p) => logic.has(p)));
+        const { steps, completed } = replay({ size: round.size, answer: c.answer, start: c.start, clues: logic });
+        expect(completed).toBe(true);
+        for (const s of steps) {
+          const tests = [...visible].map((p) => logic.get(p)!.test);
+          const want = s.status === "guilty" ? 1 : 0;
+          for (const a of consistent(tests, known, c.answer)) expect((a >> s.pos) & 1).toBe(want);
+          expect((c.answer >> s.pos) & 1).toBe(want);
+          known |= 1 << s.pos;
+          if (logic.has(s.pos)) visible.add(s.pos);
+        }
+        expect(known).toBe(ALL - 1);
+      });
 });

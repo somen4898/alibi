@@ -60,6 +60,20 @@ describe("easiestStep", () => {
     expect(step).toMatchObject({ level: 1, pos: 2, status: "innocent" });
   });
 
+  it("maxLevel caps the search: null when the easiest step needs a higher level", () => {
+    const k2 = marked(9, 12, 13);
+    const level2 = [nb(8, 1), nb(0, 2)];
+    expect(easiestStep(rect.size, level2, k2, 1)).toBeNull();
+    expect(easiestStep(rect.size, level2, k2, 2)).toEqual(easiestStep(rect.size, level2, k2));
+    expect(easiestStep(rect.size, level2, k2, 2)).toMatchObject({ level: 2, pos: 1, status: "guilty" });
+
+    const k3 = all([0, 1, 4, 5, 8]);
+    const level3 = [nb(0, 1), nb(1, 1), nb(4, 1)];
+    expect(easiestStep(rect.size, level3, k3, 2)).toBeNull();
+    expect(easiestStep(rect.size, level3, k3, 3)).toMatchObject({ level: 3, pos: 0, status: "innocent" });
+    expect(easiestStep(rect.size, [nb(1, 0)], marked(), 1)).toMatchObject({ level: 1, pos: 0 });
+  });
+
   it("takes under 200 ms with 8 visible clues", () => {
     const visible = [0, 3, 6, 9, 10, 13, 16, 19].map((p) => nb(p, 1));
     const t0 = performance.now();

@@ -7,7 +7,7 @@ import type { Knowledge } from "./check.ts";
 import { compileClue } from "./clue.ts";
 import type { Clue, Compiled, Roster } from "./clue.ts";
 import { easiestStep } from "./ladder.ts";
-import type { Step, VisibleClue } from "./ladder.ts";
+import type { VisibleClue } from "./ladder.ts";
 import type { MapDef } from "./map.ts";
 import { rate, replay } from "./rate.ts";
 import type { Label } from "./rate.ts";
@@ -52,29 +52,6 @@ const FLAVOUR = [
 const hasProof = (size: number, clues: Compiled[], k: Knowledge, within?: number): boolean =>
   provable(analyse(size, clues, k, within)).length > 0;
 
-/** `easiestStep`, but never searching above `max` (level 3 enumerates every unknown). */
-function stepUpTo(size: number, visible: VisibleClue[], k: Knowledge, max: Level): Step | null {
-  if (max === 3) return easiestStep(size, visible, k);
-  const clues = [...visible].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  const first = (level: Level, used: VisibleClue[], within: number): Step | null => {
-    const p = provable(analyse(size, used.map((c) => c.compiled), k, within))[0];
-    return p ? { level, clueIds: used.map((c) => c.id), ...p } : null;
-  };
-  for (const c of clues) {
-    const s = first(1, [c], c.compiled.scope);
-    if (s) return s;
-  }
-  if (max === 1) return null;
-  for (let i = 0; i < clues.length; i++)
-    for (let j = i + 1; j < clues.length; j++) {
-      const a = clues[i]!;
-      const b = clues[j]!;
-      const s = first(2, [a, b], (a.compiled.scope | b.compiled.scope) >>> 0);
-      if (s) return s;
-    }
-  return null;
-}
-
 /** Lowest level at which `cand` (with the visible clues) proves something new, up to `max`. */
 function newLevel(size: number, visible: VisibleClue[], cand: Compiled, k: Knowledge, max: Level): Level | null {
   if (hasProof(size, [cand], k, cand.scope)) return 1;
@@ -107,7 +84,7 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
   let known = bit(start);
   while (known !== full) {
     const k = { known, guilty: (answer & known) >>> 0 };
-    const step = stepUpTo(size, visible, k, max);
+    const step = easiestStep(size, visible, k, max);
     if (step) {
       known = (known | bit(step.pos)) >>> 0;
       continue;
