@@ -1,0 +1,17 @@
+{
+  "name": "alibi-engine",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "alibi": "node cli/alibi.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26",
+    "fast-check": "4.11.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
