@@ -2,6 +2,7 @@ import rect from "../maps/rect-5x4.json" with { type: "json" };
 import { bit } from "../src/bits.ts";
 import { analyse } from "../src/check.ts";
 import { compileClue } from "../src/clue.ts";
+import { easiestStep } from "../src/ladder.ts";
 import type { Clue, Compiled, Roster } from "../src/clue.ts";
 import { parseMap } from "../src/map.ts";
 
@@ -34,6 +35,8 @@ const clues: Compiled[] = [
   fit((n) => ({ kind: "between", line: "column B north to south", from: 1, to: 17, status: "guilty", n })),
   compileClue({ kind: "compareGroups", a: "row 2", b: "row 5", status: "guilty", relation: "same" }, map, roster),
   fit((n) => ({ kind: "memberOfCount", person: 6, group: "row 2", status: "guilty", n })),
+  fit((n) => ({ kind: "countInGroup", group: "column A", status: "guilty", n })),
+  fit((n) => ({ kind: "countNeighbours", person: 14, status: "guilty", n })),
 ];
 for (const c of clues) if (!c.test(answer)) throw new Error("bench clue is false for the answer");
 
@@ -50,8 +53,22 @@ const time = (scenario: string, used: Compiled[]): { scenario: string; medianMs:
   return { scenario, medianMs: median(samples) };
 };
 
+const timeHint = (scenario: string, used: Compiled[]): { scenario: string; medianMs: number } => {
+  const visible = used.map((compiled, i) => ({ id: String(i), compiled }));
+  const run = () => easiestStep(map.size, visible, { known, guilty: 0 });
+  run(); // warm-up
+  const samples: number[] = [];
+  for (let i = 0; i < 20; i++) {
+    const t0 = performance.now();
+    run();
+    samples.push(performance.now() - t0);
+  }
+  return { scenario, medianMs: median(samples) };
+};
+
 window.__results = [
   time("1 clue", clues.slice(0, 1)),
   time("3 clues", clues.slice(0, 3)),
   time("6 clues", clues.slice(0, 6)),
+  timeHint("hint, 8 clues", clues),
 ];

@@ -17,3 +17,18 @@ Run `npm run bench` in `engine/`. Gate: every median <= 50 ms.
 Result: PASS (all <= 50 ms).
 
 Real-phone confirmation is pending (the user runs it).
+
+## Task 5: hint scenario added (gate: "hint, 8 clues" <= 200 ms; analyse scenarios still <= 50 ms)
+
+- Date: 2026-12-09, same machine, tooling and throttle (6x) as above
+- "hint, 8 clues": median of 20 `easiestStep` calls after one warm-up, rect-5x4, 8 visible clues all true for the fixed answer, only position 0 known
+- The bench also now fails closed: exactly 4 scenarios, every median finite, otherwise exit non-zero
+
+| Scenario | Median (ms) |
+| --- | --- |
+| 1 clue | 19.7 |
+| 3 clues | 29.6 |
+| 6 clues | 30 |
+| hint, 8 clues | 0.6 |
+
+Result: PASS (exit 0). Note: with these clues `easiestStep` returns at level 1 or 2, so this median does not exercise the level-3 full enumeration (that costs about the "6 clues" row, ~30 ms).

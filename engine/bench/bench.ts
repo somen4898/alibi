@@ -2,6 +2,10 @@ import { build } from "esbuild";
 import { chromium } from "playwright";
 
 const LIMIT_MS = 50;
+const HINT_SCENARIO = "hint, 8 clues";
+const HINT_LIMIT_MS = 200;
+const EXPECTED_SCENARIOS = 4;
+const limitFor = (scenario: string): number => (scenario === HINT_SCENARIO ? HINT_LIMIT_MS : LIMIT_MS);
 const RATE = 6;
 
 const out = await build({
@@ -26,12 +30,19 @@ try {
   await page.waitForFunction(() => window.__results !== undefined, undefined, { timeout: 120_000 });
   const results = await page.evaluate(() => window.__results!);
   console.table(results.map((r) => ({ scenario: r.scenario, "median ms": Number(r.medianMs.toFixed(2)) })));
-  const slow = results.filter((r) => r.medianMs > LIMIT_MS);
-  if (slow.length > 0) {
-    console.error(`FAIL: ${slow.map((r) => r.scenario).join(", ")} over ${LIMIT_MS} ms at ${RATE}x throttle`);
+  const malformed =
+    results.length !== EXPECTED_SCENARIOS ||
+    !results.some((r) => r.scenario === HINT_SCENARIO) ||
+    results.some((r) => !Number.isFinite(r.medianMs));
+  const slow = results.filter((r) => !(r.medianMs <= limitFor(r.scenario)));
+  if (malformed) {
+    console.error(`FAIL: expected ${EXPECTED_SCENARIOS} scenarios with finite medians, got ${JSON.stringify(results)}`);
+    process.exitCode = 1;
+  } else if (slow.length > 0) {
+    console.error(`FAIL: ${slow.map((r) => `${r.scenario} (limit ${limitFor(r.scenario)} ms)`).join(", ")} over limit at ${RATE}x throttle`);
     process.exitCode = 1;
   } else {
-    console.log(`PASS: all medians <= ${LIMIT_MS} ms at ${RATE}x throttle`);
+    console.log(`PASS: analyse medians <= ${LIMIT_MS} ms, ${HINT_SCENARIO} <= ${HINT_LIMIT_MS} ms at ${RATE}x throttle`);
   }
 } finally {
   await browser.close();
