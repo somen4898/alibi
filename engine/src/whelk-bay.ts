@@ -94,6 +94,10 @@ const MAP_WORDS: readonly string[] = [
   // pier-14
   "pavilion", "bandstand", "arcade", "kiosks", "middle", "far", "shady-side", "sunny-side",
   "pier-head", "pitches", "shady", "side", "turnstile", "sunny",
+  // harbour-15
+  "lighthouse", "lifeboat station", "north-quay", "boats", "south-quay", "harbour-wall",
+  "buoys", "harbour", "mouth", "fishing", "quay", "lifeboat", "station", "punt", "run",
+  "north", "south",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
