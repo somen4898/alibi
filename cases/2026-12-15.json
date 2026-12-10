@@ -1,221 +1,97 @@
 {
-  "answer": 933174,
+  "answer": 387,
   "clues": {
-    "1": {
-      "group": "neighbours:0",
-      "kind": "countInGroup",
-      "n": 0,
+    "0": {
+      "a": "neighbours:0",
+      "b": "neighbours:6",
+      "kind": "compareGroups",
+      "relation": "fewer",
       "scope": [
         1,
+        7
+      ],
+      "status": "guilty",
+      "text": "There are fewer fiddlers among my neighbours than among Ursula's neighbours."
+    },
+    "2": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Have you tried the whelks? You should. Once."
+    },
+    "3": {
+      "a": "neighbours:2",
+      "b": "cafe-end",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        1,
+        3,
         4,
-        5
+        5,
+        7,
+        9
       ],
       "status": "innocent",
-      "text": "No innocent people are to be found in Bea's neighbours."
+      "text": "Tilly's neighbours have fewer honest people than the huts by the café."
     },
     "4": {
-      "a": "neighbours:4",
-      "b": "column C",
+      "a": "role:fortune-teller",
+      "b": "neighbours:3",
       "kind": "compareGroups",
       "relation": "same",
+      "scope": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "status": "innocent",
+      "text": "Count the honest people in the fortune tellers, then in Harriet's neighbours: it's a tie."
+    },
+    "5": {
+      "group": "front",
+      "kind": "memberOfCount",
+      "n": 2,
+      "person": 0,
       "scope": [
         0,
         1,
         2,
-        5,
-        6,
-        8,
-        9,
-        10,
-        14,
-        18
+        3,
+        4,
+        5
       ],
       "status": "guilty",
-      "text": "Vic's neighbours and column C hold the same number of guilty people."
-    },
-    "5": {
-      "a": "role:cook",
-      "b": "row 5",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        1,
-        3,
-        5,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Count the innocent people in the cooks and in row 5; the count is higher in the cooks."
+      "text": "Kai is one of exactly two fiddlers among the front-row huts."
     },
     "6": {
       "kind": "flavour",
       "scope": [],
-      "text": "I have never liked that grandfather clock."
+      "text": "If it's windy enough for a windbreak, it's windy enough to go home."
     },
     "7": {
-      "a": "corners",
-      "b": "row 1",
+      "a": "neighbours:4",
+      "b": "neighbours:3",
       "kind": "compareGroups",
-      "relation": "more",
+      "relation": "fewer",
       "scope": [
-        0,
-        1,
         2,
         3,
-        16,
-        19
+        4,
+        5,
+        8,
+        9
       ],
-      "status": "innocent",
-      "text": "There are more innocent people among corners than among row 1."
+      "status": "guilty",
+      "text": "More fiddlers among Harriet's neighbours than among Ned's neighbours."
     },
     "8": {
-      "a": "column C",
-      "b": "neighbours:1",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        0,
-        2,
-        4,
-        5,
-        6,
-        10,
-        14,
-        18
-      ],
-      "status": "guilty",
-      "text": "Column C and Lena's neighbours hold the same number of guilty people."
-    },
-    "9": {
       "kind": "flavour",
       "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "10": {
-      "a": "neighbours:10",
-      "b": "neighbours:13",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "status": "innocent",
-      "text": "Among Yusuf's neighbours you will find fewer innocent people than among Ada's neighbours."
-    },
-    "11": {
-      "group": "neighbours:9",
-      "kind": "memberOfCount",
-      "n": 6,
-      "person": 12,
-      "scope": [
-        4,
-        5,
-        6,
-        8,
-        10,
-        12,
-        13,
-        14
-      ],
-      "status": "guilty",
-      "text": "Uma is guilty, and across Tilly's neighbours there are exactly six guilty people in total, counting Uma."
-    },
-    "12": {
-      "group": "role:cook",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 16,
-      "scope": [
-        1,
-        3,
-        5,
-        16,
-        19
-      ],
-      "status": "innocent",
-      "text": "Moses is innocent, and across the cooks there are exactly two innocent people in total, counting Moses."
-    },
-    "13": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "14": {
-      "group": "neighbours:13",
-      "kind": "memberOfCount",
-      "n": 5,
-      "person": 18,
-      "scope": [
-        8,
-        9,
-        10,
-        12,
-        14,
-        16,
-        17,
-        18
-      ],
-      "status": "guilty",
-      "text": "Gwen is guilty. Look at Yusuf's neighbours, which Gwen is part of, and you will find exactly five guilty people, counting Gwen."
-    },
-    "16": {
-      "group": "row 4",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 14,
-      "scope": [
-        12,
-        13,
-        14,
-        15
-      ],
-      "status": "innocent",
-      "text": "Arlo belongs to row 4 and is innocent; in all, exactly two innocent people are in that group, Arlo included."
-    },
-    "18": {
-      "group": "edges",
-      "kind": "memberOfCount",
-      "n": 5,
-      "person": 7,
-      "scope": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        7,
-        8,
-        11,
-        12,
-        15,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Zara is innocent. Look at edges, which Zara is part of, and you will find exactly five innocent people, counting Zara."
-    },
-    "19": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
+      "text": "My sandcastle had a moat, a drawbridge and planning permission."
     }
   },
   "difficulty": {
@@ -224,116 +100,66 @@
       "level2Steps": 3,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 7,
-      "steps": 19
+      "onlyOneMoveSteps": 4,
+      "steps": 9
     }
   },
   "id": "2026-12-15",
-  "map": "rect-5x4",
+  "map": "beach-huts-10",
   "people": [
     {
-      "name": "Bea",
+      "name": "Kai",
       "pos": 0,
-      "role": "maid"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Lena",
+      "name": "Flo",
       "pos": 1,
-      "role": "cook"
-    },
-    {
-      "name": "Dora",
-      "pos": 2,
-      "role": "maid"
-    },
-    {
-      "name": "Priya",
-      "pos": 3,
-      "role": "cook"
-    },
-    {
-      "name": "Vic",
-      "pos": 4,
-      "role": "clerk"
-    },
-    {
-      "name": "Quinn",
-      "pos": 5,
-      "role": "cook"
-    },
-    {
-      "name": "Cleo",
-      "pos": 6,
-      "role": "clerk"
-    },
-    {
-      "name": "Zara",
-      "pos": 7,
-      "role": "driver"
-    },
-    {
-      "name": "Hugo",
-      "pos": 8,
-      "role": "driver"
+      "role": "fortune-teller"
     },
     {
       "name": "Tilly",
+      "pos": 2,
+      "role": "deckchair-attendant"
+    },
+    {
+      "name": "Harriet",
+      "pos": 3,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Ned",
+      "pos": 4,
+      "role": "deckchair-attendant"
+    },
+    {
+      "name": "Asha",
+      "pos": 5,
+      "role": "deckchair-attendant"
+    },
+    {
+      "name": "Ursula",
+      "pos": 6,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Jas",
+      "pos": 7,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Maeve",
+      "pos": 8,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Aled",
       "pos": 9,
-      "role": "maid"
-    },
-    {
-      "name": "Ada",
-      "pos": 10,
-      "role": "maid"
-    },
-    {
-      "name": "Dev",
-      "pos": 11,
-      "role": "driver"
-    },
-    {
-      "name": "Uma",
-      "pos": 12,
-      "role": "clerk"
-    },
-    {
-      "name": "Yusuf",
-      "pos": 13,
-      "role": "driver"
-    },
-    {
-      "name": "Arlo",
-      "pos": 14,
-      "role": "driver"
-    },
-    {
-      "name": "Wren",
-      "pos": 15,
-      "role": "maid"
-    },
-    {
-      "name": "Moses",
-      "pos": 16,
-      "role": "cook"
-    },
-    {
-      "name": "Edith",
-      "pos": 17,
-      "role": "clerk"
-    },
-    {
-      "name": "Gwen",
-      "pos": 18,
-      "role": "clerk"
-    },
-    {
-      "name": "Iris",
-      "pos": 19,
-      "role": "cook"
+      "role": "deckchair-attendant"
     }
   ],
   "start": [
-    11
+    5
   ],
   "version": 1
 }

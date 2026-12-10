@@ -7,7 +7,7 @@ import { ClueError } from "../src/clue.ts";
 import type { Clue } from "../src/clue.ts";
 import { generateCase } from "../src/generate.ts";
 import { parseMap } from "../src/map.ts";
-import { NAMES, ROLES } from "../src/whelk-bay.ts";
+import { FLAVOUR, NAMES, ROLES } from "../src/whelk-bay.ts";
 
 const map = parseMap(
   JSON.parse(readFileSync(new URL("../maps/round-table-10.json", import.meta.url), "utf8")),
@@ -19,6 +19,7 @@ const c = generateCase({
   seed: "t",
   names: NAMES,
   roles: ROLES.map((r) => r.id),
+  flavour: FLAVOUR,
 });
 const logicIds = Object.keys(c.clues)
   .filter((id) => c.clues[id]!.kind !== "flavour")

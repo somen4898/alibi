@@ -85,3 +85,27 @@ describe("usage errors", () => {
     expect(run("check-map").code).toBe(2);
   });
 });
+
+describe("accept-map", () => {
+  it("accepts a map that reaches every weekday target", () => {
+    const r = run("accept-map", "maps/beach-huts-10.json", "--weekday", "Mon");
+    const lines = r.out.trim().split("\n");
+    expect(r.code).toBe(0);
+    expect(lines).toHaveLength(9);
+    expect(lines[0]).toMatch(/^2026-12-14 Easy \d+ \d+ms$/);
+    expect(lines[8]).toMatch(/^accepted [78]\/8, slowest \d+ms$/);
+  }, 300_000);
+
+  it("rejects a map too small for the target", () => {
+    const r = run("accept-map", "maps/tutorial-6.json", "--weekday", "Sun");
+    const lines = r.out.trim().split("\n");
+    expect(r.code).toBe(1);
+    expect(lines.at(-1)).toMatch(/^rejected \d\/8/);
+    expect(lines.some((l) => l.includes("FAIL"))).toBe(true);
+  }, 300_000);
+
+  it("bad weekday exits 2", () => {
+    expect(run("accept-map", "maps/beach-huts-10.json", "--weekday", "Funday").code).toBe(2);
+    expect(run("accept-map", "maps/beach-huts-10.json").code).toBe(2);
+  });
+});

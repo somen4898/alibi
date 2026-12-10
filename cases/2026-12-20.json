@@ -1,356 +1,163 @@
 {
-  "answer": 378452,
+  "answer": 161,
   "clues": {
-    "0": {
+    "1": {
       "kind": "flavour",
       "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
+      "text": "I've had grit in my shoes since Easter."
     },
-    "1": {
-      "group": "neighbours:3",
-      "kind": "countInGroup",
-      "n": 1,
+    "2": {
+      "a": "slipway-end",
+      "b": "neighbours:2",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
-        2,
+        0,
+        1,
+        3,
         6,
         7
       ],
-      "status": "innocent",
-      "text": "There is exactly one innocent person among Xena's neighbours."
+      "status": "guilty",
+      "text": "Just as many fiddlers among the huts by the slipway as among my neighbours."
     },
-    "2": {
-      "a": "role:cook",
+    "3": {
+      "group": "striped",
+      "kind": "memberOfCount",
+      "n": 2,
+      "person": 7,
+      "scope": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "status": "guilty",
+      "text": "Among the striped huts there are exactly two fiddlers, and Archie is one of them."
+    },
+    "4": {
+      "a": "neighbours:1",
+      "b": "role:donkey-handler",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "status": "innocent",
+      "text": "Ruby's neighbours have fewer honest people than the donkey handlers."
+    },
+    "5": {
+      "a": "cafe-end",
       "b": "neighbours:1",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
         0,
         2,
-        3,
         4,
         5,
         6,
-        8,
-        14,
-        16,
-        18
-      ],
-      "status": "innocent",
-      "text": "There are just as many innocent people among the cooks as among Tilly's neighbours."
-    },
-    "3": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "4": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I only came for the soup."
-    },
-    "5": {
-      "a": "column A",
-      "b": "neighbours:7",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        0,
-        2,
-        3,
-        4,
-        6,
-        8,
-        10,
-        11,
-        12,
-        16
-      ],
-      "status": "innocent",
-      "text": "Among Priya's neighbours you will find fewer innocent people than among column A."
-    },
-    "6": {
-      "a": "row 1",
-      "b": "neighbours:4",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        8,
         9
       ],
-      "status": "innocent",
-      "text": "Among Owen's neighbours you will find more innocent people than among row 1."
+      "status": "guilty",
+      "text": "Just as many fiddlers among the huts by the café as among Ruby's neighbours."
     },
     "7": {
-      "a": "neighbours:12",
-      "b": "row 5",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        8,
-        9,
-        13,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Count the innocent people in Arlo's neighbours and in row 5; the count is higher in Arlo's neighbours."
-    },
-    "8": {
-      "group": "row 5",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 16,
-      "scope": [
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "guilty",
-      "text": "Sid is guilty, and across row 5 there are exactly two guilty people in total, counting Sid."
-    },
-    "9": {
-      "a": "neighbours:16",
-      "b": "column B",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        1,
-        5,
-        9,
-        12,
-        13,
-        17
-      ],
-      "status": "innocent",
-      "text": "Count the innocent people in Sid's neighbours and in column B; the count is lower in Sid's neighbours."
-    },
-    "10": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "11": {
-      "group": "neighbours:5",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 8,
-      "scope": [
-        0,
-        1,
-        2,
-        4,
-        6,
-        8,
-        9,
-        10
-      ],
-      "status": "innocent",
-      "text": "Lena belongs to Uma's neighbours and is innocent; in all, exactly three innocent people are in that group, Lena included."
-    },
-    "12": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "13": {
-      "a": "row 2",
-      "b": "neighbours:3",
+      "a": "cafe-end",
+      "b": "role:shrimper",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
+        1,
         2,
         4,
         5,
         6,
-        7
+        7,
+        9
       ],
       "status": "guilty",
-      "text": "There are just as many guilty people among row 2 as among Xena's neighbours."
+      "text": "Just as many fiddlers among the huts by the café as among the shrimpers."
     },
-    "16": {
-      "group": "edges",
-      "kind": "memberOfCount",
-      "n": 9,
-      "person": 1,
-      "scope": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        7,
-        8,
-        11,
-        12,
-        15,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Tilly belongs to edges and is innocent; in all, exactly nine innocent people are in that group, Tilly included."
-    },
-    "17": {
-      "a": "column D",
-      "b": "neighbours:3",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        2,
-        3,
-        6,
-        7,
-        11,
-        15,
-        19
-      ],
-      "status": "guilty",
-      "text": "There are fewer guilty people among column D than among Xena's neighbours."
-    },
-    "18": {
-      "a": "neighbours:2",
-      "b": "neighbours:11",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        1,
-        3,
-        5,
-        6,
-        7,
-        10,
-        14,
-        15
-      ],
-      "status": "innocent",
-      "text": "There are more innocent people among Rosa's neighbours than among Bram's neighbours."
+    "8": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "The penny falls owe me a fortune."
     }
   },
   "difficulty": {
     "label": "Fiendish",
     "metrics": {
       "level2Steps": 3,
-      "level3Steps": 6,
+      "level3Steps": 3,
       "maxLevel": 3,
-      "onlyOneMoveSteps": 5,
-      "steps": 19
+      "onlyOneMoveSteps": 4,
+      "steps": 9
     }
   },
   "id": "2026-12-20",
-  "map": "rect-5x4",
+  "map": "beach-huts-10",
   "people": [
     {
-      "name": "Wren",
+      "name": "Vic",
       "pos": 0,
-      "role": "maid"
+      "role": "donkey-handler"
     },
     {
-      "name": "Tilly",
+      "name": "Ruby",
       "pos": 1,
-      "role": "gardener"
+      "role": "shrimper"
+    },
+    {
+      "name": "Shona",
+      "pos": 2,
+      "role": "shrimper"
+    },
+    {
+      "name": "Callum",
+      "pos": 3,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Kofi",
+      "pos": 4,
+      "role": "shrimper"
+    },
+    {
+      "name": "Hamish",
+      "pos": 5,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Jude",
+      "pos": 6,
+      "role": "shrimper"
+    },
+    {
+      "name": "Archie",
+      "pos": 7,
+      "role": "shrimper"
     },
     {
       "name": "Rosa",
-      "pos": 2,
-      "role": "driver"
-    },
-    {
-      "name": "Xena",
-      "pos": 3,
-      "role": "cook"
-    },
-    {
-      "name": "Owen",
-      "pos": 4,
-      "role": "gardener"
-    },
-    {
-      "name": "Uma",
-      "pos": 5,
-      "role": "maid"
-    },
-    {
-      "name": "Yusuf",
-      "pos": 6,
-      "role": "gardener"
-    },
-    {
-      "name": "Priya",
-      "pos": 7,
-      "role": "driver"
-    },
-    {
-      "name": "Lena",
       "pos": 8,
-      "role": "cook"
+      "role": "donkey-handler"
     },
     {
-      "name": "Cyril",
+      "name": "Keisha",
       "pos": 9,
-      "role": "maid"
-    },
-    {
-      "name": "Moses",
-      "pos": 10,
-      "role": "maid"
-    },
-    {
-      "name": "Bram",
-      "pos": 11,
-      "role": "driver"
-    },
-    {
-      "name": "Arlo",
-      "pos": 12,
-      "role": "driver"
-    },
-    {
-      "name": "Iris",
-      "pos": 13,
-      "role": "gardener"
-    },
-    {
-      "name": "Edith",
-      "pos": 14,
-      "role": "cook"
-    },
-    {
-      "name": "Bea",
-      "pos": 15,
-      "role": "maid"
-    },
-    {
-      "name": "Sid",
-      "pos": 16,
-      "role": "cook"
-    },
-    {
-      "name": "Kit",
-      "pos": 17,
-      "role": "driver"
-    },
-    {
-      "name": "Dev",
-      "pos": 18,
-      "role": "cook"
-    },
-    {
-      "name": "Cleo",
-      "pos": 19,
-      "role": "gardener"
+      "role": "donkey-handler"
     }
   ],
   "start": [
-    11
+    3
   ],
   "version": 1
 }

@@ -6,7 +6,7 @@ import { compileClue } from "../src/clue.ts";
 import { generateCase } from "../src/generate.ts";
 import type { GenerateOptions } from "../src/generate.ts";
 import { parseMap } from "../src/map.ts";
-import { NAMES, ROLES } from "../src/whelk-bay.ts";
+import { FLAVOUR, NAMES, ROLES } from "../src/whelk-bay.ts";
 import { replay } from "../src/rate.ts";
 import type { Label } from "../src/rate.ts";
 
@@ -23,6 +23,7 @@ const options = (map: typeof rect, target: Label, seed = "t"): GenerateOptions =
   seed,
   names: NAMES,
   roles: ROLES.map((r) => r.id),
+  flavour: FLAVOUR,
 });
 
 describe("generateCase", () => {
@@ -49,6 +50,33 @@ describe("generateCase", () => {
     expect(toJSON(generateCase(options(round, "Easy", "a")))).not.toBe(
       toJSON(generateCase(options(round, "Easy", "b"))),
     );
+  });
+
+  it("never repeats a flavour line within a case, over random seeds", { timeout: TIMEOUT }, () => {
+    const lines = FLAVOUR.slice(0, 10);
+    fc.assert(
+      fc.property(fc.string({ minLength: 1, maxLength: 12 }), (seed) => {
+        const c = generateCase({ ...options(round, "Easy", seed), flavour: lines });
+        const texts = Object.values(c.clues)
+          .filter((x) => x.kind === "flavour")
+          .map((x) => x.text);
+        expect(new Set(texts).size).toBe(texts.length);
+        for (const t of texts) expect(lines).toContain(t);
+      }),
+      { numRuns: 20 },
+    );
+  });
+
+  it("throws GenerationError up front when there are fewer flavour lines than positions", () => {
+    let calls = 0;
+    try {
+      generateCase({ ...options(round, "Easy"), flavour: FLAVOUR.slice(0, 9), onAttempt: () => calls++ });
+      expect.unreachable();
+    } catch (e) {
+      expect((e as Error).name).toBe("GenerationError");
+      expect((e as Error).message).toContain("flavour");
+    }
+    expect(calls).toBe(0);
   });
 
   it("throws GenerationError when no attempt is accepted", () => {

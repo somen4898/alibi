@@ -169,8 +169,8 @@ export function validateMap(raw: unknown): string[] {
       for (const [key, value] of Object.entries(lineLabels)) {
         if (!isRecord(lines) || !(key in lines))
           problems.push(`line label for unknown line "${key}"`);
-        if (!/^the [a-z][^\d]* from [^\d]+ to [^\d]+$/.test(value))
-          problems.push(`line label "${value}" must read "the <route> from <A> to <B>", with no digits`);
+        if (!/^the [a-z][^\d]*$/.test(value))
+          problems.push(`line label "${value}" must be "the " plus a lowercase route, with no digits`);
       }
     }
   }

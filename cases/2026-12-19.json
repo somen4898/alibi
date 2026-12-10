@@ -1,336 +1,167 @@
 {
-  "answer": 370405,
+  "answer": 344,
   "clues": {
-    "0": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "My shoes still pinch from the dancing."
-    },
     "1": {
       "kind": "flavour",
       "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
+      "text": "The penny falls owe me a fortune."
     },
     "2": {
-      "group": "neighbours:5",
-      "kind": "countInGroup",
-      "n": 3,
-      "scope": [
-        0,
-        1,
-        2,
-        4,
-        6,
-        8,
-        9,
-        10
-      ],
-      "status": "innocent",
-      "text": "Somebody has counted Quinn's neighbours: exactly three innocent people."
+      "kind": "flavour",
+      "scope": [],
+      "text": "I came here for a quiet day and somebody brought a kazoo."
     },
     "3": {
-      "group": "column A",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 16,
+      "group": "neighbours:7",
+      "kind": "parity",
+      "parity": "odd",
       "scope": [
-        0,
-        4,
-        8,
-        12,
-        16
+        2,
+        6,
+        8
       ],
-      "status": "guilty",
-      "text": "Rosa belongs to column A and is guilty; in all, exactly two guilty people are in that group, Rosa included."
+      "status": "innocent",
+      "text": "There's an odd number of honest people among Enid's neighbours."
     },
     "4": {
-      "a": "row 4",
-      "b": "row 3",
-      "kind": "compareGroups",
-      "relation": "same",
+      "group": "back",
+      "kind": "memberOfCount",
+      "n": 2,
+      "person": 6,
       "scope": [
+        6,
+        7,
         8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
+        9
       ],
       "status": "guilty",
-      "text": "Count the guilty people in row 4 and in row 3; the two counts match."
+      "text": "Counting Asha, who's a fiddler, there are exactly two fiddlers among the back-row huts."
     },
     "5": {
-      "a": "neighbours:4",
-      "b": "column C",
+      "a": "neighbours:6",
+      "b": "neighbours:8",
       "kind": "compareGroups",
       "relation": "fewer",
       "scope": [
-        0,
         1,
-        2,
-        5,
-        6,
-        8,
-        9,
-        10,
-        14,
-        18
+        3,
+        7,
+        9
       ],
       "status": "guilty",
-      "text": "Count the guilty people in Cleo's neighbours and in column C; the count is lower in Cleo's neighbours."
+      "text": "There are fewer fiddlers among Asha's neighbours than among Rosa's neighbours."
     },
     "6": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "7": {
-      "group": "neighbours:14",
+      "group": "role:donkey-handler",
       "kind": "memberOfCount",
       "n": 3,
-      "person": 11,
+      "person": 5,
       "scope": [
-        9,
-        10,
-        11,
-        13,
-        15,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Xena belongs to Ada's neighbours and is innocent; in all, exactly three innocent people are in that group, Xena included."
-    },
-    "9": {
-      "from": 4,
-      "kind": "between",
-      "line": "row 2 west to east",
-      "n": 1,
-      "scope": [
-        5
-      ],
-      "status": "guilty",
-      "text": "Looking along row 2 west to east, exactly one guilty person is in between Cleo and Iris, leaving those two out.",
-      "to": 6
-    },
-    "11": {
-      "a": "neighbours:15",
-      "b": "column A",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        0,
-        4,
-        8,
-        10,
-        11,
-        12,
-        14,
-        16,
-        18,
-        19
-      ],
-      "status": "guilty",
-      "text": "Moses's neighbours and column A hold the same number of guilty people."
-    },
-    "12": {
-      "a": "neighbours:17",
-      "b": "neighbours:10",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
+        2,
+        3,
         5,
-        6,
         7,
-        9,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        18
+        8
       ],
       "status": "innocent",
-      "text": "There are just as many innocent people among Zara's neighbours as among Wren's neighbours."
+      "text": "Bilal is one of exactly three honest people among the donkey handlers."
     },
-    "13": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "15": {
-      "a": "row 5",
-      "b": "neighbours:0",
+    "7": {
+      "a": "neighbours:0",
+      "b": "neighbours:9",
       "kind": "compareGroups",
       "relation": "more",
       "scope": [
         1,
         4,
-        5,
-        16,
-        17,
-        18,
-        19
+        8
       ],
-      "status": "guilty",
-      "text": "There are more guilty people among row 5 than among Yusuf's neighbours."
+      "status": "innocent",
+      "text": "There are more honest people among Barney's neighbours than among Tilly's neighbours."
     },
-    "16": {
-      "from": 3,
-      "kind": "between",
-      "line": "column D north to south",
-      "n": 1,
-      "scope": [
-        7
-      ],
-      "status": "guilty",
-      "text": "Looking along column D north to south, exactly one guilty person is in between Arlo and Xena, leaving those two out.",
-      "to": 11
-    },
-    "17": {
-      "group": "neighbours:6",
+    "8": {
+      "group": "front",
       "kind": "memberOfCount",
-      "n": 3,
-      "person": 3,
+      "n": 4,
+      "person": 1,
       "scope": [
+        0,
         1,
         2,
         3,
-        5,
-        7,
-        9,
-        10,
-        11
+        4,
+        5
       ],
       "status": "innocent",
-      "text": "Arlo is innocent. Look at Iris's neighbours, which Arlo is part of, and you will find exactly three innocent people, counting Arlo."
-    },
-    "18": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I only came for the soup."
+      "text": "Among the front-row huts there are exactly four honest people, and Fatima is one of them."
     }
   },
   "difficulty": {
     "label": "Expert",
     "metrics": {
-      "level2Steps": 5,
-      "level3Steps": 2,
+      "level2Steps": 1,
+      "level3Steps": 1,
       "maxLevel": 3,
       "onlyOneMoveSteps": 5,
-      "steps": 19
+      "steps": 9
     }
   },
   "id": "2026-12-19",
-  "map": "rect-5x4",
+  "map": "beach-huts-10",
   "people": [
     {
-      "name": "Yusuf",
+      "name": "Barney",
       "pos": 0,
-      "role": "clerk"
+      "role": "fortune-teller"
     },
     {
-      "name": "Nell",
+      "name": "Fatima",
       "pos": 1,
-      "role": "butler"
+      "role": "fortune-teller"
     },
     {
-      "name": "Sid",
+      "name": "Vic",
       "pos": 2,
-      "role": "butler"
+      "role": "donkey-handler"
     },
     {
-      "name": "Arlo",
+      "name": "Yusuf",
       "pos": 3,
-      "role": "driver"
+      "role": "donkey-handler"
     },
     {
-      "name": "Cleo",
+      "name": "Yasmin",
       "pos": 4,
-      "role": "butler"
+      "role": "fortune-teller"
     },
     {
-      "name": "Quinn",
+      "name": "Bilal",
       "pos": 5,
-      "role": "maid"
+      "role": "donkey-handler"
     },
     {
-      "name": "Iris",
+      "name": "Asha",
       "pos": 6,
-      "role": "butler"
+      "role": "fortune-teller"
     },
     {
-      "name": "Lena",
+      "name": "Enid",
       "pos": 7,
-      "role": "driver"
-    },
-    {
-      "name": "Owen",
-      "pos": 8,
-      "role": "driver"
-    },
-    {
-      "name": "Priya",
-      "pos": 9,
-      "role": "butler"
-    },
-    {
-      "name": "Wren",
-      "pos": 10,
-      "role": "clerk"
-    },
-    {
-      "name": "Xena",
-      "pos": 11,
-      "role": "maid"
-    },
-    {
-      "name": "Bea",
-      "pos": 12,
-      "role": "maid"
-    },
-    {
-      "name": "Jonas",
-      "pos": 13,
-      "role": "clerk"
-    },
-    {
-      "name": "Ada",
-      "pos": 14,
-      "role": "maid"
-    },
-    {
-      "name": "Moses",
-      "pos": 15,
-      "role": "clerk"
+      "role": "donkey-handler"
     },
     {
       "name": "Rosa",
-      "pos": 16,
-      "role": "clerk"
-    },
-    {
-      "name": "Zara",
-      "pos": 17,
-      "role": "driver"
+      "pos": 8,
+      "role": "donkey-handler"
     },
     {
       "name": "Tilly",
-      "pos": 18,
-      "role": "maid"
-    },
-    {
-      "name": "Cyril",
-      "pos": 19,
-      "role": "driver"
+      "pos": 9,
+      "role": "fortune-teller"
     }
   ],
   "start": [
-    17
+    4
   ],
   "version": 1
 }

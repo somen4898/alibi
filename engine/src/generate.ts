@@ -21,6 +21,8 @@ export type GenerateOptions = {
   seed: string;
   names: readonly string[];
   roles: readonly string[];
+  /** At least one line per position; each is used at most once per case. */
+  flavour: readonly string[];
   maxAttempts?: number;
   /** Called with the 1-based attempt number before each attempt. */
   onAttempt?: (n: number) => void;
@@ -43,15 +45,6 @@ const MAX_LEVEL: Record<Label, Level> = { Easy: 1, Medium: 2, Hard: 2, Expert: 3
 const PREFER_MAX: Record<Label, number> = { Easy: 0, Medium: 0.3, Hard: 0.8, Expert: 0.3, Fiendish: 0.8 };
 /** Candidates tried per slot before settling for the first acceptable one. */
 const SAMPLES_PER_SLOT = 200;
-
-const FLAVOUR = [
-  "I only came for the soup.",
-  "Nobody ever listens to me at these dinners.",
-  "I was admiring the wallpaper, if you must know.",
-  "My shoes still pinch from the dancing.",
-  "I have never liked that grandfather clock.",
-  "Somebody keeps humming the same three notes.",
-];
 
 const hasProof = (size: number, clues: Compiled[], k: Knowledge, within?: number): boolean =>
   provable(analyse(size, clues, k, within)).length > 0;
@@ -122,8 +115,10 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
     if (!attached) return null;
   }
 
+  const lines = rng.shuffle(o.flavour);
+  let nextLine = 0;
   for (const p of positions)
-    if (!clues.has(p) && rng.next() < 0.5) clues.set(p, { kind: "flavour", text: rng.pick(FLAVOUR) });
+    if (!clues.has(p) && rng.next() < 0.5) clues.set(p, { kind: "flavour", text: lines[nextLine++]! });
 
   const c: CaseFile = {
     id: o.id,
@@ -137,7 +132,7 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
         .map((p) => {
           const clue = clues.get(p)!;
           const scope = indicesOf(compileClue(clue, map, roster).scope);
-          return [String(p), { ...clue, text: renderClue(clue, map, roster, rng), scope }];
+          return [String(p), { ...clue, text: renderClue(clue, map, roster, rng, p), scope }];
         }),
     ),
     answer,
@@ -150,6 +145,8 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
 export function generateCase(o: GenerateOptions): CaseFile {
   if (o.names.length < o.map.size)
     throw new GenerationError(`need ${o.map.size} names, got ${o.names.length}`);
+  if (o.flavour.length < o.map.size)
+    throw new GenerationError(`need ${o.map.size} flavour lines, got ${o.flavour.length}`);
   const maxAttempts = o.maxAttempts ?? 200;
   for (let i = 0; i < maxAttempts; i++) {
     o.onAttempt?.(i + 1);
