@@ -40,12 +40,15 @@ describe("Board", () => {
   it("shows the mark word as visible text beside the name, and draws a different shape per status", () => {
     const { view } = setup({ statusOf: (p) => (p === 0 ? "innocent" : p === 2 ? "guilty" : null) });
     const pearl = screen.getByRole("button", { name: /^Pearl/ });
-    expect(pearl).toHaveTextContent("Honest");
+    // The words are drawn beside the button (aria-hidden), since its aria-label already says them.
+    const words = (el: HTMLElement) => el.nextElementSibling as HTMLElement;
+    expect(words(pearl)).toHaveTextContent("PearlHonest");
+    expect(words(pearl)).toHaveAttribute("aria-hidden", "true");
     expect(pearl.querySelector("circle.mark-honest")).not.toBeNull();
     const ivy = screen.getByRole("button", { name: /^Ivy/ });
-    expect(ivy).toHaveTextContent("Fiddler");
+    expect(words(ivy)).toHaveTextContent("Fiddler");
     expect(ivy.querySelector("polygon.mark-fiddler")).not.toBeNull();
-    expect(screen.getByRole("button", { name: /^Raj/ })).not.toHaveTextContent(/Honest|Fiddler/);
+    expect(words(screen.getByRole("button", { name: /^Raj/ }))).not.toHaveTextContent(/Honest|Fiddler/);
     expect(view.container.querySelectorAll(".mark-honest, .mark-fiddler")).toHaveLength(2);
   });
 
@@ -148,18 +151,16 @@ describe("Board", () => {
     expect(onselect).not.toHaveBeenCalled();
   });
 
-  it("uses only token names that DESIGN.md defines, with no fallbacks", () => {
-    const design = readFileSync(join(here, "../DESIGN.md"), "utf8");
-    const block = /## Token implementation[\s\S]*?```css([\s\S]*?)```/.exec(design)![1]!;
-    const defined = new Set([...block.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+  it("uses only token names that src/app.css defines, with no fallbacks", () => {
+    const css = readFileSync(join(here, "../src/app.css"), "utf8");
+    const defined = new Set([...css.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
     const src = readFileSync(join(here, "../src/components/Board.svelte"), "utf8");
     const used = [...src.matchAll(/var\((--[a-z0-9-]+)(\s*,)?/g)];
-    // Switch this guard to src/app.css once the shell lands (it is the source of truth for the tokens).
     expect(defined.has("--board-min-height")).toBe(true);
     expect(defined.has("--z-board")).toBe(true);
     expect(used.length).toBeGreaterThan(5);
     for (const m of used) {
-      expect(defined.has(m[1]!), `${m[1]} is not a DESIGN.md token`).toBe(true);
+      expect(defined.has(m[1]!), `${m[1]} is not an app.css token`).toBe(true);
       expect(m[2], `${m[1]} has a fallback`).toBeUndefined();
     }
   });

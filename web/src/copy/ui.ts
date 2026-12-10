@@ -16,6 +16,17 @@ export const UI = {
   settings: "Settings",
   warmup: "Warm-up",
   newCaseAt: "New case at midnight UK time",
+  caseLine: (n: number | null, weekday: string, label: string) =>
+    n === null ? `${weekday} · ${label}` : `Case ${n} · ${weekday} · ${label}`,
+  countdown: (ms: number) => {
+    const mins = Math.max(0, Math.ceil(ms / 60_000));
+    return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m to go`;
+  },
+  loading: "Fetching the case…",
+  noHint: "I've nothing to add just now. Have another look at the clues.",
+  lookAgain: "Look again",
+  noCaseCatchUp: "Yesterday's case is still open, if you fancy it.",
+  devLatest: (id: string) => `Dev: play ${id}`,
   noCase: "Clem's still setting up today's case.",
   warmupOffer: (label: string) => `Today's case is ${label}. Fancy a warm-up first?`,
   warmupYes: "Warm up with Monday's case",

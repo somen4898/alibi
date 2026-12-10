@@ -108,6 +108,8 @@ html {
   caret-color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
 }
+/* Below the 660px budget the page scrolls under the docked action bar (and Clem's strip): keep focus and scrolled-to content clear of them. */
+html { scroll-padding-bottom: calc(var(--bar-height) + var(--strip-height) + var(--space-2)); }
 body { margin: 0; font-size: var(--text-body); line-height: 1.5; }
 ::selection { background: var(--color-sea); color: var(--color-ink); }
 

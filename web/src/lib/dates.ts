@@ -51,7 +51,8 @@ export function resolveToday(o: { now: Date; search: string; dev: boolean }): {
   today: string;
   override: boolean;
 } {
-  if (o.dev) {
+  // `import.meta.env.DEV` is a literal `false` in production builds, so Vite drops this branch there.
+  if (import.meta.env.DEV && o.dev) {
     const requested = new URLSearchParams(o.search).get("date");
     if (requested !== null && isIsoDate(requested)) return { today: requested, override: true };
   }

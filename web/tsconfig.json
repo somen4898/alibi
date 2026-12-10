@@ -11,5 +11,5 @@
     "target": "es2024",
     "types": ["svelte", "vite/client", "node"]
   },
-  "include": ["src", "test", "e2e", "scripts", "vite.config.ts", "svelte.config.js"]
+  "include": ["src", "test", "e2e", "scripts", "vite.config.ts", "svelte.config.js", "playwright.config.ts"]
 }

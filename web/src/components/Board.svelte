@@ -148,6 +148,10 @@
             {/if}
           </g>
           <circle class="focus-ring" cx={t.cx} cy={t.cy} r="26.5" aria-hidden="true" />
+        </g>
+        <!-- The words sit outside the button: its aria-label already says them, and axe needs a button's visible
+             text inside its name. They let taps through to the button's hit area underneath. -->
+        <g class="words" aria-hidden="true">
           {#snippet words(x: number, anchor: "start" | "middle" | "end")}
             <text class="name" {x} y={t.label.y + 13} text-anchor={anchor}>{person.name}</text>
             {#if status !== null}
@@ -293,6 +297,9 @@
   }
   .label-bg {
     fill: var(--color-ground);
+  }
+  .words {
+    pointer-events: none;
   }
   .name,
   .word {
