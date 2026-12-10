@@ -1,0 +1,129 @@
+export type Rect = { x: number; y: number; w: number; h: number };
+export type Side = "below" | "right" | "left";
+export type Placed = { cx: number; cy: number; side: Side; label: Rect; hit: Rect };
+export type BoardLayout = {
+  width: number;
+  height: number;
+  seaHeight: number;
+  tokens: Placed[];
+  /** True when the people need more height than the board region offers, so the board scrolls inside itself. */
+  scrolls: boolean;
+};
+
+export const TOKEN_R = 22;
+export const MIN_CENTRE_DISTANCE = 56;
+export const MIN_HIT_GAP = 8;
+export const BOARD_MIN_HEIGHT = 360;
+const SEA_HEIGHT = 40;
+const PAD_X = 36;
+const PAD_TOP = 18;
+const PAD_BOTTOM = 18;
+const LABEL_H = 32;
+const LABEL_GAP = 2;
+const NAME_CHAR_W = 7.8;
+const MARK_WORD_W = 54;
+const MAX_UNIT_X = 110;
+const MAX_UNIT_Y = 120;
+const MAX_SEARCH_Y = 170;
+/** Height of everything on the case screen except the board (header, case line, 2-row clue panel, action bar, gaps). */
+const SCREEN_CHROME = 304;
+
+export const boardHeightFor = (viewportHeight: number): number => Math.max(BOARD_MIN_HEIGHT, viewportHeight - SCREEN_CHROME);
+
+const gap = (a: Rect, b: Rect): number =>
+  Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h));
+const circleRect = (cx: number, cy: number): Rect => ({ x: cx - TOKEN_R, y: cy - TOKEN_R, w: 2 * TOKEN_R, h: 2 * TOKEN_R });
+const union = (a: Rect, b: Rect): Rect => {
+  const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y);
+  return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
+};
+
+function candidate(side: Side, cx: number, cy: number, labelW: number): { label: Rect; hit: Rect } {
+  const circle = circleRect(cx, cy);
+  const label: Rect =
+    side === "below"
+      ? { x: cx - labelW / 2, y: cy + TOKEN_R + LABEL_GAP, w: labelW, h: LABEL_H }
+      : side === "right"
+        ? { x: cx + TOKEN_R + 4, y: cy - LABEL_H / 2, w: labelW, h: LABEL_H }
+        : { x: cx - TOKEN_R - 4 - labelW, y: cy - LABEL_H / 2, w: labelW, h: LABEL_H };
+  const hit =
+    side === "below"
+      ? { x: circle.x, y: circle.y, w: circle.w, h: label.y + label.h - circle.y }
+      : union(circle, label);
+  return { label, hit };
+}
+
+type Attempt = { tokens: Placed[]; ok: boolean };
+
+function place(centres: { cx: number; cy: number }[], widths: number[], W: number, H: number): Attempt {
+  const placed: (Placed | null)[] = centres.map(() => null);
+  let ok = true;
+  for (let i = 0; i < centres.length; i++) {
+    const { cx, cy } = centres[i]!;
+    let chosen: Placed | null = null;
+    for (const side of ["below", "right", "left"] as const) {
+      const { label, hit } = candidate(side, cx, cy, widths[i]!);
+      const fits = label.x >= 0 && label.x + label.w <= W && label.y + label.h <= H && hit.y >= 0;
+      if (!fits) continue;
+      const clear = centres.every((c, j) => {
+        if (j === i) return true;
+        const other = placed[j];
+        const otherHit = other?.hit ?? circleRect(c.cx, c.cy);
+        if (gap(hit, otherHit) < MIN_HIT_GAP) return false;
+        if (gap(label, circleRect(c.cx, c.cy)) <= 0) return false;
+        return !other || gap(label, other.label) > 0;
+      });
+      if (clear) {
+        chosen = { cx, cy, side, label, hit };
+        break;
+      }
+    }
+    if (chosen === null) {
+      ok = false;
+      const { label, hit } = candidate("below", cx, cy, widths[i]!);
+      chosen = { cx, cy, side: "below", label, hit };
+    }
+    placed[i] = chosen;
+  }
+  for (let i = 0; i < centres.length; i++)
+    for (let j = i + 1; j < centres.length; j++)
+      if (Math.hypot(centres[i]!.cx - centres[j]!.cx, centres[i]!.cy - centres[j]!.cy) < MIN_CENTRE_DISTANCE) ok = false;
+  return { tokens: placed as Placed[], ok };
+}
+
+/**
+ * Lays out the board in rendered pixels (one SVG user unit = one CSS px, so tokens never shrink).
+ * Map y increases downward and the sea band is the top SEA_HEIGHT px. Coordinates may be negative or fractional:
+ * everything is positioned from the min/max of the layout, never from an origin at 0.
+ */
+export function layoutBoard(input: { points: { x: number; y: number }[]; names: string[]; width: number; height: number }): BoardLayout {
+  const { points, names, width: W } = input;
+  const minX = Math.min(...points.map((p) => p.x)), maxX = Math.max(...points.map((p) => p.x));
+  const minY = Math.min(...points.map((p) => p.y)), maxY = Math.max(...points.map((p) => p.y));
+  const spanX = maxX - minX, spanY = maxY - minY;
+  const avail = Math.max(BOARD_MIN_HEIGHT, input.height);
+
+  const unitX = spanX === 0 ? 0 : Math.min(MAX_UNIT_X, (W - 2 * PAD_X) / spanX);
+  const offX = (W - spanX * unitX) / 2;
+  const widths = names.map((n) => Math.ceil(Math.max(n.length * NAME_CHAR_W, MARK_WORD_W)));
+
+  const topCentre = SEA_HEIGHT + PAD_TOP + TOKEN_R;
+  const bottomRoom = TOKEN_R + LABEL_GAP + LABEL_H + PAD_BOTTOM;
+  const fitY = spanY === 0 ? 0 : (avail - topCentre - bottomRoom) / spanY;
+  let unitY = Math.min(MAX_UNIT_Y, Math.max(0, fitY));
+
+  const build = (uy: number) => {
+    const content = topCentre + spanY * uy + bottomRoom;
+    const H = Math.max(avail, content);
+    const slack = H - content;
+    const centres = points.map((p) => ({ cx: offX + (p.x - minX) * unitX, cy: topCentre + slack / 2 + (p.y - minY) * uy }));
+    return { H, ...place(centres, widths, W, H) };
+  };
+
+  let result = build(unitY);
+  while (!result.ok && unitY < MAX_SEARCH_Y) {
+    unitY += 2;
+    result = build(unitY);
+  }
+  return { width: W, height: result.H, seaHeight: SEA_HEIGHT, tokens: result.tokens, scrolls: result.H > avail };
+}
