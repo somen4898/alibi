@@ -91,6 +91,9 @@ const MAP_WORDS: readonly string[] = [
   "striped", "front", "back",
   // crazy-golf-12
   "lighthouse", "holes", "pirate-ship", "waterfall", "water", "course", "first", "tee", "last", "hole",
+  // pier-14
+  "pavilion", "bandstand", "arcade", "kiosks", "middle", "far", "shady-side", "sunny-side",
+  "pier-head", "pitches", "shady", "side", "turnstile", "sunny",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
