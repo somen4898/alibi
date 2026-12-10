@@ -104,6 +104,17 @@ describe("accept-map", () => {
     expect(lines.some((l) => l.includes("FAIL"))).toBe(true);
   }, 300_000);
 
+  it("--max-ms rejects successes slower than the limit", () => {
+    const r = run("accept-map", "maps/beach-huts-10.json", "--weekday", "Mon", "--max-ms", "1");
+    expect(r.code).toBe(1);
+    expect(r.out.trim().split("\n").at(-1)).toMatch(/^rejected 8\/8, slowest \d+ms$/);
+  }, 300_000);
+
+  it("bad --max-ms exits 2", () => {
+    for (const v of ["abc", "0", "-5"])
+      expect(run("accept-map", "maps/beach-huts-10.json", "--weekday", "Mon", "--max-ms", v).code).toBe(2);
+  });
+
   it("bad weekday exits 2", () => {
     expect(run("accept-map", "maps/beach-huts-10.json", "--weekday", "Funday").code).toBe(2);
     expect(run("accept-map", "maps/beach-huts-10.json").code).toBe(2);
