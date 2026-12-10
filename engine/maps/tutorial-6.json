@@ -1,0 +1,30 @@
+{
+  "id": "tutorial-6",
+  "positions": [
+    { "id": "f1", "x": 0, "y": 0, "label": "Dunroamin" },
+    { "id": "f2", "x": 1, "y": 0, "label": "Sea View" },
+    { "id": "f3", "x": 2, "y": 0, "label": "The Limpet" },
+    { "id": "f4", "x": 3, "y": 0, "label": "Puffin" },
+    { "id": "b1", "x": 1, "y": 1, "label": "Shellsea" },
+    { "id": "b2", "x": 2, "y": 1, "label": "The Nook" }
+  ],
+  "neighbours": [
+    ["f1", "f2"], ["f2", "f3"], ["f3", "f4"],
+    ["b1", "b2"],
+    ["f2", "b1"], ["f3", "b2"]
+  ],
+  "groups": {
+    "front": ["f1", "f2", "f3", "f4"],
+    "back": ["b1", "b2"]
+  },
+  "lines": {
+    "front-row": ["f1", "f2", "f3", "f4"]
+  },
+  "groupLabels": {
+    "front": "the front-row huts",
+    "back": "the back-row huts"
+  },
+  "lineLabels": {
+    "front-row": "the front row"
+  }
+}

@@ -1,336 +1,291 @@
 {
-  "answer": 370405,
+  "answer": 217890,
   "clues": {
     "0": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "My shoes still pinch from the dancing."
-    },
-    "1": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "2": {
-      "group": "neighbours:5",
-      "kind": "countInGroup",
-      "n": 3,
-      "scope": [
-        0,
-        1,
-        2,
-        4,
-        6,
-        8,
-        9,
-        10
-      ],
-      "status": "innocent",
-      "text": "Somebody has counted Quinn's neighbours: exactly three innocent people."
-    },
-    "3": {
-      "group": "column A",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 16,
-      "scope": [
-        0,
-        4,
-        8,
-        12,
-        16
-      ],
-      "status": "guilty",
-      "text": "Rosa belongs to column A and is guilty; in all, exactly two guilty people are in that group, Rosa included."
-    },
-    "4": {
-      "a": "row 4",
-      "b": "row 3",
+      "a": "neighbours:14",
+      "b": "neighbours:0",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
+        1,
         8,
-        9,
-        10,
-        11,
-        12,
         13,
-        14,
         15
       ],
       "status": "guilty",
-      "text": "Count the guilty people in row 4 and in row 3; the two counts match."
+      "text": "Just as many fiddlers among Joyce's neighbours as among my neighbours."
     },
-    "5": {
-      "a": "neighbours:4",
-      "b": "column C",
-      "kind": "compareGroups",
-      "relation": "fewer",
+    "1": {
+      "group": "role:ice-cream-seller",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 13,
+      "scope": [
+        5,
+        6,
+        8,
+        9,
+        11,
+        13
+      ],
+      "status": "innocent",
+      "text": "Sunil is one of exactly three honest people among the ice cream sellers."
+    },
+    "2": {
+      "group": "role:rock-maker",
+      "kind": "memberOfCount",
+      "n": 4,
+      "person": 10,
       "scope": [
         0,
-        1,
+        3,
+        4,
+        10,
+        14,
+        16
+      ],
+      "status": "innocent",
+      "text": "Counting Mo, who's honest, there are exactly four honest people among the rock makers."
+    },
+    "3": {
+      "group": "neighbours:13",
+      "kind": "parity",
+      "parity": "even",
+      "scope": [
+        12,
+        14
+      ],
+      "status": "guilty",
+      "text": "Among Sunil's neighbours, the number of fiddlers is even, not odd."
+    },
+    "5": {
+      "group": "neighbours:16",
+      "kind": "countInGroup",
+      "n": 1,
+      "scope": [
+        15,
+        17
+      ],
+      "status": "innocent",
+      "text": "Exactly one honest person in Marek's neighbours. I counted twice."
+    },
+    "7": {
+      "a": "role:ice-cream-seller",
+      "b": "neighbours:1",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
         2,
         5,
         6,
+        7,
         8,
         9,
-        10,
-        14,
-        18
-      ],
-      "status": "guilty",
-      "text": "Count the guilty people in Cleo's neighbours and in column C; the count is lower in Cleo's neighbours."
-    },
-    "6": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "7": {
-      "group": "neighbours:14",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 11,
-      "scope": [
-        9,
-        10,
         11,
-        13,
-        15,
-        17,
-        18,
-        19
+        13
       ],
       "status": "innocent",
-      "text": "Xena belongs to Ada's neighbours and is innocent; in all, exactly three innocent people are in that group, Xena included."
+      "text": "The ice cream sellers and Pip's neighbours have the same number of honest people."
+    },
+    "8": {
+      "a": "neighbours:14",
+      "b": "neighbours:12",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        8,
+        11,
+        13,
+        15
+      ],
+      "status": "innocent",
+      "text": "Just as many honest people among Joyce's neighbours as among Tariq's neighbours."
     },
     "9": {
-      "from": 4,
-      "kind": "between",
-      "line": "row 2 west to east",
-      "n": 1,
-      "scope": [
-        5
-      ],
-      "status": "guilty",
-      "text": "Looking along row 2 west to east, exactly one guilty person is in between Cleo and Iris, leaving those two out.",
-      "to": 6
-    },
-    "11": {
-      "a": "neighbours:15",
-      "b": "column A",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        0,
-        4,
-        8,
-        10,
-        11,
-        12,
-        14,
-        16,
-        18,
-        19
-      ],
-      "status": "guilty",
-      "text": "Moses's neighbours and column A hold the same number of guilty people."
-    },
-    "12": {
-      "a": "neighbours:17",
-      "b": "neighbours:10",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        5,
-        6,
-        7,
-        9,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        18
-      ],
-      "status": "innocent",
-      "text": "There are just as many innocent people among Zara's neighbours as among Wren's neighbours."
-    },
-    "13": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "15": {
-      "a": "row 5",
-      "b": "neighbours:0",
+      "a": "east",
+      "b": "beach",
       "kind": "compareGroups",
       "relation": "more",
       "scope": [
-        1,
-        4,
-        5,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "guilty",
-      "text": "There are more guilty people among row 5 than among Yusuf's neighbours."
-    },
-    "16": {
-      "from": 3,
-      "kind": "between",
-      "line": "column D north to south",
-      "n": 1,
-      "scope": [
-        7
-      ],
-      "status": "guilty",
-      "text": "Looking along column D north to south, exactly one guilty person is in between Arlo and Xena, leaving those two out.",
-      "to": 11
-    },
-    "17": {
-      "group": "neighbours:6",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 3,
-      "scope": [
+        0,
         1,
         2,
         3,
+        4,
         5,
-        7,
         9,
         10,
-        11
+        15,
+        16,
+        17
+      ],
+      "status": "guilty",
+      "text": "There are more fiddlers among the east-end spots than among the beach pitches."
+    },
+    "10": {
+      "group": "east",
+      "kind": "memberOfCount",
+      "n": 4,
+      "person": 5,
+      "scope": [
+        4,
+        5,
+        9,
+        10,
+        15,
+        16,
+        17
+      ],
+      "status": "guilty",
+      "text": "Jas is one of exactly four fiddlers among the east-end spots."
+    },
+    "11": {
+      "group": "neighbours:15",
+      "kind": "parity",
+      "parity": "even",
+      "scope": [
+        14,
+        16
+      ],
+      "status": "guilty",
+      "text": "Among Barney's neighbours, the number of fiddlers is even, not odd."
+    },
+    "13": {
+      "a": "neighbours:12",
+      "b": "neighbours:6",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        7,
+        11,
+        13
       ],
       "status": "innocent",
-      "text": "Arlo is innocent. Look at Iris's neighbours, which Arlo is part of, and you will find exactly three innocent people, counting Arlo."
+      "text": "Tariq's neighbours and Bilal's neighbours have the same number of honest people."
     },
-    "18": {
+    "14": {
       "kind": "flavour",
       "scope": [],
-      "text": "I only came for the soup."
+      "text": "I'm on my break. I've been on my break for some time."
+    },
+    "15": {
+      "group": "neighbours:0",
+      "kind": "parity",
+      "parity": "even",
+      "scope": [
+        1
+      ],
+      "status": "innocent",
+      "text": "Count the honest people among Maeve's neighbours: it comes out even."
     }
   },
   "difficulty": {
     "label": "Expert",
     "metrics": {
-      "level2Steps": 5,
+      "level2Steps": 3,
       "level3Steps": 2,
       "maxLevel": 3,
-      "onlyOneMoveSteps": 5,
-      "steps": 19
+      "onlyOneMoveSteps": 7,
+      "steps": 17
     }
   },
   "id": "2026-12-19",
-  "map": "rect-5x4",
+  "map": "promenade-18",
   "people": [
     {
-      "name": "Yusuf",
+      "name": "Maeve",
       "pos": 0,
-      "role": "clerk"
+      "role": "rock-maker"
     },
     {
-      "name": "Nell",
+      "name": "Pip",
       "pos": 1,
-      "role": "butler"
+      "role": "busker"
     },
     {
-      "name": "Sid",
+      "name": "Elsie",
       "pos": 2,
-      "role": "butler"
+      "role": "busker"
     },
     {
-      "name": "Arlo",
+      "name": "Fatima",
       "pos": 3,
-      "role": "driver"
+      "role": "rock-maker"
     },
     {
-      "name": "Cleo",
+      "name": "Cerys",
       "pos": 4,
-      "role": "butler"
+      "role": "rock-maker"
     },
     {
-      "name": "Quinn",
+      "name": "Jas",
       "pos": 5,
-      "role": "maid"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Iris",
+      "name": "Bilal",
       "pos": 6,
-      "role": "butler"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Lena",
+      "name": "Eric",
       "pos": 7,
-      "role": "driver"
+      "role": "busker"
     },
     {
-      "name": "Owen",
+      "name": "Keisha",
       "pos": 8,
-      "role": "driver"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Priya",
+      "name": "Ned",
       "pos": 9,
-      "role": "butler"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Wren",
+      "name": "Mo",
       "pos": 10,
-      "role": "clerk"
+      "role": "rock-maker"
     },
     {
-      "name": "Xena",
+      "name": "Ursula",
       "pos": 11,
-      "role": "maid"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Bea",
+      "name": "Tariq",
       "pos": 12,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Jonas",
+      "name": "Sunil",
       "pos": 13,
-      "role": "clerk"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Ada",
+      "name": "Joyce",
       "pos": 14,
-      "role": "maid"
+      "role": "rock-maker"
     },
     {
-      "name": "Moses",
+      "name": "Barney",
       "pos": 15,
-      "role": "clerk"
+      "role": "busker"
     },
     {
-      "name": "Rosa",
+      "name": "Marek",
       "pos": 16,
-      "role": "clerk"
+      "role": "rock-maker"
     },
     {
-      "name": "Zara",
+      "name": "Hollie",
       "pos": 17,
-      "role": "driver"
-    },
-    {
-      "name": "Tilly",
-      "pos": 18,
-      "role": "maid"
-    },
-    {
-      "name": "Cyril",
-      "pos": 19,
-      "role": "driver"
+      "role": "busker"
     }
   ],
   "start": [
-    17
+    15
   ],
   "version": 1
 }

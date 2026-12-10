@@ -1,0 +1,57 @@
+{
+  "id": "labelled",
+  "positions": [
+    {
+      "id": "a",
+      "x": 0,
+      "y": 0,
+      "label": "Shellsea"
+    },
+    {
+      "id": "b",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "c",
+      "x": 2,
+      "y": 0
+    }
+  ],
+  "neighbours": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "a"
+    ],
+    [
+      "c",
+      "b"
+    ]
+  ],
+  "groups": {
+    "ends": [
+      "a",
+      "c"
+    ],
+    "mid": [
+      "b"
+    ]
+  },
+  "lines": {
+    "walk": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "groupLabels": {
+    "ends": "the end huts"
+  },
+  "lineLabels": {
+    "walk": "walk"
+  }
+}

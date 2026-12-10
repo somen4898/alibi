@@ -1,0 +1,227 @@
+{
+  "id": "pier-14",
+  "positions": [
+    {
+      "id": "w1",
+      "x": 0,
+      "y": 6
+    },
+    {
+      "id": "w2",
+      "x": 0,
+      "y": 5
+    },
+    {
+      "id": "w3",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "w4",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "w5",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "w6",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "e1",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "id": "e2",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "id": "e3",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "e4",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "e5",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "e6",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "p1",
+      "x": 0,
+      "y": 0,
+      "label": "Pavilion"
+    },
+    {
+      "id": "p2",
+      "x": 2,
+      "y": 0,
+      "label": "Bandstand"
+    }
+  ],
+  "neighbours": [
+    [
+      "w1",
+      "w2"
+    ],
+    [
+      "w2",
+      "w3"
+    ],
+    [
+      "w3",
+      "w4"
+    ],
+    [
+      "w4",
+      "w5"
+    ],
+    [
+      "w5",
+      "w6"
+    ],
+    [
+      "e1",
+      "e2"
+    ],
+    [
+      "e2",
+      "e3"
+    ],
+    [
+      "e3",
+      "e4"
+    ],
+    [
+      "e4",
+      "e5"
+    ],
+    [
+      "e5",
+      "e6"
+    ],
+    [
+      "w1",
+      "e1"
+    ],
+    [
+      "w2",
+      "e2"
+    ],
+    [
+      "w3",
+      "e3"
+    ],
+    [
+      "w4",
+      "e4"
+    ],
+    [
+      "w5",
+      "e5"
+    ],
+    [
+      "w6",
+      "e6"
+    ],
+    [
+      "w6",
+      "p1"
+    ],
+    [
+      "e6",
+      "p2"
+    ],
+    [
+      "p1",
+      "p2"
+    ]
+  ],
+  "groups": {
+    "arcade": [
+      "w1",
+      "w2",
+      "e1",
+      "e2"
+    ],
+    "middle": [
+      "w3",
+      "w4",
+      "e3",
+      "e4"
+    ],
+    "far": [
+      "w5",
+      "w6",
+      "e5",
+      "e6"
+    ],
+    "shady": [
+      "w1",
+      "w2",
+      "w3",
+      "w4",
+      "w5",
+      "w6"
+    ],
+    "sunny": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "head": [
+      "p1",
+      "p2"
+    ]
+  },
+  "lines": {
+    "shady-walk": [
+      "w1",
+      "w2",
+      "w3",
+      "w4",
+      "w5",
+      "w6",
+      "p1"
+    ],
+    "sunny-walk": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "p2"
+    ]
+  },
+  "groupLabels": {
+    "arcade": "the arcade kiosks",
+    "middle": "the middle kiosks",
+    "far": "the far kiosks",
+    "shady": "the shady-side kiosks",
+    "sunny": "the sunny-side kiosks",
+    "head": "the pier-head pitches"
+  },
+  "lineLabels": {
+    "shady-walk": "the shady side from the turnstile to the pavilion",
+    "sunny-walk": "the sunny side from the turnstile to the bandstand"
+  }
+}

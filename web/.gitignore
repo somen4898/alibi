@@ -1,0 +1,6 @@
+node_modules
+dist
+public/cases
+public/maps
+test-results
+playwright-report

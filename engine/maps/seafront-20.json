@@ -1,0 +1,272 @@
+{
+  "id": "seafront-20",
+  "positions": [
+    {
+      "id": "q1",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "q2",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "q3",
+      "x": 0,
+      "y": -1
+    },
+    {
+      "id": "q4",
+      "x": 0,
+      "y": -2
+    },
+    {
+      "id": "q5",
+      "x": 0,
+      "y": -3
+    },
+    {
+      "id": "c0",
+      "x": 1.5,
+      "y": 1
+    },
+    {
+      "id": "c1",
+      "x": 2.4,
+      "y": 0.4
+    },
+    {
+      "id": "c2",
+      "x": 3.3,
+      "y": 0
+    },
+    {
+      "id": "c3",
+      "x": 4.2,
+      "y": 0.4
+    },
+    {
+      "id": "c4",
+      "x": 5,
+      "y": 1
+    },
+    {
+      "id": "p0",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "p1",
+      "x": 1.25,
+      "y": 2
+    },
+    {
+      "id": "p2",
+      "x": 2.5,
+      "y": 2
+    },
+    {
+      "id": "p3",
+      "x": 3.75,
+      "y": 2
+    },
+    {
+      "id": "p4",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "f0",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "f1",
+      "x": 3.3,
+      "y": 3.6
+    },
+    {
+      "id": "f2",
+      "x": 3.6,
+      "y": 4.4
+    },
+    {
+      "id": "f3",
+      "x": 4.4,
+      "y": 4.4
+    },
+    {
+      "id": "f4",
+      "x": 4.7,
+      "y": 3.6
+    }
+  ],
+  "neighbours": [
+    [
+      "q1",
+      "q2"
+    ],
+    [
+      "q2",
+      "q3"
+    ],
+    [
+      "q3",
+      "q4"
+    ],
+    [
+      "q4",
+      "q5"
+    ],
+    [
+      "c0",
+      "c1"
+    ],
+    [
+      "c1",
+      "c2"
+    ],
+    [
+      "c2",
+      "c3"
+    ],
+    [
+      "c3",
+      "c4"
+    ],
+    [
+      "p0",
+      "p1"
+    ],
+    [
+      "p1",
+      "p2"
+    ],
+    [
+      "p2",
+      "p3"
+    ],
+    [
+      "p3",
+      "p4"
+    ],
+    [
+      "f0",
+      "f1"
+    ],
+    [
+      "f1",
+      "f2"
+    ],
+    [
+      "f2",
+      "f3"
+    ],
+    [
+      "f3",
+      "f4"
+    ],
+    [
+      "p0",
+      "q1"
+    ],
+    [
+      "p1",
+      "c0"
+    ],
+    [
+      "p3",
+      "c3"
+    ],
+    [
+      "f0",
+      "p4"
+    ],
+    [
+      "q1",
+      "p2"
+    ],
+    [
+      "p2",
+      "f0"
+    ],
+    [
+      "q5",
+      "c4"
+    ]
+  ],
+  "groups": {
+    "pier": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+    ],
+    "beach": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "prom": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "funfair": [
+      "f0",
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+    ],
+    "tram": [
+      "q1",
+      "p2",
+      "f0"
+    ],
+    "ferry": [
+      "q5",
+      "c4"
+    ]
+  },
+  "lines": {
+    "prom-walk": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "pier-walk": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5"
+    ],
+    "tram-line": [
+      "q1",
+      "p2",
+      "f0"
+    ]
+  },
+  "groupLabels": {
+    "pier": "the pier stalls",
+    "beach": "the beach pitches",
+    "prom": "the spots on the prom",
+    "funfair": "the funfair rides",
+    "tram": "the tram stops",
+    "ferry": "the ferry landings"
+  },
+  "lineLabels": {
+    "prom-walk": "the prom from the pier to the funfair",
+    "pier-walk": "the pier from the gate to the end",
+    "tram-line": "the tram line from the pier gate to the funfair gate"
+  }
+}

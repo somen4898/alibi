@@ -1,6 +1,7 @@
-import { bit, indicesOf } from "./bits.ts";
+import { indicesOf, maskOf } from "./bits.ts";
 import { analyse } from "./check.ts";
-import { compileClue } from "./clue.ts";
+import type { Knowledge } from "./check.ts";
+import { ClueError, compileClue } from "./clue.ts";
 import type { Clue, Compiled, Roster } from "./clue.ts";
 import type { MapDef } from "./map.ts";
 import { rate, replay } from "./rate.ts";
@@ -38,12 +39,11 @@ export function fromJSON(s: string): CaseFile {
 
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
-/** Recompiles every clue from its stored data and re-checks the case from scratch. */
-export function verifyCase(
+/** Compiles a case's logic clues; throws a ClueError naming the first clue that does not compile. */
+export function compileCase(
   c: CaseFile,
   map: MapDef,
-): { ok: boolean; problems: string[]; label: Label; metrics: Metrics } {
-  const problems: string[] = [];
+): { roster: Roster; logic: Map<number, Compiled>; start: Knowledge } {
   const roster: Roster = [];
   for (const p of c.people) roster[p.pos] = { name: p.name, role: p.role };
 
@@ -51,22 +51,47 @@ export function verifyCase(
   for (const id of Object.keys(c.clues).sort((a, b) => Number(a) - Number(b))) {
     const { text, scope, ...clue } = c.clues[id]!;
     void text;
-    let compiled: Compiled;
+    void scope;
+    if (clue.kind === "flavour") continue;
     try {
-      compiled = compileClue(clue as Clue, map, roster);
+      logic.set(Number(id), compileClue(clue as Clue, map, roster));
     } catch (e) {
-      problems.push(`clue ${id} does not compile: ${message(e)}`);
-      continue;
+      throw new ClueError(`clue ${id} does not compile: ${message(e)}`);
     }
-    if (!compiled.test(c.answer)) problems.push(`clue ${id} is false for the answer`);
-    if (indicesOf(compiled.scope).join() !== [...scope].sort((a, b) => a - b).join())
-      problems.push(`clue ${id} stored scope differs from its compiled scope`);
-    if (clue.kind !== "flavour") logic.set(Number(id), compiled);
   }
 
-  const known = c.start.reduce((m, p) => m | bit(p), 0) >>> 0;
+  const known = maskOf(c.start);
+  return { roster, logic, start: { known, guilty: (c.answer & known) >>> 0 } };
+}
+
+/** Recompiles every clue from its stored data and re-checks the case from scratch. */
+export function verifyCase(
+  c: CaseFile,
+  map: MapDef,
+): { ok: boolean; problems: string[]; label: Label; metrics: Metrics } {
+  let compiled: ReturnType<typeof compileCase>;
   try {
-    const count = analyse(map.size, [...logic.values()], { known, guilty: (c.answer & known) >>> 0 }).count;
+    compiled = compileCase(c, map);
+  } catch (e) {
+    return { ok: false, problems: [message(e)], label: c.difficulty.label, metrics: c.difficulty.metrics };
+  }
+  const { logic, start } = compiled;
+  const problems: string[] = [];
+
+  for (const [id, clue] of Object.entries(c.clues)) {
+    const stored = [...clue.scope].sort((a, b) => a - b).join();
+    if (clue.kind === "flavour") {
+      if (stored !== "") problems.push(`clue ${id} stored scope differs from its compiled scope`);
+      continue;
+    }
+    const k = logic.get(Number(id))!;
+    if (!k.test(c.answer)) problems.push(`clue ${id} is false for the answer`);
+    if (indicesOf(k.scope).join() !== stored)
+      problems.push(`clue ${id} stored scope differs from its compiled scope`);
+  }
+
+  try {
+    const count = analyse(map.size, [...logic.values()], start).count;
     if (count !== 1) problems.push(`clues allow ${count} answers, not exactly one`);
   } catch (e) {
     problems.push(`clues are inconsistent with the start: ${message(e)}`);

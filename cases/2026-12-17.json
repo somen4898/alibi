@@ -1,148 +1,162 @@
 {
-  "answer": 694750,
+  "answer": 7124,
   "clues": {
-    "3": {
-      "group": "row 2",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 4,
-      "scope": [
-        4,
-        5,
-        6,
-        7
-      ],
-      "status": "guilty",
-      "text": "Felix is guilty, and across row 2 there are exactly three guilty people in total, counting Felix."
-    },
-    "4": {
-      "a": "row 5",
-      "b": "neighbours:0",
+    "1": {
+      "a": "north",
+      "b": "neighbours:2",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
+        0,
         1,
+        2,
+        3,
         4,
-        5,
-        16,
-        17,
-        18,
-        19
+        13
+      ],
+      "status": "innocent",
+      "text": "Count the honest people in the north-quay boats, then in Kofi's neighbours: it's a tie."
+    },
+    "2": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "If it's windy enough for a windbreak, it's windy enough to go home."
+    },
+    "3": {
+      "a": "neighbours:8",
+      "b": "north",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        9
       ],
       "status": "guilty",
-      "text": "There are just as many guilty people among row 5 as among Quinn's neighbours."
+      "text": "Connie's neighbours and the north-quay boats have the same number of fiddlers."
     },
-    "7": {
-      "a": "neighbours:19",
-      "b": "neighbours:8",
+    "4": {
+      "from": 6,
+      "kind": "between",
+      "line": "quay",
+      "n": 2,
+      "scope": [
+        7,
+        8
+      ],
+      "status": "guilty",
+      "text": "Walk the quay from the lighthouse to the lifeboat station and you'll pass exactly two fiddlers between Priya and Winnie. Don't count either of them.",
+      "to": 9
+    },
+    "5": {
+      "a": "neighbours:13",
+      "b": "neighbours:14",
       "kind": "compareGroups",
       "relation": "fewer",
       "scope": [
-        4,
-        5,
-        9,
-        12,
+        2,
+        10,
         13,
-        14,
-        15,
-        18
+        14
       ],
       "status": "innocent",
-      "text": "Among Dora's neighbours you will find more innocent people than among Yusuf's neighbours."
+      "text": "Cerys's neighbours have fewer honest people than Vic's neighbours."
+    },
+    "6": {
+      "from": 2,
+      "kind": "between",
+      "line": "quay",
+      "n": 3,
+      "scope": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "status": "innocent",
+      "text": "Between Kofi and Tomasz, along the quay from the lighthouse to the lifeboat station, I count exactly three honest people, leaving those two out.",
+      "to": 7
+    },
+    "7": {
+      "group": "north",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 1,
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "innocent",
+      "text": "Among the north-quay boats there are exactly three honest people, and Asha is one of them."
     },
     "8": {
       "kind": "flavour",
       "scope": [],
-      "text": "I only came for the soup."
+      "text": "I've been coming here since I was knee-high to a whelk."
     },
     "9": {
-      "a": "neighbours:19",
-      "b": "row 3",
+      "a": "role:shrimper",
+      "b": "role:donkey-handler",
       "kind": "compareGroups",
-      "relation": "fewer",
+      "relation": "more",
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        11,
+        13,
+        14
+      ],
+      "status": "guilty",
+      "text": "There are more fiddlers among the shrimpers than among the donkey handlers."
+    },
+    "11": {
+      "a": "south",
+      "b": "neighbours:9",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
         8,
         9,
         10,
         11,
-        14,
-        15,
-        18
+        12
       ],
-      "status": "guilty",
-      "text": "Count the guilty people in Yusuf's neighbours and in row 3; the count is lower in Yusuf's neighbours."
+      "status": "innocent",
+      "text": "Just as many honest people among the south-quay boats as among Winnie's neighbours."
     },
-    "10": {
-      "a": "neighbours:18",
-      "b": "role:gardener",
+    "13": {
+      "a": "north",
+      "b": "fishing",
       "kind": "compareGroups",
       "relation": "more",
-      "scope": [
-        8,
-        9,
-        13,
-        14,
-        15,
-        16,
-        17,
-        19
-      ],
-      "status": "guilty",
-      "text": "Count the guilty people in Kit's neighbours and in the gardeners; the count is higher in Kit's neighbours."
-    },
-    "11": {
-      "group": "neighbours:5",
-      "kind": "parity",
-      "parity": "odd",
       "scope": [
         0,
         1,
         2,
+        3,
         4,
         6,
-        8,
-        9,
-        10
-      ],
-      "status": "guilty",
-      "text": "The number of guilty people among Vic's neighbours is odd."
-    },
-    "12": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Somebody keeps humming the same three notes."
-    },
-    "13": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "14": {
-      "group": "neighbours:13",
-      "kind": "memberOfCount",
-      "n": 5,
-      "person": 10,
-      "scope": [
-        8,
-        9,
-        10,
-        12,
-        14,
-        16,
-        17,
-        18
+        11,
+        13
       ],
       "status": "innocent",
-      "text": "Ada belongs to Bea's neighbours and is innocent; in all, exactly five innocent people are in that group, Ada included."
+      "text": "Fewer honest people among the fishing boats than among the north-quay boats."
     },
-    "15": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "17": {
-      "a": "edges",
-      "b": "neighbours:4",
+    "14": {
+      "a": "wall",
+      "b": "north",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
@@ -152,137 +166,104 @@
         3,
         4,
         5,
-        7,
-        8,
-        9,
-        11,
-        12,
-        15,
-        16,
-        17,
-        18,
-        19
+        6,
+        7
       ],
-      "status": "innocent",
-      "text": "There are just as many innocent people among edges as among Felix's neighbours."
+      "status": "guilty",
+      "text": "The harbour-wall boats and the north-quay boats have the same number of fiddlers."
     }
   },
   "difficulty": {
     "label": "Hard",
     "metrics": {
-      "level2Steps": 5,
+      "level2Steps": 4,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 4,
-      "steps": 19
+      "onlyOneMoveSteps": 2,
+      "steps": 14
     }
   },
   "id": "2026-12-17",
-  "map": "rect-5x4",
+  "map": "harbour-15",
   "people": [
     {
-      "name": "Quinn",
+      "name": "Callum",
       "pos": 0,
-      "role": "cook"
+      "role": "donkey-handler"
     },
     {
-      "name": "Tilly",
+      "name": "Asha",
       "pos": 1,
-      "role": "butler"
+      "role": "donkey-handler"
     },
     {
-      "name": "Xena",
+      "name": "Kofi",
       "pos": 2,
-      "role": "maid"
+      "role": "shrimper"
     },
     {
-      "name": "Edith",
+      "name": "Ruby",
       "pos": 3,
-      "role": "cook"
+      "role": "shrimper"
     },
     {
-      "name": "Felix",
+      "name": "Joyce",
       "pos": 4,
-      "role": "maid"
+      "role": "donkey-handler"
     },
     {
-      "name": "Vic",
+      "name": "Ursula",
       "pos": 5,
-      "role": "maid"
+      "role": "busker"
     },
     {
       "name": "Priya",
       "pos": 6,
-      "role": "butler"
+      "role": "shrimper"
     },
     {
-      "name": "Owen",
+      "name": "Tomasz",
       "pos": 7,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Dora",
+      "name": "Connie",
       "pos": 8,
-      "role": "gardener"
+      "role": "busker"
     },
     {
-      "name": "Wren",
+      "name": "Winnie",
       "pos": 9,
-      "role": "gardener"
+      "role": "donkey-handler"
     },
     {
-      "name": "Ada",
+      "name": "Aled",
       "pos": 10,
-      "role": "cook"
+      "role": "busker"
     },
     {
-      "name": "Hugo",
+      "name": "Pip",
       "pos": 11,
-      "role": "butler"
-    },
-    {
-      "name": "Rosa",
-      "pos": 12,
-      "role": "butler"
+      "role": "shrimper"
     },
     {
       "name": "Bea",
+      "pos": 12,
+      "role": "busker"
+    },
+    {
+      "name": "Cerys",
       "pos": 13,
-      "role": "gardener"
+      "role": "shrimper"
     },
     {
-      "name": "Gwen",
+      "name": "Vic",
       "pos": 14,
-      "role": "cook"
-    },
-    {
-      "name": "Sid",
-      "pos": 15,
-      "role": "butler"
-    },
-    {
-      "name": "Moses",
-      "pos": 16,
-      "role": "gardener"
-    },
-    {
-      "name": "Bram",
-      "pos": 17,
-      "role": "cook"
-    },
-    {
-      "name": "Kit",
-      "pos": 18,
-      "role": "maid"
-    },
-    {
-      "name": "Yusuf",
-      "pos": 19,
-      "role": "gardener"
+      "role": "donkey-handler"
     }
   ],
   "start": [
-    14
+    7
   ],
   "version": 1
 }

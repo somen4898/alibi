@@ -1,318 +1,283 @@
 {
-  "answer": 147054,
+  "answer": 53276,
   "clues": {
     "0": {
-      "group": "neighbours:1",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 2,
-      "scope": [
-        0,
-        2,
-        4,
-        5,
-        6
-      ],
-      "status": "guilty",
-      "text": "Jonas belongs to Rosa's neighbours and is guilty; in all, exactly three guilty people are in that group, Jonas included."
-    },
-    "2": {
-      "a": "neighbours:9",
-      "b": "role:maid",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        2,
-        4,
-        5,
-        6,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-      ],
-      "status": "guilty",
-      "text": "Bram's neighbours and the maids hold the same number of guilty people."
-    },
-    "3": {
-      "a": "neighbours:15",
+      "a": "neighbours:4",
       "b": "neighbours:1",
       "kind": "compareGroups",
       "relation": "fewer",
       "scope": [
         0,
         2,
-        4,
+        3,
         5,
-        6,
-        10,
-        11,
-        14,
-        18,
-        19
+        12,
+        13
       ],
       "status": "guilty",
-      "text": "Among Rosa's neighbours you will find more guilty people than among Ada's neighbours."
+      "text": "There are fewer fiddlers among Yasmin's neighbours than among Jas's neighbours."
     },
-    "4": {
+    "1": {
+      "a": "neighbours:11",
+      "b": "wheel",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        1,
+        4,
+        7,
+        10,
+        12
+      ],
+      "status": "guilty",
+      "text": "Just as many fiddlers among Marek's neighbours as among the pitches under the big wheel."
+    },
+    "2": {
       "kind": "flavour",
       "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
+      "text": "I've lost my sunglasses. They're on my head, aren't they."
+    },
+    "4": {
+      "group": "role:busker",
+      "kind": "countInGroup",
+      "n": 2,
+      "scope": [
+        3,
+        4,
+        8,
+        9,
+        13
+      ],
+      "status": "guilty",
+      "text": "Among the buskers, I make it exactly two fiddlers."
+    },
+    "5": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I've had grit in my shoes since Easter."
+    },
+    "6": {
+      "a": "neighbours:7",
+      "b": "rides",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14
+      ],
+      "status": "guilty",
+      "text": "Winnie's neighbours and the rides have the same number of fiddlers."
     },
     "8": {
       "kind": "flavour",
       "scope": [],
-      "text": "I have never liked that grandfather clock."
+      "text": "Kiss-me-quick hats are in again. Remember who told you."
     },
     "9": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "My shoes still pinch from the dancing."
+      "a": "food",
+      "b": "role:fortune-teller",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        15
+      ],
+      "status": "guilty",
+      "text": "Fewer fiddlers among the fortune tellers than among the food stalls."
     },
     "10": {
-      "group": "corners",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 0,
+      "a": "neighbours:14",
+      "b": "neighbours:12",
+      "kind": "compareGroups",
+      "relation": "fewer",
       "scope": [
-        0,
-        3,
-        16,
-        19
+        1,
+        7,
+        11,
+        15
       ],
       "status": "innocent",
-      "text": "Moses is innocent, and across corners there are exactly three innocent people in total, counting Moses."
+      "text": "Ivy's neighbours have fewer honest people than Mabel's neighbours."
     },
     "11": {
-      "a": "row 5",
-      "b": "role:driver",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        3,
-        5,
-        10,
-        14,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Among the drivers you will find fewer innocent people than among row 5."
-    },
-    "12": {
-      "group": "edges",
-      "kind": "memberOfCount",
-      "n": 6,
-      "person": 12,
-      "scope": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        7,
-        8,
-        11,
-        12,
-        15,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "guilty",
-      "text": "Sid belongs to edges and is guilty; in all, exactly six guilty people are in that group, Sid included."
-    },
-    "14": {
-      "a": "neighbours:4",
-      "b": "row 2",
+      "a": "wheel",
+      "b": "neighbours:10",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
         0,
         1,
         4,
-        5,
-        6,
         7,
-        8,
-        9
-      ],
-      "status": "innocent",
-      "text": "There are just as many innocent people among Uma's neighbours as among row 2."
-    },
-    "15": {
-      "a": "neighbours:5",
-      "b": "row 4",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        0,
-        1,
-        2,
-        4,
-        6,
-        8,
         9,
         10,
-        12,
-        13,
-        14,
-        15
+        11
       ],
       "status": "innocent",
-      "text": "Among row 4 you will find fewer innocent people than among Vic's neighbours."
+      "text": "Count the honest people in the pitches under the big wheel, then in Vic's neighbours: it's a tie."
     },
-    "17": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "18": {
-      "a": "neighbours:0",
-      "b": "neighbours:11",
+    "12": {
+      "a": "neighbours:12",
+      "b": "neighbours:0",
       "kind": "compareGroups",
-      "relation": "same",
+      "relation": "fewer",
       "scope": [
         1,
         4,
-        5,
-        6,
         7,
         10,
-        14,
-        15
+        11
       ],
       "status": "guilty",
-      "text": "Count the guilty people in Moses's neighbours and in Nell's neighbours; the two counts match."
+      "text": "My neighbours have fewer fiddlers than Eric's neighbours."
     },
-    "19": {
+    "13": {
       "kind": "flavour",
       "scope": [],
-      "text": "I only came for the soup."
+      "text": "I've not sat down since breakfast."
+    },
+    "14": {
+      "group": "neighbours:0",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 10,
+      "scope": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "status": "innocent",
+      "text": "Counting Vic, who's honest, there are exactly three honest people among Eric's neighbours."
+    },
+    "15": {
+      "a": "neighbours:7",
+      "b": "neighbours:4",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        3,
+        5,
+        6,
+        8,
+        14
+      ],
+      "status": "guilty",
+      "text": "Winnie's neighbours and Yasmin's neighbours have the same number of fiddlers."
     }
   },
   "difficulty": {
     "label": "Hard",
     "metrics": {
-      "level2Steps": 10,
+      "level2Steps": 9,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 5,
-      "steps": 19
+      "onlyOneMoveSteps": 8,
+      "steps": 15
     }
   },
   "id": "2026-12-18",
-  "map": "rect-5x4",
+  "map": "funfair-16",
   "people": [
     {
-      "name": "Moses",
+      "name": "Eric",
       "pos": 0,
-      "role": "butler"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Rosa",
+      "name": "Jas",
       "pos": 1,
-      "role": "clerk"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Jonas",
+      "name": "Harriet",
       "pos": 2,
-      "role": "maid"
+      "role": "fortune-teller"
     },
     {
-      "name": "Owen",
+      "name": "Tariq",
       "pos": 3,
-      "role": "driver"
+      "role": "busker"
     },
     {
-      "name": "Uma",
+      "name": "Yasmin",
       "pos": 4,
-      "role": "clerk"
+      "role": "busker"
+    },
+    {
+      "name": "Flo",
+      "pos": 5,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Imran",
+      "pos": 6,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Winnie",
+      "pos": 7,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Bronwen",
+      "pos": 8,
+      "role": "busker"
+    },
+    {
+      "name": "Priya",
+      "pos": 9,
+      "role": "busker"
     },
     {
       "name": "Vic",
-      "pos": 5,
-      "role": "driver"
-    },
-    {
-      "name": "Cyril",
-      "pos": 6,
-      "role": "clerk"
-    },
-    {
-      "name": "Dora",
-      "pos": 7,
-      "role": "butler"
-    },
-    {
-      "name": "Edith",
-      "pos": 8,
-      "role": "butler"
-    },
-    {
-      "name": "Bram",
-      "pos": 9,
-      "role": "maid"
-    },
-    {
-      "name": "Cleo",
       "pos": 10,
-      "role": "driver"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Nell",
+      "name": "Marek",
       "pos": 11,
-      "role": "maid"
+      "role": "fortune-teller"
     },
     {
-      "name": "Sid",
+      "name": "Mabel",
       "pos": 12,
-      "role": "maid"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Lena",
+      "name": "Niamh",
       "pos": 13,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Quinn",
+      "name": "Ivy",
       "pos": 14,
-      "role": "driver"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Ada",
+      "name": "Shona",
       "pos": 15,
-      "role": "clerk"
-    },
-    {
-      "name": "Gwen",
-      "pos": 16,
-      "role": "clerk"
-    },
-    {
-      "name": "Bea",
-      "pos": 17,
-      "role": "driver"
-    },
-    {
-      "name": "Zara",
-      "pos": 18,
-      "role": "butler"
-    },
-    {
-      "name": "Yusuf",
-      "pos": 19,
-      "role": "butler"
+      "role": "ice-cream-seller"
     }
   ],
   "start": [
-    10
+    14
   ],
   "version": 1
 }

@@ -1,0 +1,14 @@
+{
+  "id": "negative-4",
+  "positions": [
+    { "id": "a", "x": -2, "y": -3, "label": "Pier Head" },
+    { "id": "b", "x": -0.5, "y": -3, "label": "Ice Cream Hut" },
+    { "id": "c", "x": -0.5, "y": -2, "label": "Arcade" },
+    { "id": "d", "x": 1.5, "y": 0.5, "label": "Slipway" }
+  ],
+  "neighbours": [["a", "b"], ["b", "c"], ["c", "d"]],
+  "groups": { "pier": ["a", "b", "c"] },
+  "lines": { "top": ["a", "b"] },
+  "groupLabels": { "pier": "the pier" },
+  "lineLabels": { "top": "the top row" }
+}

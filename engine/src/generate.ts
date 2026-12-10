@@ -9,8 +9,7 @@ import type { Clue, Compiled, Roster } from "./clue.ts";
 import { easiestStep } from "./ladder.ts";
 import type { VisibleClue } from "./ladder.ts";
 import type { MapDef } from "./map.ts";
-import { rate, replay } from "./rate.ts";
-import type { Label } from "./rate.ts";
+import type { Label, Metrics } from "./rate.ts";
 import { seeded } from "./rng.ts";
 import type { Rng } from "./rng.ts";
 import { renderClue } from "./text.ts";
@@ -20,8 +19,10 @@ export type GenerateOptions = {
   map: MapDef;
   target: Label;
   seed: string;
-  names: string[];
-  roles: string[];
+  names: readonly string[];
+  roles: readonly string[];
+  /** At least one line per position; each is used at most once per case. */
+  flavour: readonly string[];
   maxAttempts?: number;
   /** Called with the 1-based attempt number before each attempt. */
   onAttempt?: (n: number) => void;
@@ -34,6 +35,9 @@ export class GenerationError extends Error {
   }
 }
 
+/** Stand-in until verifyCase returns the real metrics. */
+const PLACEHOLDER_METRICS: Metrics = { steps: 0, maxLevel: 1, level2Steps: 0, level3Steps: 0, onlyOneMoveSteps: 0 };
+
 type Level = 1 | 2 | 3;
 
 const MAX_LEVEL: Record<Label, Level> = { Easy: 1, Medium: 2, Hard: 2, Expert: 3, Fiendish: 3 };
@@ -41,15 +45,6 @@ const MAX_LEVEL: Record<Label, Level> = { Easy: 1, Medium: 2, Hard: 2, Expert: 3
 const PREFER_MAX: Record<Label, number> = { Easy: 0, Medium: 0.3, Hard: 0.8, Expert: 0.3, Fiendish: 0.8 };
 /** Candidates tried per slot before settling for the first acceptable one. */
 const SAMPLES_PER_SLOT = 200;
-
-const FLAVOUR = [
-  "I only came for the soup.",
-  "Nobody ever listens to me at these dinners.",
-  "I was admiring the wallpaper, if you must know.",
-  "My shoes still pinch from the dancing.",
-  "I have never liked that grandfather clock.",
-  "Somebody keeps humming the same three notes.",
-];
 
 const hasProof = (size: number, clues: Compiled[], k: Knowledge, within?: number): boolean =>
   provable(analyse(size, clues, k, within)).length > 0;
@@ -120,12 +115,10 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
     if (!attached) return null;
   }
 
+  const lines = rng.shuffle(o.flavour);
+  let nextLine = 0;
   for (const p of positions)
-    if (!clues.has(p) && rng.next() < 0.5) clues.set(p, { kind: "flavour", text: rng.pick(FLAVOUR) });
-
-  const logic = new Map(visible.map((v) => [Number(v.id), v.compiled]));
-  const r = replay({ size, answer, start: [start], clues: logic });
-  if (!r.completed || rate(r.metrics) !== target) return null;
+    if (!clues.has(p) && rng.next() < 0.5) clues.set(p, { kind: "flavour", text: lines[nextLine++]! });
 
   const c: CaseFile = {
     id: o.id,
@@ -139,18 +132,21 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
         .map((p) => {
           const clue = clues.get(p)!;
           const scope = indicesOf(compileClue(clue, map, roster).scope);
-          return [String(p), { ...clue, text: renderClue(clue, map, roster, rng), scope }];
+          return [String(p), { ...clue, text: renderClue(clue, map, roster, rng, p), scope }];
         }),
     ),
     answer,
-    difficulty: { label: target, metrics: r.metrics },
+    difficulty: { label: target, metrics: PLACEHOLDER_METRICS },
   };
-  return verifyCase(c, map).ok ? c : null;
+  const v = verifyCase(c, map);
+  return v.ok ? { ...c, difficulty: { label: target, metrics: v.metrics } } : null;
 }
 
 export function generateCase(o: GenerateOptions): CaseFile {
   if (o.names.length < o.map.size)
     throw new GenerationError(`need ${o.map.size} names, got ${o.names.length}`);
+  if (o.flavour.length < o.map.size)
+    throw new GenerationError(`need ${o.map.size} flavour lines, got ${o.flavour.length}`);
   const maxAttempts = o.maxAttempts ?? 200;
   for (let i = 0; i < maxAttempts; i++) {
     o.onAttempt?.(i + 1);

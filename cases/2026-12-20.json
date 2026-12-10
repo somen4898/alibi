@@ -1,356 +1,308 @@
 {
-  "answer": 378452,
+  "answer": 22852,
   "clues": {
     "0": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "1": {
-      "group": "neighbours:3",
-      "kind": "countInGroup",
-      "n": 1,
+      "kind": "countNeighbours",
+      "n": 2,
+      "person": 4,
       "scope": [
-        2,
-        6,
-        7
-      ],
-      "status": "innocent",
-      "text": "There is exactly one innocent person among Xena's neighbours."
-    },
-    "2": {
-      "a": "role:cook",
-      "b": "neighbours:1",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        0,
-        2,
         3,
         4,
-        5,
-        6,
-        8,
-        14,
-        16,
-        18
-      ],
-      "status": "innocent",
-      "text": "There are just as many innocent people among the cooks as among Tilly's neighbours."
-    },
-    "3": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "4": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I only came for the soup."
-    },
-    "5": {
-      "a": "column A",
-      "b": "neighbours:7",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        0,
-        2,
-        3,
-        4,
-        6,
-        8,
-        10,
-        11,
-        12,
-        16
-      ],
-      "status": "innocent",
-      "text": "Among Priya's neighbours you will find fewer innocent people than among column A."
-    },
-    "6": {
-      "a": "row 1",
-      "b": "neighbours:4",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        0,
-        1,
-        2,
-        3,
-        5,
-        8,
         9
       ],
       "status": "innocent",
-      "text": "Among Owen's neighbours you will find more innocent people than among row 1."
+      "text": "Ursula's neighbours? Exactly two honest people, I'd swear to it."
     },
-    "7": {
-      "a": "neighbours:12",
-      "b": "row 5",
-      "kind": "compareGroups",
-      "relation": "more",
+    "1": {
+      "from": 11,
+      "kind": "between",
+      "line": "prom-walk",
+      "n": 0,
       "scope": [
-        8,
-        9,
-        13,
-        16,
-        17,
-        18,
-        19
+        12
       ],
       "status": "innocent",
-      "text": "Count the innocent people in Arlo's neighbours and in row 5; the count is higher in Arlo's neighbours."
+      "text": "Walk the prom from the pier to the funfair and you'll pass no honest people between Bea and Lucas. Don't count either of them.",
+      "to": 13
     },
-    "8": {
-      "group": "row 5",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 16,
+    "2": {
+      "a": "neighbours:9",
+      "b": "role:shrimper",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
-        16,
+        4,
+        8,
+        12,
+        13,
         17,
-        18,
         19
       ],
       "status": "guilty",
-      "text": "Sid is guilty, and across row 5 there are exactly two guilty people in total, counting Sid."
+      "text": "Count the fiddlers in Niamh's neighbours, then in the shrimpers: it's a tie."
     },
-    "9": {
-      "a": "neighbours:16",
-      "b": "column B",
+    "3": {
+      "group": "neighbours:8",
+      "kind": "countInGroup",
+      "n": 3,
+      "scope": [
+        7,
+        9,
+        13
+      ],
+      "status": "innocent",
+      "text": "There are exactly three honest people among Winnie's neighbours."
+    },
+    "5": {
+      "a": "neighbours:14",
+      "b": "neighbours:17",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        13,
+        15,
+        16,
+        18
+      ],
+      "status": "guilty",
+      "text": "Enid's neighbours and Tariq's neighbours have the same number of fiddlers."
+    },
+    "6": {
+      "a": "tram",
+      "b": "prom",
       "kind": "compareGroups",
       "relation": "fewer",
       "scope": [
-        1,
-        5,
-        9,
+        0,
+        10,
+        11,
         12,
         13,
-        17
+        14,
+        15
+      ],
+      "status": "guilty",
+      "text": "More fiddlers among the spots on the prom than among the tram stops."
+    },
+    "7": {
+      "group": "neighbours:9",
+      "kind": "memberOfCount",
+      "n": 1,
+      "person": 8,
+      "scope": [
+        4,
+        8
+      ],
+      "status": "guilty",
+      "text": "There's just the one fiddler among Niamh's neighbours, and it's Winnie."
+    },
+    "8": {
+      "group": "neighbours:12",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 13,
+      "scope": [
+        0,
+        11,
+        13,
+        15
       ],
       "status": "innocent",
-      "text": "Count the innocent people in Sid's neighbours and in column B; the count is lower in Sid's neighbours."
+      "text": "Counting Lucas, who's honest, there are exactly three honest people among Nadia's neighbours."
+    },
+    "9": {
+      "a": "neighbours:10",
+      "b": "neighbours:11",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        5,
+        10,
+        11,
+        12
+      ],
+      "status": "innocent",
+      "text": "There are fewer honest people among Deepak's neighbours than among Bea's neighbours."
     },
     "10": {
       "kind": "flavour",
       "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
+      "text": "If it's windy enough for a windbreak, it's windy enough to go home."
     },
     "11": {
-      "group": "neighbours:5",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 8,
+      "a": "prom",
+      "b": "role:lifeguard",
+      "kind": "compareGroups",
+      "relation": "more",
       "scope": [
         0,
-        1,
         2,
-        4,
         6,
-        8,
-        9,
-        10
+        10,
+        11,
+        12,
+        13,
+        14,
+        18
       ],
-      "status": "innocent",
-      "text": "Lena belongs to Uma's neighbours and is innocent; in all, exactly three innocent people are in that group, Lena included."
+      "status": "guilty",
+      "text": "There are more fiddlers among the spots on the prom than among the lifeguards."
     },
     "12": {
       "kind": "flavour",
       "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
+      "text": "Mind the seaweed. It's like glass when the tide's out."
     },
     "13": {
-      "a": "row 2",
-      "b": "neighbours:3",
+      "group": "role:lifeguard",
+      "kind": "memberOfCount",
+      "n": 2,
+      "person": 6,
+      "scope": [
+        0,
+        2,
+        6,
+        10,
+        18
+      ],
+      "status": "guilty",
+      "text": "Counting Bronwen, who's a fiddler, there are exactly two fiddlers among the lifeguards."
+    },
+    "15": {
+      "a": "neighbours:0",
+      "b": "neighbours:12",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
-        2,
-        4,
-        5,
-        6,
-        7
-      ],
-      "status": "guilty",
-      "text": "There are just as many guilty people among row 2 as among Xena's neighbours."
-    },
-    "16": {
-      "group": "edges",
-      "kind": "memberOfCount",
-      "n": 9,
-      "person": 1,
-      "scope": [
         0,
         1,
-        2,
-        3,
-        4,
-        7,
-        8,
+        10,
         11,
         12,
-        15,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Tilly belongs to edges and is innocent; in all, exactly nine innocent people are in that group, Tilly included."
-    },
-    "17": {
-      "a": "column D",
-      "b": "neighbours:3",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        2,
-        3,
-        6,
-        7,
-        11,
-        15,
-        19
-      ],
-      "status": "guilty",
-      "text": "There are fewer guilty people among column D than among Xena's neighbours."
-    },
-    "18": {
-      "a": "neighbours:2",
-      "b": "neighbours:11",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        1,
-        3,
-        5,
-        6,
-        7,
-        10,
-        14,
+        13,
         15
       ],
-      "status": "innocent",
-      "text": "There are more innocent people among Rosa's neighbours than among Bram's neighbours."
+      "status": "guilty",
+      "text": "Just as many fiddlers among Barney's neighbours as among Nadia's neighbours."
     }
   },
   "difficulty": {
     "label": "Fiendish",
     "metrics": {
-      "level2Steps": 3,
-      "level3Steps": 6,
+      "level2Steps": 0,
+      "level3Steps": 3,
       "maxLevel": 3,
-      "onlyOneMoveSteps": 5,
+      "onlyOneMoveSteps": 4,
       "steps": 19
     }
   },
   "id": "2026-12-20",
-  "map": "rect-5x4",
+  "map": "seafront-20",
   "people": [
     {
-      "name": "Wren",
+      "name": "Barney",
       "pos": 0,
-      "role": "maid"
+      "role": "lifeguard"
+    },
+    {
+      "name": "Jude",
+      "pos": 1,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Gus",
+      "pos": 2,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Elsie",
+      "pos": 3,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Ursula",
+      "pos": 4,
+      "role": "shrimper"
+    },
+    {
+      "name": "Hugh",
+      "pos": 5,
+      "role": "busker"
+    },
+    {
+      "name": "Bronwen",
+      "pos": 6,
+      "role": "lifeguard"
     },
     {
       "name": "Tilly",
-      "pos": 1,
-      "role": "gardener"
-    },
-    {
-      "name": "Rosa",
-      "pos": 2,
-      "role": "driver"
-    },
-    {
-      "name": "Xena",
-      "pos": 3,
-      "role": "cook"
-    },
-    {
-      "name": "Owen",
-      "pos": 4,
-      "role": "gardener"
-    },
-    {
-      "name": "Uma",
-      "pos": 5,
-      "role": "maid"
-    },
-    {
-      "name": "Yusuf",
-      "pos": 6,
-      "role": "gardener"
-    },
-    {
-      "name": "Priya",
       "pos": 7,
-      "role": "driver"
+      "role": "busker"
     },
     {
-      "name": "Lena",
+      "name": "Winnie",
       "pos": 8,
-      "role": "cook"
+      "role": "busker"
     },
     {
-      "name": "Cyril",
+      "name": "Niamh",
       "pos": 9,
-      "role": "maid"
+      "role": "donkey-handler"
     },
     {
-      "name": "Moses",
+      "name": "Deepak",
       "pos": 10,
-      "role": "maid"
-    },
-    {
-      "name": "Bram",
-      "pos": 11,
-      "role": "driver"
-    },
-    {
-      "name": "Arlo",
-      "pos": 12,
-      "role": "driver"
-    },
-    {
-      "name": "Iris",
-      "pos": 13,
-      "role": "gardener"
-    },
-    {
-      "name": "Edith",
-      "pos": 14,
-      "role": "cook"
+      "role": "lifeguard"
     },
     {
       "name": "Bea",
+      "pos": 11,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Nadia",
+      "pos": 12,
+      "role": "shrimper"
+    },
+    {
+      "name": "Lucas",
+      "pos": 13,
+      "role": "shrimper"
+    },
+    {
+      "name": "Enid",
+      "pos": 14,
+      "role": "busker"
+    },
+    {
+      "name": "Imran",
       "pos": 15,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Sid",
+      "name": "Kofi",
       "pos": 16,
-      "role": "cook"
+      "role": "donkey-handler"
     },
     {
-      "name": "Kit",
+      "name": "Tariq",
       "pos": 17,
-      "role": "driver"
+      "role": "shrimper"
     },
     {
-      "name": "Dev",
+      "name": "Shona",
       "pos": 18,
-      "role": "cook"
+      "role": "lifeguard"
     },
     {
-      "name": "Cleo",
+      "name": "Rhys",
       "pos": 19,
-      "role": "gardener"
+      "role": "shrimper"
     }
   ],
   "start": [
-    11
+    8
   ],
   "version": 1
 }
