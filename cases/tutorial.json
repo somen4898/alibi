@@ -1,0 +1,110 @@
+{
+  "answer": 40,
+  "clues": {
+    "0": {
+      "kind": "countNeighbours",
+      "n": 0,
+      "person": 0,
+      "scope": [
+        0,
+        1
+      ],
+      "status": "guilty",
+      "text": "My neighbours? No fiddlers, I'd swear to it."
+    },
+    "1": {
+      "from": 1,
+      "kind": "between",
+      "line": "front-row",
+      "n": 0,
+      "scope": [
+        2
+      ],
+      "status": "guilty",
+      "text": "Between me and Gus, along the front row from the slipway to the café, I count no fiddlers, leaving the two of us out.",
+      "to": 3
+    },
+    "2": {
+      "kind": "countNeighbours",
+      "n": 2,
+      "person": 2,
+      "scope": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "status": "guilty",
+      "text": "Count my neighbours and you'll find exactly two fiddlers."
+    },
+    "3": {
+      "group": "back",
+      "kind": "countInGroup",
+      "n": 1,
+      "scope": [
+        4,
+        5
+      ],
+      "status": "guilty",
+      "text": "There is exactly one fiddler among the back-row huts."
+    },
+    "4": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I'd give anything for a cup of tea and a sit-down."
+    },
+    "5": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Sun's out, flask's out."
+    }
+  },
+  "difficulty": {
+    "label": "Easy",
+    "metrics": {
+      "level2Steps": 0,
+      "level3Steps": 0,
+      "maxLevel": 1,
+      "onlyOneMoveSteps": 3,
+      "steps": 5
+    }
+  },
+  "id": "tutorial",
+  "map": "tutorial-6",
+  "people": [
+    {
+      "name": "Pearl",
+      "pos": 0,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Raj",
+      "pos": 1,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Ivy",
+      "pos": 2,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Gus",
+      "pos": 3,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Kofi",
+      "pos": 4,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Shona",
+      "pos": 5,
+      "role": "ice-cream-seller"
+    }
+  ],
+  "start": [
+    0
+  ],
+  "version": 1
+}
