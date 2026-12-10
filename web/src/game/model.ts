@@ -141,7 +141,8 @@ export function askHint(g: Game, s: GameState): { state: GameState; hint: HintVi
   if (h === null) return { state: s, hint: null };
   const view: HintView = { level: h.level, speakers: h.clueIds.map(Number), area: null, pos: null, status: null };
   if (h.level === 2 && h.area !== null) {
-    view.area = { label: g.map.groupLabels[h.area] ?? "", positions: bitsOf(g.map.groups[h.area] ?? 0) };
+    const label = g.map.groupLabels[h.area];
+    if (label) view.area = { label, positions: bitsOf(g.map.groups[h.area] ?? 0) };
   }
   if (h.level === 3) {
     view.pos = h.pos;
@@ -186,6 +187,13 @@ export function restoreState(g: Game, saved: unknown): GameState | null {
   if (!isCount(o.blocked) || !isCount(o.hints) || !isLevel(o.maxHintLevel) || !isLevel(o.hintDepth)) return null;
   if (typeof o.elapsedMs !== "number" || !Number.isFinite(o.elapsedMs) || o.elapsedMs < 0) return null;
   if (typeof o.saidUseful !== "boolean") return null;
+  if (!(o.hintDepth <= o.maxHintLevel && o.maxHintLevel <= o.hints)) return null;
+  let replayed = newState(g);
+  for (const m of marks) {
+    const r = attempt(g, replayed, m.pos, m.status);
+    if (r.outcome.kind !== "marked") return null;
+    replayed = r.state;
+  }
   return {
     caseId: g.id,
     marks,

@@ -131,9 +131,32 @@ describe("restoreState", () => {
     expect(bad([], { blocked: -1 })).toBeNull();
     expect(bad([], { hints: 1.5 })).toBeNull();
     expect(bad([], { maxHintLevel: 4 })).toBeNull();
+    expect(bad([{ pos: 2, status: "innocent" }])).toBeNull(); // correct but not yet proven
+    expect(bad([{ pos: 2, status: "innocent" }, { pos: 1, status: "guilty" }])).toBeNull(); // unprovable order
+    expect(bad([{ pos: 1, status: "guilty" }, { pos: 2, status: "innocent" }])).not.toBeNull();
     expect(restoreState(g, "junk")).toBeNull();
     expect(restoreState(g, null)).toBeNull();
     expect(restoreState(g, ok)).toEqual(ok);
+  });
+});
+
+describe("restoreState hint counters", () => {
+  it("rejects a give-away hint that was never counted", () => {
+    const ok = newState(g);
+    expect(restoreState(g, { ...ok, hintDepth: 3, hints: 0, maxHintLevel: 0 })).toBeNull();
+    expect(restoreState(g, { ...ok, hintDepth: 2, hints: 3, maxHintLevel: 1 })).toBeNull();
+    expect(restoreState(g, { ...ok, maxHintLevel: 3, hints: 2 })).toBeNull();
+    expect(restoreState(g, { ...ok, hintDepth: 1, hints: 3, maxHintLevel: 3 })).not.toBeNull();
+  });
+});
+
+describe("hint level 2 without a group label", () => {
+  it("falls back to clues only", async () => {
+    const l = await loadFromDisk("tiny");
+    const game = createGame({ ...l, map: { ...l.map, groupLabels: {} } });
+    let s = newState(game);
+    s = askHint(game, s).state;
+    expect(askHint(game, s).hint).toMatchObject({ level: 2, area: null });
   });
 });
 

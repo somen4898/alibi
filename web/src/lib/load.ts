@@ -15,6 +15,9 @@ async function getJson(url: string, fetchFn: typeof fetch): Promise<unknown | nu
 export async function loadCase(id: string, fetchFn: typeof fetch = fetch): Promise<Loaded | null> {
   const file = (await getJson(`/cases/${encodeURIComponent(id)}.json`, fetchFn)) as CaseFile | null;
   if (typeof file !== "object" || file === null || file.id !== id || typeof file.map !== "string") return null;
+  const isObj = (v: unknown): boolean => typeof v === "object" && v !== null;
+  if (!Array.isArray(file.people) || !Array.isArray(file.start) || !isObj(file.clues) || Array.isArray(file.clues))
+    return null;
   try {
     const raw = await getJson(`/maps/${encodeURIComponent(file.map)}.json`, fetchFn);
     if (raw === null) throw new Error(`map ${file.map} could not be fetched`);

@@ -31,6 +31,19 @@ describe("loadCase", () => {
     expect(await loadCase("tiny", bad)).toBeNull();
   });
 
+  it("returns null for a case file missing people or clues", async () => {
+    for (const drop of ["people", "clues", "start"]) {
+      const f: typeof fetch = async (u) => {
+        const res = await diskFetch(u);
+        if (!String(u).startsWith("/cases/")) return res;
+        const body = (await res.json()) as Record<string, unknown>;
+        delete body[drop];
+        return json(body);
+      };
+      expect(await loadCase("tiny", f)).toBeNull();
+    }
+  });
+
   it("returns null on an id mismatch", async () => {
     expect(await loadCase("tiny-3", async (u) => diskFetch(String(u).replace("tiny-3", "tiny")))).toBeNull();
   });
