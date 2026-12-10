@@ -40,6 +40,42 @@ describe("shipped maps", () => {
   });
 });
 
+describe("layout, links and labels", () => {
+  const labelled = parseMap(load("./fixtures/maps/labelled.json"));
+
+  it("layout keeps a label only where the file gives one", () => {
+    expect(labelled.layout).toEqual([
+      { id: "a", x: 0, y: 0, label: "Shellsea" },
+      { id: "b", x: 1, y: 0 },
+      { id: "c", x: 2, y: 0 },
+    ]);
+    expect("label" in labelled.layout[1]!).toBe(false);
+  });
+
+  it("links lists each link once, lower index first", () => {
+    expect(labelled.links).toEqual([
+      [0, 1],
+      [1, 2],
+    ]);
+  });
+
+  it("labels come from the file, falling back to the key", () => {
+    expect(labelled.groupLabels).toEqual({ ends: "the end huts", mid: "mid" });
+    expect(labelled.lineLabels).toEqual({ walk: "the walk from the slipway to the café" });
+    expect(rect.groupLabels["row 1"]).toBe("row 1");
+  });
+
+  it("shipped map links are unique, ordered and sorted", () => {
+    expect(rect.links).toHaveLength(55);
+    expect(round.links).toHaveLength(15);
+    for (const m of [rect, round]) {
+      for (const [a, b] of m.links) expect(a).toBeLessThan(b);
+      expect(new Set(m.links.map(([a, b]) => `${a},${b}`)).size).toBe(m.links.length);
+      expect(m.links).toEqual([...m.links].sort((x, y) => x[0] - y[0] || x[1] - y[1]));
+    }
+  });
+});
+
 describe("rejection rules", () => {
   const cases: [string, string][] = [
     ["twenty-one", "more than 20 positions"],
@@ -50,6 +86,10 @@ describe("rejection rules", () => {
     ["line-not-path", "not a path"],
     ["reserved-group-name", "reserved"],
     ["duplicate-position-id", "duplicate position"],
+    ["label-unknown-key", "unknown group"],
+    ["label-bad-group", 'must be "the "'],
+    ["label-bad-line", "from <A> to <B>"],
+    ["position-no-coords", "numeric x and y"],
   ];
   for (const [name, text] of cases) {
     it(`${name} is rejected (${text})`, () => {
