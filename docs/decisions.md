@@ -76,3 +76,4 @@ Where the changes below conflict with either design doc, the changes win.
 - the high-contrast share-card variant
 - the 100 ms CPU-throttled UI check (the engine benchmark stays)
 - **known gap:** no pencil/notes mode; playtesters will be asked about it.
+| D22 | Linting runs from the repo root (ESLint 10 flat config with typescript-eslint and eslint-plugin-svelte, plus Prettier), using TypeScript 6.0.3 as the parser's TypeScript, while the engine keeps TypeScript 7 for type-checking. It's added as the final web task (Task 18), and the build must finish lint-clean | The user's request (2026-12-10). typescript-eslint 8.75.0 supports TypeScript <6.1, and the engine is on 7.0.2 | Lint config work; two-way |
