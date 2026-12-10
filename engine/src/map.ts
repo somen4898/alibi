@@ -6,6 +6,8 @@ export type RawMap = {
   neighbours: [string, string][];
   groups: Record<string, string[]>;
   lines: Record<string, string[]>;
+  groupLabels?: Record<string, string>;
+  lineLabels?: Record<string, string>;
 };
 
 export type MapDef = {
@@ -15,6 +17,10 @@ export type MapDef = {
   neighbourMask: number[];
   groups: Record<string, number>;
   lines: Record<string, number[]>;
+  layout: { id: string; x: number; y: number; label?: string }[];
+  links: [number, number][];
+  groupLabels: Record<string, string>;
+  lineLabels: Record<string, string>;
 };
 
 export class MapError extends Error {
@@ -31,6 +37,8 @@ const RESERVED_PREFIXES = ["role:", "neighbours:"];
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
+const isStringRecord = (v: unknown): v is Record<string, string> =>
+  isRecord(v) && Object.values(v).every((s) => typeof s === "string");
 const isStringArray = (v: unknown): v is string[] =>
   Array.isArray(v) && v.every((s) => typeof s === "string");
 
@@ -49,6 +57,11 @@ export function validateMap(raw: unknown): string[] {
     }
     if (ids.includes(p["id"])) problems.push(`duplicate position id "${p["id"]}"`);
     ids.push(p["id"]);
+    for (const axis of ["x", "y"])
+      if (!Number.isFinite(p[axis])) {
+        problems.push(`position "${p["id"]}" needs numeric x and y`);
+        break;
+      }
   }
   if (positions.length > MAX_POSITIONS)
     problems.push(`map has more than ${MAX_POSITIONS} positions (${positions.length})`);
@@ -134,6 +147,33 @@ export function validateMap(raw: unknown): string[] {
         }
     }
   }
+
+  const groupLabels = raw["groupLabels"];
+  if (groupLabels !== undefined) {
+    if (!isStringRecord(groupLabels)) {
+      problems.push("groupLabels must be an object of strings");
+    } else {
+      for (const [key, value] of Object.entries(groupLabels)) {
+        if (!isRecord(groups) || !(key in groups))
+          problems.push(`group label for unknown group "${key}"`);
+        if (!/^the [a-z][^\d]*$/.test(value))
+          problems.push(`group label "${value}" must be "the " plus a lowercase word, with no digits`);
+      }
+    }
+  }
+  const lineLabels = raw["lineLabels"];
+  if (lineLabels !== undefined) {
+    if (!isStringRecord(lineLabels)) {
+      problems.push("lineLabels must be an object of strings");
+    } else {
+      for (const [key, value] of Object.entries(lineLabels)) {
+        if (!isRecord(lines) || !(key in lines))
+          problems.push(`line label for unknown line "${key}"`);
+        if (!/^the [a-z][^\d]* from [^\d]+ to [^\d]+$/.test(value))
+          problems.push(`line label "${value}" must read "the <route> from <A> to <B>", with no digits`);
+      }
+    }
+  }
   return problems;
 }
 
@@ -151,6 +191,20 @@ export function parseMap(raw: unknown): MapDef {
     neighbourMask[at(b)]! |= 1 << at(a);
   }
 
+  const linkKeys = new Set<string>();
+  const links: [number, number][] = [];
+  for (const [x, y] of m.neighbours) {
+    const a = Math.min(at(x), at(y));
+    const b = Math.max(at(x), at(y));
+    if (a === b || linkKeys.has(`${a},${b}`)) continue;
+    linkKeys.add(`${a},${b}`);
+    links.push([a, b]);
+  }
+  links.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+
+  const labelsFor = (keys: string[], given: Record<string, string> = {}) =>
+    Object.fromEntries(keys.map((k) => [k, given[k] ?? k]));
+
   return {
     id: m.id,
     size: positionIds.length,
@@ -162,5 +216,14 @@ export function parseMap(raw: unknown): MapDef {
     lines: Object.fromEntries(
       Object.entries(m.lines).map(([name, ids]) => [name, ids.map(at)]),
     ),
+    layout: m.positions.map((p) => ({
+      id: p.id,
+      x: p.x,
+      y: p.y,
+      ...(p.label !== undefined && { label: p.label }),
+    })),
+    links,
+    groupLabels: labelsFor(Object.keys(m.groups), m.groupLabels),
+    lineLabels: labelsFor(Object.keys(m.lines), m.lineLabels),
   };
 }
