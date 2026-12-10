@@ -299,9 +299,10 @@ Every high-contrast text pair clears AAA (7:1).
 
 Design viewport **390×844 CSS px**, portrait, one-handed. Minimum supported width 320px. Above 600px the app is a centred column, max 480px wide; the board can grow to 560px on desktop.
 
-The case screen is budgeted against `100dvh` (never `100vh`, so mobile browser chrome is accounted for). **660px is the minimum height at which the whole screen fits without any scrolling**; at 390×844 there is about 180px of slack, which goes to the board and the clue panel. Top to bottom:
+The case screen is budgeted against `100dvh` (never `100vh`, so mobile browser chrome is accounted for). **660px is the minimum height at which the whole screen fits without any scrolling** (56 header + 28 case line + 360 board + 112 clue panel at 2 rows + 64 action bar + 32 gaps = 652px, rounded up; 680px while the banner shows); at 390×844 there is about 180px of slack, which goes to the board and the clue panel. Top to bottom:
 1. **Header** (56px, sand): "Whelkwise" left; "How to play" and "Settings" buttons right, each an icon above a visible word (see Components > Header).
 2. **Case line** (≈28px): "Case 12 · Wednesday · Medium" and the timer, in `small`, navy muted. One fact, one place.
+   - **Banner slot.** When "Today's case is ready" appears, the banner **replaces the case line** in this row until it is acted on or closed, and the case line returns. The banner is 56px tall (shell surface, Level 0, no shadow: it sits in the layout, never over anything) with its text and a 44px button. The extra 28px comes **from the clue panel first** (down to its 2-row minimum), never from the board's 360px minimum. With the banner showing, the screen fits without scrolling at **680px** or taller (56 header + 56 banner + 360 board + 112 clue panel + 64 action bar + 32 gaps); below 680px the board-scroll fallback (Board fit, step 4) applies until the banner goes.
 3. **Board** (flexible: all the height the other regions leave, never less than 360px): inline SVG. **The sea is always at the top**: a sea band fills the top of the board, with a sea-ink tide line where it meets the sand. Links are drawn as the things they are: walls as short solid navy strokes, paths as dotted lines, water crossings (ferry, rope bridge) as dashed sea-ink lines. People are tokens on the sand.
 4. **Clue panel** (≈ 160–200px at 390×844; minimum 2 clue rows, ≈ 112px, when the board needs room; shell surface, radius lg): the revealed clues as a list of buttons; the list scrolls inside itself if it overflows, the page never does.
 5. **Action bar** (64px, navy, the prom railing): Clem (48px) and "Ask Clem" on the left, "N moves left" on the right. It sits in the thumb zone and respects `env(safe-area-inset-bottom)`.
@@ -333,14 +334,14 @@ The board layout function maps each position's map coordinates to screen pixels,
 6. **Required test** (owned by the Board task): a deterministic test lays out **every map in `engine/maps/`** at **390×664** and **390×844** and asserts rule 1 (centre distance ≥ 56px, no label box overlapping another token or label) and the 8px gap between hit areas from rule 2, with whichever fallback from step 4 the layout chose.
 
 ### Z-index scale
-`--z-board: 1`, `--z-header: 10`, `--z-bar: 20`, `--z-sheet: 30`, `--z-banner: 40`, `--z-dialog: 50`.
+`--z-board: 1`, `--z-header: 10`, `--z-bar: 20`, `--z-sheet: 30`, `--z-dialog: 50`. (The banner sits in the layout and needs no layer.)
 
 ## Elevation & Depth
 
 Flat by default: the world is painted, not stacked. Surfaces are separated by colour region (sand, shell, navy), not by shadow.
 
 - **Level 0** (everything at rest): no shadow. Shell surfaces on sand have no border either; the 1.12:1 tone step plus spacing separates them. Where a surface must read as a control boundary, it gets a 2px navy border.
-- **Level 1** (the move sheet, the "Today's case is ready" banner): `--elev-1: 0 10px 28px -6px rgb(30 42 68 / 0.28), 0 2px 6px rgb(30 42 68 / 0.12)`. Shadow only, no border (declare elevation once).
+- **Level 1** (the move sheet): `--elev-1: 0 10px 28px -6px rgb(30 42 68 / 0.28), 0 2px 6px rgb(30 42 68 / 0.12)`. Shadow only, no border (declare elevation once).
 - **Level 2** (dialogs: settings, how to play): `--elev-2: 0 18px 48px -8px rgb(30 42 68 / 0.35)` over a `rgb(30 42 68 / 0.45)` scrim.
 - **High contrast:** no shadows. Level 1 and 2 surfaces get a 2px ink border instead.
 
@@ -369,9 +370,9 @@ Flat by default: the world is painted, not stacked. Surfaces are separated by co
 - Starting people (given at the start) look exactly like marked people; no special colour.
 
 ### Ring and state vocabulary (the only rings in the app)
-1. **Focus:** a 3px solid ring, offset 2px, navy on light grounds and sand on navy (`--focus-ring`). Every focusable element has it via `:focus-visible`; it is never removed.
+1. **Focus:** off the board, a 3px solid CSS outline at 2px offset (`--focus-width`, `--focus-offset`), navy on light grounds and sand on navy. On the board, a 3px ring drawn at radius 25–28px, 1px clear of the token edge (band table below). Every focusable element has one via `:focus-visible`; it is never removed.
 2. **Selected** (the person whose sheet is open): on the board, the **inverse token** (navy fill, sand glyph; see the band table below) plus the sheet pointing at the token. It is the one state that is not a ring, so it can't collide with the other two.
-3. **Clue scope (the deckchair stripe):** a 4px ring of alternating navy and coral dashes (`stroke-dasharray: 6 4` navy over a coral base), offset 5px. The matching clue gets a 3px coral-ink underline (`text-underline-offset: 4px`) and the accessible state `aria-pressed="true"`. In high contrast the coral base turns ink at 50% so the dashes stay legible as a pattern.
+3. **Clue scope (the deckchair stripe):** the token's own edge becomes a 4px stripe of alternating navy and coral dashes (`stroke-dasharray: 6 4` navy over a coral base) at radius 20–24px, replacing its plain 2px edge. It is not a separate ring and has no offset. The matching clue gets a 3px coral-ink underline (`text-underline-offset: 4px`) and the accessible state `aria-pressed="true"`. In high contrast the coral base turns ink at 50% so the dashes stay legible as a pattern.
 
 **On the board** the three states use separate bands and channels so they never overlap, and nothing reaches past radius 28px, half the 56px minimum centre spacing, so rings on neighbouring tokens never touch. Radii are measured from the token centre on its 22px-radius circle:
 
@@ -379,9 +380,11 @@ Flat by default: the world is painted, not stacked. Surfaces are separated by co
 |---|---|---|
 | Clue scope | the token's own edge becomes the 4px deckchair stripe (replacing its plain 2px edge) | 20–24px |
 | Focus | 3px solid ring (`--color-focus`), 1px clear of the edge | 25–28px |
-| Selected | **inverse token**: navy fill with the mark glyph in sand, no ring | inside 20px |
+| Selected | **inverse token**: navy fill with the mark glyph in sand, no ring; a 1px sand keyline separates the fill from the edge | fill inside 19px, keyline 19–20px |
 
 All three can apply at once (a scoped person, focused, with their sheet open): inverse fill, striped edge and focus ring together, each in its own band. Precedence only matters for colour: the focus ring is always drawn last, on top. The selected token also has `aria-expanded="true"`. Off the board (buttons, clue rows), focus is the CSS outline above.
+
+**Scoped and selected together** (navy fill inside a striped edge): the sand keyline keeps the stripe's navy dashes against sand on both sides, so the pattern reads the same as on an unselected token. Contrast: navy dashes against the sand keyline and the sand ground **11.69:1**; the fill's edge against the keyline 11.69:1; sand glyph on navy fill 11.69:1. The coral dashes (2.79:1 against sand) are never adjacent to the fill and carry no meaning alone; the navy dashes carry the pattern. In high contrast the same pairs are ink against white, 18.71:1.
 
 **Accessible cue for scope:** the selected clue button carries `aria-pressed="true"` and an `aria-describedby` pointing to a visually hidden list of the people it covers ("About: Pearl, Raj, Kofi"), so a screen-reader user hears who the clue covers without scanning the board.
 
@@ -392,7 +395,7 @@ Shell surface, radius lg, each clue a full-width button (≥ 44px) with the spea
 Shell, radius lg, Level 1. Title: the person's name and role (`title`). Two mark buttons side by side, each with its glyph and word: "Honest", "Fiddler". Keyboard: **H**, **F**, **Escape** closes and returns focus to the token. After a blocked move, the sheet's body changes in place to "Not proven yet" (`clue`, navy), Clem's shrug at 48px beside it, and a secondary "Why not?" button; nothing shakes, nothing turns red.
 
 ### Clem's line
-Clem speaks in a speech strip docked to the top of the action bar (shell, radius lg, navy text in `clue`), over the lower edge of the clue panel, never over the board. It is an `aria-live="polite"` region. It closes with a "Close" button or on the next action. **While the strip is open, the clue panel gains bottom padding equal to the strip's height** (measured, `--strip-height`), so no clue can sit hidden under it.
+Clem speaks in a speech strip docked to the top of the action bar (shell, radius lg, navy text in `clue`), over the lower edge of the clue panel, never over the board. It is visual only (not itself a live region); when it opens, its text is announced through the app's single status region (Accessibility). It closes with a "Close" button or on the next action. **While the strip is open, the clue panel gains bottom padding equal to the strip's height** (measured, `--strip-height`), so no clue can sit hidden under it.
 
 ### Hint and Why not?
 Both use Clem's strip. Each hint step needs its own tap, and Clem never offers one unasked.
@@ -410,9 +413,10 @@ Both use Clem's strip. Each hint step needs its own tap, and Clem never offers o
 
 ### Header
 A plain header with an `h1` "Whelkwise" on the left and two buttons on the right: "How to play" and "Settings".
-- **Each button is its icon (24px) above its word** (`small`), 48px tall, as wide as the word plus 8px padding each side (min 44px). The words stay visible at every width.
-- Estimated widths at 14px: "How to play" ≈ 83px, "Settings" ≈ 63px, 8px between them, 12px side padding. With the 28px display title (≈ 145px) that is ≈ 323px, comfortable at 390px.
-- **Below 360px wide** (the 320px minimum), the title steps down to 1.375rem (≈ 115px), so the header totals ≈ 293px and fits 320px without wrapping or truncation. The header test should check for no overflow at 320px.
+- **Each button is its icon (24px) above its word** (`small`), 48px tall, as wide as the word plus horizontal padding (min 44px). The words stay visible at every width; icon-only buttons are not allowed.
+- **From 360px up:** 8px button padding each side, 12px header side padding, 16px between title and buttons, 8px between buttons. Estimated widths ("How to play" ≈ 75px of text, "Settings" ≈ 55px, title at 1.75rem ≈ 145px): 12 + 145 + 16 + (75 + 16) + 8 + (55 + 16) + 12 = **≈ 355px**, which fits 390px with ≈ 35px to spare.
+- **Below 360px** (down to the 320px minimum): the title steps down to 1.375rem (≈ 115px), button padding drops to 4px each side, header side padding to 8px, and the title-to-buttons gap to 12px: 8 + 115 + 12 + (75 + 8) + 8 + (55 + 8) + 8 = **≈ 297px**, which fits 320px with ≈ 23px to spare. No wrapping, no truncation.
+- These widths are estimates from average glyph widths; the app-shell task must check the header for overflow at 320px with the real fonts.
 
 ### Dialogs
 Settings and How to play open as native `<dialog>` with a visible "Close" button, Escape support and focus return. Settings rows are 48px with labelled switches (a switch shows "On"/"Off" as text, not only by knob position).
@@ -423,7 +427,7 @@ Settings and How to play open as native `<dialog>` with a visible "Close" button
 ### Share card preview
 - The preview is the exact share text in a shell panel, `white-space: pre-wrap`, in `body`, navy on shell (13.04:1). The **emoji are part of the text**, not decorative SVG, and screen readers read the text as it will be pasted.
 - It is **selectable as one block** (`user-select: all`, one tap selects the whole card). This is the fallback when the clipboard fails (for example over plain HTTP on a phone): the copy text then tells the player to select the card and copy it.
-- After a successful copy, the word "Copied" appears beside the button as text in a `role="status"` live region; it clears on the next action. No toast animation.
+- After a successful copy, the word "Copied" appears beside the button as visible text, and the same word is announced through the app's single status region; it clears on the next action. No toast animation.
 
 ## Motion
 
@@ -441,7 +445,7 @@ Calm app motion: things settle, they don't bounce. Only `transform` and `opacity
 | `--move-reveal` | 6px | distance a revealed clue slides up while fading in |
 
 - **The one authored moment:** a proven mark lands (glyph scales from 0.8 to 1 over `--dur-state`), then the person's clue slides 6px up and fades in over `--dur-reveal`. That's it. Clem's reactions are expression swaps (crossfade), never motion across the screen.
-- **Banner** ("Today's case is ready"): it docks between the header and the case line, inside the layout (it takes its height from the board region, it never overlays the board or the header). It enters with an 8px slide down plus fade over `--dur-sheet` / `--ease-out`, and leaves with a fade over `--dur-exit` / `--ease-in`.
+- **Banner** ("Today's case is ready"): it takes the case line's slot (Layout, region 2). It enters with an 8px slide down plus fade over `--dur-sheet` / `--ease-out`, and leaves with a fade over `--dur-exit` / `--ease-in`.
 - **Dialogs** (Settings, How to play): enter with a fade plus 8px rise over `--dur-sheet` / `--ease-out` while the scrim fades in; leave with a fade over `--dur-exit` / `--ease-in`.
 - No looping animation anywhere, no parallax, no confetti, no shake.
 - **Reduce motion collapses everything.** When `[data-motion="reduce"]` is set (the setting is on OR `prefers-reduced-motion: reduce` matches), every `--dur-*` token becomes `0ms` and every `animation` and `transition` is `none`. Each moment's end state is its designed still: the mark is simply there, the clue is simply in the list.
@@ -455,7 +459,7 @@ Folded in from `ui-ux-pro-max` (priority 1–2 rules) and the project's decision
 - Visible focus on every focusable element; focus is never obscured by the sheet, the action bar or the banner (scroll or place the sheet so the focused token stays visible).
 - Keyboard: Tab or arrow keys between people (arrows follow drawn links), **H**, **F**, **?**, **Enter/Space** opens the sheet, **Escape** closes it; tab order follows visual order.
 - Headings in order (`h1` Whelkwise, then `h2` per region/dialog). Decorative SVG (`aria-hidden`), meaningful SVG labelled. Icons beside visible words are hidden from the accessibility tree.
-- Status changes ("Not proven yet", moves left, Clem's lines) are announced through one polite live region, as complete phrases.
+- **One status region for the whole app.** A single visually hidden `role="status"` element (`aria-live="polite"`, `aria-atomic="true"`) at the app root announces every status change, as complete phrases: "Not proven yet", Clem's lines (hints, Why not?, "Oh, that's useful.", the solved line), moves left after a mark, "Copied", and "Today's case is ready". No other element is a live region; visible text (the strip, "Copied", the sheet's "Not proven yet") is plain DOM. Writing the same text twice in a row re-announces it by clearing the region first.
 - Never disable zoom; `viewport-fit=cover` with safe-area padding. Feedback within 100ms of a tap.
 - Help stays in the same place on every screen (the header's "How to play").
 - **High contrast follows the system too:** `data-contrast="high"` is set when the setting is on OR `prefers-contrast: more` matches, and updates on media change (the same pattern as reduce motion).
@@ -504,8 +508,8 @@ Folded in from `ui-ux-pro-max` (priority 1–2 rules) and the project's decision
   --header-height: 56px; --bar-height: 64px; --mark-button-height: 56px;
   /* focus and rings */
   --focus-width: 3px; --focus-offset: 2px;
-  --ring-scope-width: 4px; --ring-scope-offset: 5px; /* HTML-side clue scope, if any */
   /* board rings, radii from the token centre (token r = 22px) */
+  --board-select-fill-r: 19px; /* 1px sand keyline from 19 to 20 */
   --board-scope-r-inner: 20px; --board-scope-r-outer: 24px;
   --board-focus-r-inner: 25px; --board-focus-r-outer: 28px;
   /* elevation */
@@ -518,7 +522,7 @@ Folded in from `ui-ux-pro-max` (priority 1–2 rules) and the project's decision
   --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
   --move-reveal: 6px;
   /* layers */
-  --z-board: 1; --z-header: 10; --z-bar: 20; --z-sheet: 30; --z-banner: 40; --z-dialog: 50;
+  --z-board: 1; --z-header: 10; --z-bar: 20; --z-sheet: 30; --z-dialog: 50;
 }
 
 [data-contrast="high"] {
