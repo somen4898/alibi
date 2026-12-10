@@ -102,8 +102,7 @@ export function createStore(ns: string, backing: Storage | null): Store {
   function write(k: string, v: string): boolean {
     memory.set(k, v);
     try {
-      if (!backing) return false;
-      backing.setItem(k, v);
+      backing?.setItem(k, v);
       return true;
     } catch {
       return false;

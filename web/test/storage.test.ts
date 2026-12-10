@@ -193,4 +193,9 @@ describe("store", () => {
     expect(s.importData(exported({ "2026-12-09": result("2026-12-09") }))).toBe(false);
     expect(s.data().results).toEqual({});
   });
+  it("import succeeds in memory-only mode", () => {
+    const s = createStore("whelkwise", null);
+    expect(s.importData(exported({ "2026-12-09": result("2026-12-09") }))).toBe(true);
+    expect(s.data().results["2026-12-09"]?.seconds).toBe(100);
+  });
 });
