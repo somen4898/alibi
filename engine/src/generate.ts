@@ -137,7 +137,7 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
         .map((p) => {
           const clue = clues.get(p)!;
           const scope = indicesOf(compileClue(clue, map, roster).scope);
-          return [String(p), { ...clue, text: renderClue(clue, map, roster, rng), scope }];
+          return [String(p), { ...clue, text: renderClue(clue, map, roster, rng, p), scope }];
         }),
     ),
     answer,
