@@ -89,7 +89,7 @@ describe("rejection rules", () => {
     ["duplicate-position-id", "duplicate position"],
     ["label-unknown-key", "unknown group"],
     ["label-bad-group", 'must be "the "'],
-    ["label-bad-line", "from <A> to <B>"],
+    ["label-bad-line", "line label"],
     ["position-no-coords", "numeric x and y"],
   ];
   for (const [name, text] of cases) {
@@ -170,7 +170,7 @@ describe("beach-huts-10", () => {
 
   it("carries display names and art labels", () => {
     expect(m.groupLabels["striped"]).toBe("the striped huts");
-    expect(m.lineLabels["front-row"]).toBe("the front row from the slipway to the café");
+    expect(m.lineLabels["front-row"]).toBe("the front row");
     expect(m.layout[6]).toEqual({ id: "b1", x: 1, y: 1, label: "Shellsea" });
   });
 });

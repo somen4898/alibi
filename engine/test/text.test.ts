@@ -30,7 +30,7 @@ const samples: { clue: Clue; mentions: string[] }[] = [
   { clue: { kind: "compareGroups", a: "front", b: "back", status: "guilty", relation: "same" }, mentions: ["the front-row huts", "the back-row huts"] },
   { clue: { kind: "parity", group: "striped", status: "innocent", parity: "odd" }, mentions: ["the striped huts", "odd", "honest"] },
   { clue: { kind: "parity", group: "back", status: "guilty", parity: "even" }, mentions: ["the back-row huts", "even", "fiddlers"] },
-  { clue: { kind: "between", line: "front-row", from: 0, to: 3, status: "guilty", n: 1 }, mentions: ["the front row from the slipway to the café", name(0), name(3), "exactly one"] },
+  { clue: { kind: "between", line: "front-row", from: 0, to: 3, status: "guilty", n: 1 }, mentions: ["the front row", name(0), name(3), "exactly one"] },
 ];
 
 const kinds = (status: "innocent" | "guilty", n: number): Clue[] => [
@@ -71,7 +71,7 @@ describe("renderClue", () => {
 
   it("pins the first-person between copy", () => {
     const clue: Clue = { kind: "between", line: "front-row", from: 1, to: 3, status: "guilty", n: 0 };
-    const line = "the front row from the slipway to the café";
+    const line = "the front row";
     const expected = new Set([
       `Along ${line}, there are no fiddlers between me and ${name(3)}, not counting the two of us.`,
       `Walk ${line} and you'll pass no fiddlers between me and ${name(3)}. Don't count either of us.`,
