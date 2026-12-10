@@ -1,0 +1,169 @@
+{
+  "id": "crazy-golf-12",
+  "positions": [
+    {
+      "id": "h1",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "h2",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "h3",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "h4",
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "h5",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "h6",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "h7",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "h8",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "h9",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "h10",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "h11",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "h12",
+      "x": 3,
+      "y": 2
+    }
+  ],
+  "neighbours": [
+    [
+      "h1",
+      "h2"
+    ],
+    [
+      "h2",
+      "h3"
+    ],
+    [
+      "h3",
+      "h4"
+    ],
+    [
+      "h4",
+      "h5"
+    ],
+    [
+      "h5",
+      "h6"
+    ],
+    [
+      "h6",
+      "h7"
+    ],
+    [
+      "h7",
+      "h8"
+    ],
+    [
+      "h8",
+      "h9"
+    ],
+    [
+      "h9",
+      "h10"
+    ],
+    [
+      "h10",
+      "h11"
+    ],
+    [
+      "h11",
+      "h12"
+    ],
+    [
+      "h2",
+      "h7"
+    ],
+    [
+      "h6",
+      "h11"
+    ]
+  ],
+  "groups": {
+    "lighthouse": [
+      "h1",
+      "h2",
+      "h3",
+      "h4"
+    ],
+    "ship": [
+      "h5",
+      "h6",
+      "h7",
+      "h8"
+    ],
+    "waterfall": [
+      "h9",
+      "h10",
+      "h11",
+      "h12"
+    ],
+    "water": [
+      "h2",
+      "h7",
+      "h10"
+    ]
+  },
+  "lines": {
+    "course": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6",
+      "h7",
+      "h8",
+      "h9",
+      "h10",
+      "h11",
+      "h12"
+    ]
+  },
+  "groupLabels": {
+    "lighthouse": "the lighthouse holes",
+    "ship": "the pirate-ship holes",
+    "waterfall": "the waterfall holes",
+    "water": "the water holes"
+  },
+  "lineLabels": {
+    "course": "the course from the first tee to the last hole"
+  }
+}

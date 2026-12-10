@@ -89,6 +89,8 @@ const MAP_WORDS: readonly string[] = [
   "dunroamin", "sea view", "limpet", "bide-a-wee", "sandy toes", "puffin", "shellsea",
   "wits' end", "nook", "low tide", "front-row", "back-row", "huts", "slipway", "café",
   "striped", "front", "back",
+  // crazy-golf-12
+  "lighthouse", "holes", "pirate-ship", "waterfall", "water", "course", "first", "tee", "last", "hole",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
