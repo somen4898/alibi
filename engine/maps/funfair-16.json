@@ -1,0 +1,234 @@
+{
+  "id": "funfair-16",
+  "positions": [
+    {
+      "id": "W",
+      "x": 0,
+      "y": 0,
+      "label": "Big Wheel"
+    },
+    {
+      "id": "r0",
+      "x": 0,
+      "y": -2
+    },
+    {
+      "id": "r1",
+      "x": 1,
+      "y": -1.7321
+    },
+    {
+      "id": "r2",
+      "x": 1.7321,
+      "y": -1
+    },
+    {
+      "id": "r3",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "r4",
+      "x": 1.7321,
+      "y": 1
+    },
+    {
+      "id": "r5",
+      "x": 1,
+      "y": 1.7321
+    },
+    {
+      "id": "r6",
+      "x": 0,
+      "y": 2,
+      "label": "Waltzer"
+    },
+    {
+      "id": "r7",
+      "x": -1,
+      "y": 1.7321
+    },
+    {
+      "id": "r8",
+      "x": -1.7321,
+      "y": 1
+    },
+    {
+      "id": "r9",
+      "x": -2,
+      "y": 0
+    },
+    {
+      "id": "r10",
+      "x": -1.7321,
+      "y": -1
+    },
+    {
+      "id": "r11",
+      "x": -1,
+      "y": -1.7321
+    },
+    {
+      "id": "H",
+      "x": 0,
+      "y": -3,
+      "label": "Helter-Skelter"
+    },
+    {
+      "id": "M",
+      "x": 0,
+      "y": 3,
+      "label": "Hook-a-Duck"
+    },
+    {
+      "id": "G",
+      "x": 0,
+      "y": 4,
+      "label": "Gate"
+    }
+  ],
+  "neighbours": [
+    [
+      "r0",
+      "r1"
+    ],
+    [
+      "r1",
+      "r2"
+    ],
+    [
+      "r2",
+      "r3"
+    ],
+    [
+      "r3",
+      "r4"
+    ],
+    [
+      "r4",
+      "r5"
+    ],
+    [
+      "r5",
+      "r6"
+    ],
+    [
+      "r6",
+      "r7"
+    ],
+    [
+      "r7",
+      "r8"
+    ],
+    [
+      "r8",
+      "r9"
+    ],
+    [
+      "r9",
+      "r10"
+    ],
+    [
+      "r10",
+      "r11"
+    ],
+    [
+      "r11",
+      "r0"
+    ],
+    [
+      "W",
+      "r0"
+    ],
+    [
+      "W",
+      "r3"
+    ],
+    [
+      "W",
+      "r6"
+    ],
+    [
+      "W",
+      "r9"
+    ],
+    [
+      "H",
+      "r0"
+    ],
+    [
+      "G",
+      "M"
+    ],
+    [
+      "M",
+      "r6"
+    ]
+  ],
+  "groups": {
+    "rides": [
+      "W",
+      "H",
+      "r0",
+      "r2",
+      "r4",
+      "r6",
+      "r8",
+      "r10"
+    ],
+    "sideshows": [
+      "r1",
+      "r5",
+      "r7",
+      "r11",
+      "M"
+    ],
+    "food": [
+      "r3",
+      "r9",
+      "G"
+    ],
+    "gate": [
+      "G",
+      "M",
+      "r5",
+      "r6",
+      "r7"
+    ],
+    "wheel": [
+      "r0",
+      "r3",
+      "r6",
+      "r9"
+    ]
+  },
+  "lines": {
+    "midway": [
+      "G",
+      "M",
+      "r6",
+      "W"
+    ],
+    "bunting": [
+      "H",
+      "r0",
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+    ]
+  },
+  "groupLabels": {
+    "rides": "the rides",
+    "sideshows": "the sideshows",
+    "food": "the food stalls",
+    "gate": "the pitches by the gate",
+    "wheel": "the pitches under the big wheel"
+  },
+  "lineLabels": {
+    "midway": "the midway from the gate to the big wheel",
+    "bunting": "the bunting walk from the helter-skelter to the waltzer"
+  }
+}

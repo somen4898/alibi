@@ -98,6 +98,9 @@ const MAP_WORDS: readonly string[] = [
   "lighthouse", "lifeboat station", "north-quay", "boats", "south-quay", "harbour-wall",
   "buoys", "harbour", "mouth", "fishing", "quay", "lifeboat", "station", "punt", "run",
   "north", "south",
+  // funfair-16
+  "big wheel", "waltzer", "helter-skelter", "hook-a-duck", "gate", "rides", "sideshows", "food",
+  "stalls", "pitches", "big", "wheel", "midway", "bunting", "walk",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
