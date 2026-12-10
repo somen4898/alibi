@@ -9,8 +9,7 @@ import type { Clue, Compiled, Roster } from "./clue.ts";
 import { easiestStep } from "./ladder.ts";
 import type { VisibleClue } from "./ladder.ts";
 import type { MapDef } from "./map.ts";
-import { rate, replay } from "./rate.ts";
-import type { Label } from "./rate.ts";
+import type { Label, Metrics } from "./rate.ts";
 import { seeded } from "./rng.ts";
 import type { Rng } from "./rng.ts";
 import { renderClue } from "./text.ts";
@@ -33,6 +32,9 @@ export class GenerationError extends Error {
     this.name = "GenerationError";
   }
 }
+
+/** Stand-in until verifyCase returns the real metrics. */
+const PLACEHOLDER_METRICS: Metrics = { steps: 0, maxLevel: 1, level2Steps: 0, level3Steps: 0, onlyOneMoveSteps: 0 };
 
 type Level = 1 | 2 | 3;
 
@@ -123,10 +125,6 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
   for (const p of positions)
     if (!clues.has(p) && rng.next() < 0.5) clues.set(p, { kind: "flavour", text: rng.pick(FLAVOUR) });
 
-  const logic = new Map(visible.map((v) => [Number(v.id), v.compiled]));
-  const r = replay({ size, answer, start: [start], clues: logic });
-  if (!r.completed || rate(r.metrics) !== target) return null;
-
   const c: CaseFile = {
     id: o.id,
     version: 1,
@@ -143,9 +141,10 @@ function attempt(o: GenerateOptions, rng: Rng): CaseFile | null {
         }),
     ),
     answer,
-    difficulty: { label: target, metrics: r.metrics },
+    difficulty: { label: target, metrics: PLACEHOLDER_METRICS },
   };
-  return verifyCase(c, map).ok ? c : null;
+  const v = verifyCase(c, map);
+  return v.ok ? { ...c, difficulty: { label: target, metrics: v.metrics } } : null;
 }
 
 export function generateCase(o: GenerateOptions): CaseFile {
