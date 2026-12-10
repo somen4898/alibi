@@ -1,222 +1,120 @@
 {
-  "answer": 617772,
+  "answer": 366,
   "clues": {
     "0": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "1": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "2": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "3": {
-      "group": "column C",
-      "kind": "parity",
-      "parity": "odd",
+      "a": "neighbours:9",
+      "b": "slipway-end",
+      "kind": "compareGroups",
+      "relation": "fewer",
       "scope": [
-        2,
+        0,
+        1,
+        4,
         6,
-        10,
-        14,
-        18
+        8
       ],
       "status": "guilty",
-      "text": "There is an odd number of guilty people among column C."
+      "text": "There are fewer fiddlers among Amara's neighbours than among the huts by the slipway."
     },
-    "4": {
-      "group": "neighbours:2",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 7,
+    "1": {
+      "a": "neighbours:9",
+      "b": "neighbours:6",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
         1,
-        3,
-        5,
+        4,
+        7,
+        8
+      ],
+      "status": "guilty",
+      "text": "Just as many fiddlers among Amara's neighbours as among Imran's neighbours."
+    },
+    "2": {
+      "a": "neighbours:7",
+      "b": "neighbours:1",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        2,
         6,
+        8
+      ],
+      "status": "innocent",
+      "text": "More honest people among Lil's neighbours than among Zainab's neighbours."
+    },
+    "3": {
+      "a": "neighbours:5",
+      "b": "neighbours:3",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        2,
+        4,
+        8
+      ],
+      "status": "innocent",
+      "text": "Cyril's neighbours and my neighbours have the same number of honest people."
+    },
+    "4": {
+      "kind": "countNeighbours",
+      "n": 1,
+      "person": 2,
+      "scope": [
+        1,
+        2,
+        3,
         7
       ],
       "status": "innocent",
-      "text": "Yusuf is innocent, and across Felix's neighbours there are exactly three innocent people in total, counting Yusuf."
-    },
-    "5": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "6": {
-      "a": "neighbours:14",
-      "b": "neighbours:13",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "Bea's neighbours and Kit's neighbours hold the same number of innocent people."
+      "text": "Archie's neighbours? Exactly one honest person, I'd swear to it."
     },
     "7": {
-      "a": "role:cook",
-      "b": "neighbours:15",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        3,
-        5,
-        10,
-        11,
-        14,
-        16,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "The cooks and Bram's neighbours hold the same number of innocent people."
-    },
-    "8": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "9": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I was admiring the wallpaper, if you must know."
-    },
-    "10": {
-      "a": "neighbours:19",
-      "b": "neighbours:15",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        10,
-        11,
-        14,
-        15,
-        18,
-        19
-      ],
-      "status": "innocent",
-      "text": "There are more innocent people among Dev's neighbours than among Bram's neighbours."
-    },
-    "11": {
-      "from": 2,
-      "kind": "between",
-      "line": "column C north to south",
-      "n": 1,
-      "scope": [
-        6,
-        10,
-        14
-      ],
-      "status": "innocent",
-      "text": "Between Felix and Edith along column C north to south, not counting either of them, there is exactly one innocent person.",
-      "to": 18
-    },
-    "13": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Somebody keeps humming the same three notes."
-    },
-    "14": {
-      "group": "neighbours:7",
-      "kind": "memberOfCount",
-      "n": 4,
-      "person": 10,
-      "scope": [
-        2,
-        3,
-        6,
-        10,
-        11
-      ],
-      "status": "guilty",
-      "text": "Ada belongs to Yusuf's neighbours and is guilty; in all, exactly four guilty people are in that group, Ada included."
-    },
-    "15": {
-      "group": "column D",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 3,
-      "scope": [
-        3,
-        7,
-        11,
-        15,
-        19
-      ],
-      "status": "guilty",
-      "text": "Xena is guilty. Look at column D, which Xena is part of, and you will find exactly three guilty people, counting Xena."
-    },
-    "16": {
-      "a": "column A",
-      "b": "neighbours:18",
+      "a": "back",
+      "b": "slipway-end",
       "kind": "compareGroups",
       "relation": "more",
       "scope": [
         0,
-        4,
+        1,
+        6,
+        7,
         8,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        19
+        9
       ],
       "status": "innocent",
-      "text": "Count the innocent people in column A and in Edith's neighbours; the count is higher in column A."
+      "text": "Fewer honest people among the huts by the slipway than among the back-row huts."
     },
-    "18": {
-      "group": "neighbours:17",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 12,
+    "8": {
+      "a": "neighbours:0",
+      "b": "neighbours:5",
+      "kind": "compareGroups",
+      "relation": "more",
       "scope": [
-        12,
-        13,
-        14,
-        16,
-        18
+        1,
+        4
       ],
-      "status": "innocent",
-      "text": "Uma is innocent. Look at Iris's neighbours, which Uma is part of, and you will find exactly two innocent people, counting Uma."
+      "status": "guilty",
+      "text": "Fewer fiddlers among Cyril's neighbours than among Gwen's neighbours."
     },
-    "19": {
-      "group": "neighbours:14",
-      "kind": "memberOfCount",
-      "n": 4,
-      "person": 17,
+    "9": {
+      "a": "front",
+      "b": "neighbours:8",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
-        9,
-        10,
-        11,
-        13,
-        15,
-        17,
-        18,
-        19
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9
       ],
       "status": "innocent",
-      "text": "Iris is innocent. Look at Bea's neighbours, which Iris is part of, and you will find exactly four innocent people, counting Iris."
+      "text": "Just as many honest people among the front-row huts as among Stan's neighbours."
     }
   },
   "difficulty": {
@@ -225,116 +123,66 @@
       "level2Steps": 0,
       "level3Steps": 0,
       "maxLevel": 1,
-      "onlyOneMoveSteps": 2,
-      "steps": 19
+      "onlyOneMoveSteps": 4,
+      "steps": 9
     }
   },
   "id": "2026-12-14",
-  "map": "rect-5x4",
+  "map": "beach-huts-10",
   "people": [
     {
-      "name": "Rosa",
+      "name": "Gwen",
       "pos": 0,
-      "role": "driver"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Quinn",
+      "name": "Lil",
       "pos": 1,
-      "role": "gardener"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Felix",
+      "name": "Archie",
       "pos": 2,
-      "role": "driver"
+      "role": "busker"
     },
     {
-      "name": "Xena",
+      "name": "Fergus",
       "pos": 3,
-      "role": "cook"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Zara",
+      "name": "Yasmin",
       "pos": 4,
-      "role": "driver"
+      "role": "busker"
     },
     {
-      "name": "Arlo",
+      "name": "Cyril",
       "pos": 5,
-      "role": "cook"
+      "role": "busker"
     },
     {
-      "name": "Jonas",
+      "name": "Imran",
       "pos": 6,
-      "role": "gardener"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Yusuf",
+      "name": "Zainab",
       "pos": 7,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Cleo",
+      "name": "Stan",
       "pos": 8,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Dora",
+      "name": "Amara",
       "pos": 9,
-      "role": "maid"
-    },
-    {
-      "name": "Ada",
-      "pos": 10,
-      "role": "cook"
-    },
-    {
-      "name": "Nell",
-      "pos": 11,
-      "role": "driver"
-    },
-    {
-      "name": "Uma",
-      "pos": 12,
-      "role": "gardener"
-    },
-    {
-      "name": "Kit",
-      "pos": 13,
-      "role": "driver"
-    },
-    {
-      "name": "Bea",
-      "pos": 14,
-      "role": "maid"
-    },
-    {
-      "name": "Bram",
-      "pos": 15,
-      "role": "maid"
-    },
-    {
-      "name": "Lena",
-      "pos": 16,
-      "role": "cook"
-    },
-    {
-      "name": "Iris",
-      "pos": 17,
-      "role": "gardener"
-    },
-    {
-      "name": "Edith",
-      "pos": 18,
-      "role": "cook"
-    },
-    {
-      "name": "Dev",
-      "pos": 19,
-      "role": "gardener"
+      "role": "deckchair-attendant"
     }
   ],
   "start": [
-    14
+    8
   ],
   "version": 1
 }

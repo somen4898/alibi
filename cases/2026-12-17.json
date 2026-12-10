@@ -1,150 +1,62 @@
 {
-  "answer": 694750,
+  "answer": 242,
   "clues": {
-    "3": {
-      "group": "row 2",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 4,
-      "scope": [
-        4,
-        5,
-        6,
-        7
-      ],
-      "status": "guilty",
-      "text": "Felix is guilty, and across row 2 there are exactly three guilty people in total, counting Felix."
-    },
-    "4": {
-      "a": "row 5",
-      "b": "neighbours:0",
+    "0": {
+      "a": "neighbours:1",
+      "b": "neighbours:4",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
-        1,
-        4,
+        0,
+        2,
+        3,
         5,
-        16,
-        17,
-        18,
-        19
+        6,
+        9
       ],
       "status": "guilty",
-      "text": "There are just as many guilty people among row 5 as among Quinn's neighbours."
+      "text": "Count the fiddlers in Cerys's neighbours, then in Kai's neighbours: it's a tie."
     },
-    "7": {
-      "a": "neighbours:19",
-      "b": "neighbours:8",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        4,
-        5,
-        9,
-        12,
-        13,
-        14,
-        15,
-        18
-      ],
-      "status": "innocent",
-      "text": "Among Dora's neighbours you will find more innocent people than among Yusuf's neighbours."
-    },
-    "8": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I only came for the soup."
-    },
-    "9": {
-      "a": "neighbours:19",
-      "b": "row 3",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        8,
-        9,
-        10,
-        11,
-        14,
-        15,
-        18
-      ],
-      "status": "guilty",
-      "text": "Count the guilty people in Yusuf's neighbours and in row 3; the count is lower in Yusuf's neighbours."
-    },
-    "10": {
-      "a": "neighbours:18",
-      "b": "role:gardener",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        8,
-        9,
-        13,
-        14,
-        15,
-        16,
-        17,
-        19
-      ],
-      "status": "guilty",
-      "text": "Count the guilty people in Kit's neighbours and in the gardeners; the count is higher in Kit's neighbours."
-    },
-    "11": {
-      "group": "neighbours:5",
-      "kind": "parity",
-      "parity": "odd",
+    "1": {
+      "group": "front",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 1,
       "scope": [
         0,
         1,
         2,
+        3,
         4,
-        6,
-        8,
-        9,
-        10
+        5
       ],
       "status": "guilty",
-      "text": "The number of guilty people among Vic's neighbours is odd."
+      "text": "Counting me, and I'm a fiddler, there are exactly three fiddlers among the front-row huts."
     },
-    "12": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Somebody keeps humming the same three notes."
-    },
-    "13": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I have never liked that grandfather clock."
-    },
-    "14": {
-      "group": "neighbours:13",
-      "kind": "memberOfCount",
-      "n": 5,
-      "person": 10,
-      "scope": [
-        8,
-        9,
-        10,
-        12,
-        14,
-        16,
-        17,
-        18
-      ],
-      "status": "innocent",
-      "text": "Ada belongs to Bea's neighbours and is innocent; in all, exactly five innocent people are in that group, Ada included."
-    },
-    "15": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Nobody ever listens to me at these dinners."
-    },
-    "17": {
-      "a": "edges",
-      "b": "neighbours:4",
+    "2": {
+      "a": "neighbours:2",
+      "b": "neighbours:8",
       "kind": "compareGroups",
-      "relation": "same",
+      "relation": "more",
+      "scope": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "status": "guilty",
+      "text": "My neighbours have more fiddlers than Mabel's neighbours."
+    },
+    "3": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Mind the seaweed. It's like glass when the tide's out."
+    },
+    "4": {
+      "a": "role:deckchair-attendant",
+      "b": "front",
+      "kind": "compareGroups",
+      "relation": "fewer",
       "scope": [
         0,
         1,
@@ -152,137 +64,131 @@
         3,
         4,
         5,
+        6,
+        8,
+        9
+      ],
+      "status": "guilty",
+      "text": "The deckchair attendants have fewer fiddlers than the front-row huts."
+    },
+    "5": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Candyfloss for breakfast is allowed on holiday. I checked."
+    },
+    "7": {
+      "a": "neighbours:6",
+      "b": "neighbours:4",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "status": "guilty",
+      "text": "Fewer fiddlers among Kai's neighbours than among Fergus's neighbours."
+    },
+    "8": {
+      "a": "neighbours:8",
+      "b": "neighbours:3",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        2,
+        3,
+        4,
         7,
         8,
-        9,
-        11,
-        12,
-        15,
-        16,
-        17,
-        18,
-        19
+        9
       ],
-      "status": "innocent",
-      "text": "There are just as many innocent people among edges as among Felix's neighbours."
+      "status": "guilty",
+      "text": "Just as many fiddlers among my neighbours as among Ivy's neighbours."
+    },
+    "9": {
+      "group": "role:busker",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 7,
+      "scope": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "status": "guilty",
+      "text": "Bronwen is one of exactly three fiddlers among the buskers."
     }
   },
   "difficulty": {
     "label": "Hard",
     "metrics": {
-      "level2Steps": 5,
+      "level2Steps": 4,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 4,
-      "steps": 19
+      "onlyOneMoveSteps": 3,
+      "steps": 9
     }
   },
   "id": "2026-12-17",
-  "map": "rect-5x4",
+  "map": "beach-huts-10",
   "people": [
     {
-      "name": "Quinn",
+      "name": "Zak",
       "pos": 0,
-      "role": "cook"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Tilly",
+      "name": "Cerys",
       "pos": 1,
-      "role": "butler"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Xena",
+      "name": "Yasmin",
       "pos": 2,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Edith",
+      "name": "Ivy",
       "pos": 3,
-      "role": "cook"
+      "role": "busker"
     },
     {
-      "name": "Felix",
+      "name": "Kai",
       "pos": 4,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Vic",
+      "name": "Raj",
       "pos": 5,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Priya",
+      "name": "Fergus",
       "pos": 6,
-      "role": "butler"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Owen",
+      "name": "Bronwen",
       "pos": 7,
-      "role": "maid"
+      "role": "busker"
     },
     {
-      "name": "Dora",
+      "name": "Mabel",
       "pos": 8,
-      "role": "gardener"
+      "role": "deckchair-attendant"
     },
     {
-      "name": "Wren",
+      "name": "Zainab",
       "pos": 9,
-      "role": "gardener"
-    },
-    {
-      "name": "Ada",
-      "pos": 10,
-      "role": "cook"
-    },
-    {
-      "name": "Hugo",
-      "pos": 11,
-      "role": "butler"
-    },
-    {
-      "name": "Rosa",
-      "pos": 12,
-      "role": "butler"
-    },
-    {
-      "name": "Bea",
-      "pos": 13,
-      "role": "gardener"
-    },
-    {
-      "name": "Gwen",
-      "pos": 14,
-      "role": "cook"
-    },
-    {
-      "name": "Sid",
-      "pos": 15,
-      "role": "butler"
-    },
-    {
-      "name": "Moses",
-      "pos": 16,
-      "role": "gardener"
-    },
-    {
-      "name": "Bram",
-      "pos": 17,
-      "role": "cook"
-    },
-    {
-      "name": "Kit",
-      "pos": 18,
-      "role": "maid"
-    },
-    {
-      "name": "Yusuf",
-      "pos": 19,
-      "role": "gardener"
+      "role": "deckchair-attendant"
     }
   ],
   "start": [
-    14
+    2
   ],
   "version": 1
 }
