@@ -1,0 +1,277 @@
+{
+  "id": "promenade-18",
+  "positions": [
+    {
+      "id": "b0",
+      "x": 0.0,
+      "y": 0,
+      "label": "Donkey Stand"
+    },
+    {
+      "id": "b1",
+      "x": 1.2,
+      "y": 0,
+      "label": "Deckchairs"
+    },
+    {
+      "id": "b2",
+      "x": 2.4,
+      "y": 0,
+      "label": "Lifeguard Tower"
+    },
+    {
+      "id": "b3",
+      "x": 3.6,
+      "y": 0,
+      "label": "Sandcastle Patch"
+    },
+    {
+      "id": "b4",
+      "x": 4.8,
+      "y": 0,
+      "label": "Windbreaks"
+    },
+    {
+      "id": "b5",
+      "x": 6.0,
+      "y": 0,
+      "label": "Rock Pools"
+    },
+    {
+      "id": "p0",
+      "x": 0.0,
+      "y": 1.5,
+      "label": "West Shelter"
+    },
+    {
+      "id": "p1",
+      "x": 1.5,
+      "y": 1.5,
+      "label": "Clock Tower"
+    },
+    {
+      "id": "p2",
+      "x": 3.0,
+      "y": 1.5,
+      "label": "Bandstand"
+    },
+    {
+      "id": "p3",
+      "x": 4.5,
+      "y": 1.5,
+      "label": "East Shelter"
+    },
+    {
+      "id": "p4",
+      "x": 6.0,
+      "y": 1.5,
+      "label": "Tram Stop"
+    },
+    {
+      "id": "s0",
+      "x": 0,
+      "y": 3,
+      "label": "Chippy"
+    },
+    {
+      "id": "s1",
+      "x": 1,
+      "y": 3,
+      "label": "Rock Shop"
+    },
+    {
+      "id": "s2",
+      "x": 2,
+      "y": 3,
+      "label": "Arcade"
+    },
+    {
+      "id": "s3",
+      "x": 3,
+      "y": 3,
+      "label": "Bingo Hall"
+    },
+    {
+      "id": "s4",
+      "x": 4,
+      "y": 3,
+      "label": "Gift Shop"
+    },
+    {
+      "id": "s5",
+      "x": 5,
+      "y": 3,
+      "label": "Ice Cream Parlour"
+    },
+    {
+      "id": "s6",
+      "x": 6,
+      "y": 3,
+      "label": "B&B"
+    }
+  ],
+  "neighbours": [
+    [
+      "s0",
+      "s1"
+    ],
+    [
+      "s1",
+      "s2"
+    ],
+    [
+      "s2",
+      "s3"
+    ],
+    [
+      "s3",
+      "s4"
+    ],
+    [
+      "s4",
+      "s5"
+    ],
+    [
+      "s5",
+      "s6"
+    ],
+    [
+      "p0",
+      "p1"
+    ],
+    [
+      "p1",
+      "p2"
+    ],
+    [
+      "p2",
+      "p3"
+    ],
+    [
+      "p3",
+      "p4"
+    ],
+    [
+      "b0",
+      "b1"
+    ],
+    [
+      "b1",
+      "b2"
+    ],
+    [
+      "b2",
+      "b3"
+    ],
+    [
+      "b3",
+      "b4"
+    ],
+    [
+      "b4",
+      "b5"
+    ],
+    [
+      "s0",
+      "p0"
+    ],
+    [
+      "s3",
+      "p2"
+    ],
+    [
+      "s6",
+      "p4"
+    ],
+    [
+      "p1",
+      "b1"
+    ],
+    [
+      "p3",
+      "b4"
+    ]
+  ],
+  "groups": {
+    "shops": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "prom": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "beach": [
+      "b0",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5"
+    ],
+    "west": [
+      "s0",
+      "s1",
+      "s2",
+      "p0",
+      "p1",
+      "b0",
+      "b1"
+    ],
+    "east": [
+      "s4",
+      "s5",
+      "s6",
+      "p3",
+      "p4",
+      "b4",
+      "b5"
+    ]
+  },
+  "lines": {
+    "shop-row": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "prom-walk": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "sand": [
+      "b0",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5"
+    ]
+  },
+  "groupLabels": {
+    "shops": "the shopfronts",
+    "prom": "the spots on the prom",
+    "beach": "the beach pitches",
+    "west": "the west-end spots",
+    "east": "the east-end spots"
+  },
+  "lineLabels": {
+    "shop-row": "the shopfronts from the chippy to the B&B",
+    "prom-walk": "the prom from the pier end to the lido end",
+    "sand": "the sand from the donkey stand to the rock pools"
+  }
+}

@@ -101,6 +101,12 @@ const MAP_WORDS: readonly string[] = [
   // funfair-16
   "big wheel", "waltzer", "helter-skelter", "hook-a-duck", "gate", "rides", "sideshows", "food",
   "stalls", "pitches", "big", "wheel", "midway", "bunting", "walk",
+  // promenade-18
+  "donkey stand", "deckchairs", "lifeguard tower", "sandcastle patch", "windbreaks", "rock pools",
+  "west shelter", "clock tower", "bandstand", "east shelter", "tram stop", "chippy", "rock shop",
+  "arcade", "bingo hall", "gift shop", "ice cream parlour", "b&b", "shopfronts", "spots", "prom",
+  "beach", "pitches", "west-end", "east-end", "pier", "end", "lido", "sand", "donkey", "stand",
+  "rock", "pools",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
