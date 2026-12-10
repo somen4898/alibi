@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { render, screen } from "@testing-library/svelte";
+import { compile } from "svelte/compiler";
 import { describe, expect, it } from "vitest";
 import Clem from "../src/components/Clem.svelte";
 
@@ -50,15 +53,46 @@ describe("Clem", () => {
     });
   }
 
-  it("has two equal claws (same shape twice, mirrored) in every expression", () => {
+  it("two equal claws: in every expression the claws are mirrored with equal scale", () => {
+    // effective x/y scale of an element, multiplying scale() factors up to the svg root
+    const effectiveScale = (el: Element): [number, number] => {
+      let sx = 1;
+      let sy = 1;
+      for (let n: Element | null = el; n && n.tagName.toLowerCase() !== "svg"; n = n.parentElement) {
+        for (const m of (n.getAttribute("transform") ?? "").matchAll(/scale\(\s*(-?[\d.]+)(?:[\s,]+(-?[\d.]+))?\s*\)/g)) {
+          const x = Number(m[1]);
+          sx *= x;
+          sy *= m[2] === undefined ? x : Number(m[2]);
+        }
+      }
+      return [sx, sy];
+    };
+    const { container } = render(Clem, { expression: "watching" });
     for (const expression of Object.keys(WORDS)) {
-      const { container, unmount } = render(Clem, { expression: expression as keyof typeof WORDS });
-      const claws = container.querySelectorAll('[data-part="claw"]');
-      // two claws per variant group, one group per expression
-      expect(claws.length).toBe(2 * Object.keys(WORDS).length);
-      const shapes = new Set([...claws].map((c) => c.querySelector("path")?.getAttribute("d")));
-      expect(shapes.size).toBe(1);
-      unmount();
+      const layer = container.querySelector(`[data-expression="${expression}"]`)!;
+      const claws = [...layer.querySelectorAll('[data-part="claw"]')];
+      expect(claws, expression).toHaveLength(2);
+      const [left, right] = claws.map(effectiveScale) as [[number, number], [number, number]];
+      expect(left[0], expression).toBeGreaterThan(0);
+      expect(right[0], expression).toBeCloseTo(-left[0]);
+      expect(right[1], expression).toBeCloseTo(left[1]);
     }
+  });
+
+  it("swapping expression moves the active layer and only that one is active", async () => {
+    const { container, rerender } = render(Clem, { expression: "watching" });
+    const active = () => [...container.querySelectorAll('[data-active="true"]')].map((e) => e.getAttribute("data-expression"));
+    expect(active()).toEqual(["watching", "watching"]);
+    await rerender({ expression: "shrug" });
+    expect(active()).toEqual(["shrug", "shrug"]);
+    expect(screen.getByRole("img", { name: /shrugging/ })).toBeInTheDocument();
+  });
+
+  it("switches the crossfade off for reduced motion (media query and [data-motion=reduce])", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/components/Clem.svelte"), "utf8");
+    const css = compile(source, { filename: "Clem.svelte", css: "external" }).css?.code ?? "";
+    expect(css).toMatch(/\.expr[^{}]*\{[^}]*transition:\s*opacity/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.expr[^{}]*\{[^}]*transition:\s*none/);
+    expect(css).toMatch(/\[data-motion="reduce"\][^{}]*\.expr[^{}]*\{[^}]*transition:\s*none/);
   });
 });
