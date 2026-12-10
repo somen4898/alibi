@@ -1,0 +1,42 @@
+{
+  "id": "beach-huts-10",
+  "positions": [
+    { "id": "f1", "x": 0, "y": 0, "label": "Dunroamin" },
+    { "id": "f2", "x": 1, "y": 0, "label": "Sea View" },
+    { "id": "f3", "x": 2, "y": 0, "label": "The Limpet" },
+    { "id": "f4", "x": 3, "y": 0, "label": "Bide-a-Wee" },
+    { "id": "f5", "x": 4, "y": 0, "label": "Sandy Toes" },
+    { "id": "f6", "x": 5, "y": 0, "label": "Puffin" },
+    { "id": "b1", "x": 1, "y": 1, "label": "Shellsea" },
+    { "id": "b2", "x": 2, "y": 1, "label": "Wits' End" },
+    { "id": "b3", "x": 3, "y": 1, "label": "The Nook" },
+    { "id": "b4", "x": 4, "y": 1, "label": "Low Tide" }
+  ],
+  "neighbours": [
+    ["f1", "f2"], ["f2", "f3"], ["f3", "f4"], ["f4", "f5"], ["f5", "f6"],
+    ["b1", "b2"], ["b2", "b3"], ["b3", "b4"],
+    ["f2", "b1"], ["f3", "b2"], ["f4", "b3"], ["f5", "b4"]
+  ],
+  "groups": {
+    "front": ["f1", "f2", "f3", "f4", "f5", "f6"],
+    "back": ["b1", "b2", "b3", "b4"],
+    "slipway-end": ["f1", "f2", "b1"],
+    "cafe-end": ["f5", "f6", "b4"],
+    "striped": ["f1", "f3", "f5", "b2", "b4"]
+  },
+  "lines": {
+    "front-row": ["f1", "f2", "f3", "f4", "f5", "f6"],
+    "back-row": ["b1", "b2", "b3", "b4"]
+  },
+  "groupLabels": {
+    "front": "the front-row huts",
+    "back": "the back-row huts",
+    "slipway-end": "the huts by the slipway",
+    "cafe-end": "the huts by the café",
+    "striped": "the striped huts"
+  },
+  "lineLabels": {
+    "front-row": "the front row from the slipway to the café",
+    "back-row": "the back row from the slipway to the café"
+  }
+}

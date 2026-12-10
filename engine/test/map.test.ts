@@ -1,7 +1,8 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { popcount } from "../src/bits.ts";
 import { MapError, parseMap, validateMap } from "../src/map.ts";
+import { rawMaps, whelkBayMaps } from "./maps.ts";
 
 const load = (path: string): unknown =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -116,5 +117,54 @@ describe("rejection rules", () => {
 
   it("non-object input is a problem, not a crash", () => {
     expect(validateMap(null)).not.toEqual([]);
+  });
+});
+
+describe("every shipped map file", () => {
+  it("validates with no problems", () => {
+    for (const raw of rawMaps()) expect(validateMap(raw), raw.id).toEqual([]);
+  });
+
+  it("is named <id>.json", () => {
+    const files = readdirSync(new URL("../maps/", import.meta.url)).filter((f) => f.endsWith(".json"));
+    expect(files.sort()).toEqual(rawMaps().map((raw) => `${raw.id}.json`).sort());
+  });
+
+  it("Whelk Bay maps label every group and line", () => {
+    for (const raw of whelkBayMaps()) {
+      expect(Object.keys(raw.groupLabels ?? {}).sort(), raw.id).toEqual(Object.keys(raw.groups).sort());
+      expect(Object.keys(raw.lineLabels ?? {}).sort(), raw.id).toEqual(Object.keys(raw.lines).sort());
+    }
+  });
+});
+
+describe("beach-huts-10", () => {
+  const m = parseMap(load("../maps/beach-huts-10.json"));
+
+  it("has the shared-wall shape", () => {
+    expect(m.size).toBe(10);
+    expect(m.links).toHaveLength(12);
+    for (const id of ["f1", "f6"])
+      expect(popcount(m.neighbourMask[m.positionIds.indexOf(id)]!)).toBe(1);
+  });
+
+  it("carries display names and art labels", () => {
+    expect(m.groupLabels["striped"]).toBe("the striped huts");
+    expect(m.lineLabels["front-row"]).toBe("the front row from the slipway to the café");
+    expect(m.layout[6]).toEqual({ id: "b1", x: 1, y: 1, label: "Shellsea" });
+  });
+});
+
+describe("tutorial-6", () => {
+  const m = parseMap(load("../maps/tutorial-6.json"));
+
+  it("has the small tutorial shape", () => {
+    expect(m.size).toBe(6);
+    expect(m.links).toHaveLength(6);
+    for (const id of ["f2", "f3"])
+      expect(popcount(m.neighbourMask[m.positionIds.indexOf(id)]!)).toBe(3);
+    expect(popcount(m.groups["front"]!)).toBe(4);
+    expect(popcount(m.groups["back"]!)).toBe(2);
+    expect(m.lines["front-row"]).toEqual([0, 1, 2, 3]);
   });
 });
