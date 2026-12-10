@@ -27,3 +27,20 @@ node cli/alibi.ts generate --from 2026-12-14 --days 7 --maps maps --out ../cases
 # acceptance rule for a map: 8 dates on that weekday must generate (>= 7/8, each < 30 s)
 node cli/alibi.ts accept-map maps/beach-huts-10.json --weekday Mon
 ```
+
+## Play it locally
+
+The web app lives in `web/` (Node 26+). Run these from there. Nothing is deployed in this phase.
+
+```sh
+npm install && npx playwright install chromium   # first time only
+npm run dev                                      # dev server on localhost
+npm run build && npm run preview                 # production build
+npm run dev:lan                                  # HTTPS on your LAN, for phone testing
+npm test                                         # unit tests
+npm run test:e2e                                 # end-to-end tests
+npm run typecheck
+```
+
+- `?date=YYYY-MM-DD` overrides today's date. It works in dev only and uses separate `whelkwise-dev` storage.
+- `npm run dev:lan` serves a self-signed certificate, so the phone will show a warning to accept. `npm run preview:lan` does the same for the production build. See `docs/playtest.md` for the playtest script.

@@ -1,0 +1,23 @@
+{
+  "id": "tiny-3",
+  "positions": [
+    { "id": "a", "x": 0, "y": 0, "label": "Dunroamin" },
+    { "id": "b", "x": 1, "y": 0, "label": "Sea View" },
+    { "id": "c", "x": 2, "y": 0, "label": "Puffin" }
+  ],
+  "neighbours": [["a", "b"], ["b", "c"]],
+  "groups": {
+    "row": ["a", "b", "c"],
+    "middle": ["b"]
+  },
+  "lines": {
+    "front": ["a", "b", "c"]
+  },
+  "groupLabels": {
+    "row": "the little row",
+    "middle": "the middle hut"
+  },
+  "lineLabels": {
+    "front": "the row from the slipway to the café"
+  }
+}
