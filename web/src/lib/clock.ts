@@ -5,11 +5,12 @@ export function stoppedClock(elapsedMs = 0): Clock {
 }
 
 export function readClock(c: Clock, now: number): number {
-  return c.since === null ? c.elapsedMs : c.elapsedMs + Math.max(0, now - c.since);
+  if (c.since === null || !Number.isFinite(now) || !Number.isFinite(c.since)) return c.elapsedMs;
+  return c.elapsedMs + Math.max(0, now - c.since);
 }
 
 export function startClock(c: Clock, now: number): Clock {
-  return c.since === null ? { elapsedMs: c.elapsedMs, since: now } : c;
+  return c.since === null || !Number.isFinite(now) || !Number.isFinite(c.since) ? { elapsedMs: c.elapsedMs, since: now } : c;
 }
 
 export function pauseClock(c: Clock, now: number): Clock {

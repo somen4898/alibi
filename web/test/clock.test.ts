@@ -22,4 +22,8 @@ describe("clock", () => {
     expect(readClock(c, 4000)).toBe(700);
     expect(pauseClock(c, 4000).elapsedMs).toBe(700);
   });
+  it("ignores a non-finite now", () => {
+    const c = startClock(stoppedClock(700), 5000);
+    expect(readClock(c, Number.NaN)).toBe(700);
+  });
 });

@@ -56,45 +56,65 @@ function validResult(key: string, r: unknown): r is Result {
 }
 
 function validData(d: unknown): d is PlayerData {
-  if (!isObj(d) || d.version !== 1 || !isObj(d.results) || !isObj(d.settings)) return false;
-  return (
-    typeof d.tutorialSeen === "boolean" &&
-    typeof d.settings.highContrast === "boolean" &&
-    typeof d.settings.reduceMotion === "boolean" &&
-    Object.entries(d.results).every(([k, r]) => validResult(k, r))
-  );
+  const { data, clean } = salvage(d);
+  return clean && data !== null;
+}
+
+// Keeps whatever is valid. `clean` is false if anything was dropped or defaulted.
+function salvage(d: unknown): { data: PlayerData | null; clean: boolean } {
+  if (!isObj(d)) return { data: null, clean: false };
+  const out = defaults();
+  let clean = d.version === 1;
+  if (isObj(d.results)) {
+    for (const [k, r] of Object.entries(d.results)) {
+      if (validResult(k, r)) out.results[k] = r;
+      else clean = false;
+    }
+  } else clean = false;
+  const st = isObj(d.settings) ? d.settings : {};
+  for (const name of ["highContrast", "reduceMotion"] as const) {
+    if (typeof st[name] === "boolean") out.settings[name] = st[name];
+    else clean = false;
+  }
+  if (typeof d.tutorialSeen === "boolean") out.tutorialSeen = d.tutorialSeen;
+  else clean = false;
+  return { data: out, clean };
 }
 
 export function createStore(ns: string, backing: Storage | null): Store {
-  const memory = new Map<string, string>();
+  // A key present here (null = removed) shadows the backing value for this session.
+  const memory = new Map<string, string | null>();
   const key = (k: string) => `${ns}:v1:${k}`;
   const dataKey = key("data");
   const eventsKey = key("events");
   const gameKey = (id: string) => key(`game:${id}`);
 
   function read(k: string): string | null {
+    if (memory.has(k)) return memory.get(k) ?? null;
     try {
       const v = backing?.getItem(k);
       if (typeof v === "string") return v;
     } catch {
-      // fall back to memory
+      // nothing readable
     }
-    return memory.get(k) ?? null;
+    return null;
   }
-  function write(k: string, v: string): void {
+  function write(k: string, v: string): boolean {
     memory.set(k, v);
     try {
-      backing?.setItem(k, v);
+      if (!backing) return false;
+      backing.setItem(k, v);
+      return true;
     } catch {
-      // memory copy is authoritative when storage fails
+      return false;
     }
   }
   function remove(k: string): void {
-    memory.delete(k);
+    memory.set(k, null);
     try {
       backing?.removeItem(k);
     } catch {
-      // ignore
+      // tombstone in memory hides it
     }
   }
 
@@ -107,9 +127,9 @@ export function createStore(ns: string, backing: Storage | null): Store {
     } catch {
       parsed = undefined;
     }
-    if (validData(parsed)) return parsed;
-    write(`${dataKey}.corrupt`, raw);
-    return defaults();
+    const { data, clean } = salvage(parsed);
+    if (!clean && read(`${dataKey}.corrupt`) === null) write(`${dataKey}.corrupt`, raw);
+    return data ?? defaults();
   }
 
   function update(fn: (d: PlayerData) => PlayerData): PlayerData {
@@ -164,12 +184,17 @@ export function createStore(ns: string, backing: Storage | null): Store {
       if (!isObj(parsed) || parsed.app !== "whelkwise" || parsed.version !== 1) return false;
       if (!validData(parsed.data)) return false;
       const incoming = parsed.data;
-      update((d) => ({
-        ...d,
-        results: { ...incoming.results, ...d.results },
-        tutorialSeen: d.tutorialSeen || incoming.tutorialSeen,
-      }));
-      return true;
+      const current = data();
+      const next: PlayerData = {
+        ...current,
+        results: { ...incoming.results, ...current.results },
+        tutorialSeen: current.tutorialSeen || incoming.tutorialSeen,
+      };
+      const prior = memory.has(dataKey) ? memory.get(dataKey) : undefined;
+      if (write(dataKey, JSON.stringify(next))) return true;
+      if (prior === undefined) memory.delete(dataKey);
+      else memory.set(dataKey, prior);
+      return false;
     },
     reset() {
       const prefix = `${ns}:v1:`;

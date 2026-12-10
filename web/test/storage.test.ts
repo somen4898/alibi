@@ -139,4 +139,58 @@ describe("store", () => {
     expect(s.data().tutorialSeen).toBe(false);
     expect(localStorage.getItem("whelkwise:v1:data.corrupt")).toBe("{oops");
   });
+
+  it("session writes shadow stale backing data when only writes fail", () => {
+    const stale = {
+      getItem: (k: string) => (k === "whelkwise:v1:game:c" ? '{"old":true}' : null),
+      setItem() {
+        throw new Error("quota");
+      },
+      removeItem() {
+        throw new Error("quota");
+      },
+      key: () => null,
+      length: 0,
+    } as unknown as Storage;
+    const s = createStore("whelkwise", stale);
+    s.update((d) => ({ ...d, tutorialSeen: true }));
+    expect(s.data().tutorialSeen).toBe(true);
+    s.saveGame("c", { new: true });
+    expect(s.loadGame("c")).toEqual({ new: true });
+    s.clearGame("c");
+    expect(s.loadGame("c")).toBeNull();
+  });
+  it("salvages valid results and keeps the first corrupt backup", () => {
+    const blob = {
+      version: 1,
+      results: { "2026-12-09": result("2026-12-09"), "2026-12-10": { date: "x" } },
+      settings: { highContrast: true, reduceMotion: false },
+      tutorialSeen: true,
+    };
+    localStorage.setItem("whelkwise:v1:data", JSON.stringify(blob));
+    const s = createStore("whelkwise", localStorage);
+    const d = s.data();
+    expect(Object.keys(d.results)).toEqual(["2026-12-09"]);
+    expect(d.settings.highContrast).toBe(true);
+    expect(d.tutorialSeen).toBe(true);
+    const first = localStorage.getItem("whelkwise:v1:data.corrupt");
+    expect(first).toBe(JSON.stringify(blob));
+    localStorage.setItem("whelkwise:v1:data", "{oops");
+    s.data();
+    expect(localStorage.getItem("whelkwise:v1:data.corrupt")).toBe(first);
+  });
+  it("import returns false when the backing write fails", () => {
+    const failing = {
+      getItem: () => null,
+      setItem() {
+        throw new Error("quota");
+      },
+      removeItem() {},
+      key: () => null,
+      length: 0,
+    } as unknown as Storage;
+    const s = createStore("whelkwise", failing);
+    expect(s.importData(exported({ "2026-12-09": result("2026-12-09") }))).toBe(false);
+    expect(s.data().results).toEqual({});
+  });
 });
