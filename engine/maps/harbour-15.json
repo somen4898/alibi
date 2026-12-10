@@ -1,0 +1,50 @@
+{
+  "id": "harbour-15",
+  "positions": [
+    { "id": "n1", "x": 1, "y": 0 },
+    { "id": "n2", "x": 2, "y": 0 },
+    { "id": "n3", "x": 3, "y": 0 },
+    { "id": "n4", "x": 4, "y": 0 },
+    { "id": "n5", "x": 5, "y": 0, "label": "Lighthouse" },
+    { "id": "m1", "x": 0, "y": 1 },
+    { "id": "m2", "x": 0, "y": 2 },
+    { "id": "m3", "x": 0, "y": 3 },
+    { "id": "s1", "x": 1, "y": 4 },
+    { "id": "s2", "x": 2, "y": 4 },
+    { "id": "s3", "x": 3, "y": 4 },
+    { "id": "s4", "x": 4, "y": 4 },
+    { "id": "s5", "x": 5, "y": 4, "label": "Lifeboat Station" },
+    { "id": "u1", "x": 3, "y": 1.6 },
+    { "id": "u2", "x": 3, "y": 2.4 }
+  ],
+  "neighbours": [
+    ["n1", "n2"], ["n2", "n3"], ["n3", "n4"], ["n4", "n5"],
+    ["s1", "s2"], ["s2", "s3"], ["s3", "s4"], ["s4", "s5"],
+    ["n1", "m1"], ["m1", "m2"], ["m2", "m3"], ["m3", "s1"],
+    ["u1", "u2"], ["u1", "n3"], ["u2", "s3"]
+  ],
+  "groups": {
+    "north": ["n1", "n2", "n3", "n4", "n5"],
+    "south": ["s1", "s2", "s3", "s4", "s5"],
+    "wall": ["m1", "m2", "m3"],
+    "buoys": ["u1", "u2"],
+    "mouth": ["n4", "n5", "s4", "s5"],
+    "fishing": ["n2", "m2", "s4", "u1"]
+  },
+  "lines": {
+    "quay": ["n5", "n4", "n3", "n2", "n1", "m1", "m2", "m3", "s1", "s2", "s3", "s4", "s5"],
+    "punt": ["n3", "u1", "u2", "s3"]
+  },
+  "groupLabels": {
+    "north": "the north-quay boats",
+    "south": "the south-quay boats",
+    "wall": "the harbour-wall boats",
+    "buoys": "the boats on the buoys",
+    "mouth": "the boats by the harbour mouth",
+    "fishing": "the fishing boats"
+  },
+  "lineLabels": {
+    "quay": "the quay from the lighthouse to the lifeboat station",
+    "punt": "the punt run from the north quay to the south quay"
+  }
+}

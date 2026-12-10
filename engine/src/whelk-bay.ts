@@ -89,6 +89,10 @@ const MAP_WORDS: readonly string[] = [
   "dunroamin", "sea view", "limpet", "bide-a-wee", "sandy toes", "puffin", "shellsea",
   "wits' end", "nook", "low tide", "front-row", "back-row", "huts", "slipway", "café",
   "striped", "front", "back",
+  // harbour-15
+  "lighthouse", "lifeboat station", "north-quay", "boats", "south-quay", "harbour-wall",
+  "buoys", "harbour", "mouth", "fishing", "quay", "lifeboat", "station", "punt", "run",
+  "north", "south",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
