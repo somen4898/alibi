@@ -1,11 +1,15 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import Board from "../src/components/Board.svelte";
 import { createGame, type Game } from "../src/game/model.ts";
 import type { Status } from "../src/lib/engine.ts";
 import { loadFromDisk } from "./helpers.ts";
 
+const here = dirname(fileURLToPath(import.meta.url));
 let g: Game;
 beforeAll(async () => {
   g = createGame(await loadFromDisk("tiny"));
@@ -119,6 +123,38 @@ describe("Board", () => {
       expect(y).toBeGreaterThanOrEqual(vy);
       expect(x + w).toBeLessThanOrEqual(vx + vw);
       expect(y + h).toBeLessThanOrEqual(vy + vh);
+    }
+  });
+
+  it("is one tab stop: roving tabindex follows focus", async () => {
+    const { user } = setup();
+    const tabs = () => screen.getAllByRole("button").filter((b) => b.getAttribute("tabindex") === "0");
+    expect(tabs()).toHaveLength(1);
+    screen.getByRole("button", { name: /^Pearl/ }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(tabs()).toHaveLength(1);
+    expect(tabs()[0]).toBe(screen.getByRole("button", { name: /^Raj/ }));
+    expect(screen.getByRole("button", { name: /^Pearl/ })).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("ignores auto-repeat for H, F, Enter and Space", async () => {
+    const { onmark, onselect } = setup();
+    const raj = screen.getByRole("button", { name: /^Raj/ });
+    for (const key of ["h", "f", "Enter", " "]) await fireEvent.keyDown(raj, { key, repeat: true });
+    expect(onmark).not.toHaveBeenCalled();
+    expect(onselect).not.toHaveBeenCalled();
+  });
+
+  it("uses only token names that DESIGN.md defines, with no fallbacks", () => {
+    const design = readFileSync(join(here, "../DESIGN.md"), "utf8");
+    const block = /## Token implementation[\s\S]*?```css([\s\S]*?)```/.exec(design)![1]!;
+    const defined = new Set([...block.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+    const src = readFileSync(join(here, "../src/components/Board.svelte"), "utf8");
+    const used = [...src.matchAll(/var\((--[a-z0-9-]+)(\s*,)?/g)];
+    expect(used.length).toBeGreaterThan(5);
+    for (const m of used) {
+      expect(defined.has(m[1]!), `${m[1]} is not a DESIGN.md token`).toBe(true);
+      expect(m[2], `${m[1]} has a fallback`).toBeUndefined();
     }
   });
 });

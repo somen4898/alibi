@@ -44,6 +44,7 @@ export const UI = {
   resetNo: "Keep my data",
   streakLine: (n: number) => `🔥 ${n}-day streak`,
   left: (n: number) => `${n} left to mark`,
+  boardLabel: "Map of the people",
   personLabel(name: string, role: string, status: Status | null, highlighted: boolean): string {
     const state = status === null ? "not yet marked" : VOCAB[status].label;
     return `${name}, ${role}, ${state}${highlighted ? ", in the highlighted clue" : ""}`;

@@ -15,11 +15,10 @@
   };
   const { game, statusOf, highlighted, selected, onselect, onmark, onhint }: Props = $props();
 
-  const BOARD_LABEL = "Map of the people";
-
   let box = $state<HTMLDivElement>();
   let boxW = $state(0);
   let boxH = $state(0);
+  let current = $state<number | null>(null);
   let ready = $state(false);
   $effect(() => {
     ready = true;
@@ -33,6 +32,8 @@
       height: boxH > 0 ? boxH : BOARD_MIN_HEIGHT,
     }),
   );
+  // Roving tabindex: the board is one tab stop, on the last focused person, else the selected one, else the first.
+  const tabStop = $derived(current ?? selected ?? game.people[0]?.pos ?? null);
   const personAt = (pos: number) => game.people.find((p) => p.pos === pos);
   const reduceMotion = () => document.documentElement.dataset["motion"] === "reduce";
 
@@ -69,6 +70,10 @@
       if (to !== null) box?.querySelector<SVGGElement>(`[data-pos="${to}"]`)?.focus();
       return;
     }
+    if (e.repeat) {
+      if (["h", "f", "?", "Enter", " "].includes(e.key.toLowerCase())) e.preventDefault();
+      return;
+    }
     const k = e.key.toLowerCase();
     if (k === "h") onmark(pos, "innocent");
     else if (k === "f") onmark(pos, "guilty");
@@ -78,7 +83,8 @@
     e.preventDefault();
   }
 
-  function onfocus(e: FocusEvent) {
+  function onfocus(e: FocusEvent, pos: number) {
+    current = pos;
     (e.currentTarget as SVGGElement).scrollIntoView?.({ block: "nearest", behavior: reduceMotion() ? "instant" : "auto" });
   }
 
@@ -103,7 +109,7 @@
     width={layout.width}
     height={layout.height}
     role="group"
-    aria-label={BOARD_LABEL}
+    aria-label={UI.boardLabel}
   >
     <rect class="sand" x="0" y="0" width={layout.width} height={layout.height} />
     <rect class="sea" x="0" y="0" width={layout.width} height={layout.seaHeight} />
@@ -129,13 +135,13 @@
           class="person"
           class:selected={isSelected}
           role="button"
-          tabindex="0"
+          tabindex={tabStop === pos ? 0 : -1}
           data-pos={pos}
           aria-label={UI.personLabel(person.name, person.role, status, scoped)}
           aria-expanded={isSelected ? "true" : undefined}
           onclick={() => onselect(pos)}
           onkeydown={(e) => onkeydown(e, pos)}
-          onfocus={onfocus}
+          onfocus={(e) => onfocus(e, pos)}
         >
           <rect class="hit" x={t.hit.x} y={t.hit.y} width={t.hit.w} height={t.hit.h} />
           <rect class="label-bg" x={t.label.x} y={t.label.y} width={t.label.w} height={t.label.h} rx="4" aria-hidden="true" />
@@ -184,36 +190,35 @@
 <style>
   .board {
     height: 100%;
-    min-height: var(--board-min-height, 360px);
-    overflow-x: hidden;
+    min-height: var(--board-min-height);
+    overflow-x: auto;
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: manipulation;
     position: relative;
-    z-index: var(--z-board, 1);
-    background: var(--color-ground, #f6e7c8);
+    z-index: var(--z-board);
+    background: var(--color-ground);
   }
   svg {
     display: block;
-    max-width: 100%;
-    font-family: var(--font-text, "Atkinson Hyperlegible Next Variable", system-ui, sans-serif);
+    font-family: var(--font-text);
     -webkit-tap-highlight-color: transparent;
   }
   .sand {
-    fill: var(--color-ground, #f6e7c8);
+    fill: var(--color-ground);
   }
   .sea {
-    fill: var(--color-sea, #a9d3dc);
+    fill: var(--color-sea);
   }
   .tide {
     fill: none;
-    stroke: var(--color-sea-ink, #1f5468);
+    stroke: var(--color-sea-ink);
     stroke-width: 2;
     stroke-linecap: round;
     transform: translateY(2px);
   }
   .link {
-    stroke: var(--color-ink-muted, #4a5670);
+    stroke: var(--color-ink-muted);
     stroke-width: 3;
     stroke-linecap: round;
     stroke-dasharray: 0.1 7;
@@ -228,22 +233,22 @@
   .face {
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform var(--dur-press, 100ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+    transition: transform var(--dur-press) var(--ease-out);
   }
   .person:active .face {
     transform: scale(0.97);
   }
   .disc {
-    fill: var(--color-surface, #fbf4e4);
-    transition: fill var(--dur-state, 180ms) var(--ease-out, ease-out);
+    fill: var(--color-surface);
+    transition: fill var(--dur-state) var(--ease-out);
   }
   .disc.plain-edge {
-    stroke: var(--color-ink, #1e2a44);
+    stroke: var(--color-ink);
     stroke-width: 2;
   }
   @media (hover: hover) and (pointer: fine) {
     .person:hover .disc {
-      fill: var(--color-wet-sand, #ebd5a9);
+      fill: var(--color-sunk);
     }
   }
   .scope-ring circle {
@@ -251,23 +256,23 @@
     stroke-width: 4;
   }
   .scope-base {
-    stroke: var(--color-coral, #e8603c);
+    stroke: var(--color-accent);
   }
   .scope-dash {
-    stroke: var(--color-ink, #1e2a44);
+    stroke: var(--color-ink);
     stroke-dasharray: 6 4;
   }
   .selected .disc,
   .selected:hover .disc {
-    fill: var(--color-ink, #1e2a44);
+    fill: var(--color-ink);
   }
   .keyline {
     fill: none;
-    stroke: var(--color-ground, #f6e7c8);
+    stroke: var(--color-ground);
     stroke-width: 1;
   }
   .mark-glyph {
-    stroke: var(--color-ink, #1e2a44);
+    stroke: var(--color-ink);
     stroke-width: 2.5;
     stroke-linejoin: round;
     transform-box: fill-box;
@@ -277,16 +282,16 @@
     fill: none;
   }
   .mark-fiddler {
-    fill: var(--color-ink, #1e2a44);
+    fill: var(--color-ink);
   }
   .selected .mark-glyph {
-    stroke: var(--color-ground, #f6e7c8);
+    stroke: var(--color-ground);
   }
   .selected .mark-fiddler {
-    fill: var(--color-ground, #f6e7c8);
+    fill: var(--color-ground);
   }
   .ready .mark-glyph {
-    animation: glyph-in var(--dur-state, 180ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+    animation: glyph-in var(--dur-state) var(--ease-out);
   }
   @keyframes glyph-in {
     from {
@@ -299,7 +304,7 @@
   }
   .focus-ring {
     fill: none;
-    stroke: var(--color-focus, #1e2a44);
+    stroke: var(--color-focus);
     stroke-width: 3;
     opacity: 0;
   }
@@ -307,23 +312,23 @@
     opacity: 1;
   }
   .label-bg {
-    fill: var(--color-ground, #f6e7c8);
+    fill: var(--color-ground);
   }
   .name,
   .word {
-    fill: var(--color-ink, #1e2a44);
+    fill: var(--color-ink);
     paint-order: stroke;
-    stroke: var(--color-ground, #f6e7c8);
+    stroke: var(--color-ground);
     stroke-width: 3px;
     stroke-linejoin: round;
   }
   .name {
-    font-size: var(--text-map-label, 0.875rem);
+    font-size: var(--text-map-label);
     font-weight: 700;
   }
   .word {
-    fill: var(--color-ink-muted, #4a5670);
-    font-size: var(--text-map-mark, 0.8125rem);
+    fill: var(--color-ink-muted);
+    font-size: var(--text-map-mark);
     font-weight: 700;
     letter-spacing: 0.02em;
   }

@@ -48,11 +48,55 @@ describe("board fit across every map", () => {
             expect(gap(a.hit, b.hit), `${file} ${i}-${j} hit areas`).toBeGreaterThanOrEqual(8);
           }
         }
-        // fallback chosen: either it fits the board region, or the board scrolls inside itself
-        expect(L.scrolls).toBe(L.height > boardHeightFor(vh));
+        expect(L.ok).toBe(true);
       });
     }
   }
+});
+
+describe("narrow screens", () => {
+  for (const { file, map } of maps) {
+    it(`${file} at 320x568 keeps every rule at the returned width`, () => {
+      const L = layoutBoard({
+        points: map.layout,
+        names: map.layout.map(() => WORST_NAME),
+        width: 320,
+        height: boardHeightFor(568),
+      });
+      expect(L.ok).toBe(true);
+      expect(L.width).toBeGreaterThanOrEqual(320);
+      expect(L.scrollsX).toBe(L.width > 320);
+      for (let i = 0; i < L.tokens.length; i++) {
+        const a = L.tokens[i]!;
+        expect(inside(a.hit, L.width, L.height)).toBe(true);
+        expect(inside(a.label, L.width, L.height)).toBe(true);
+        for (let j = i + 1; j < L.tokens.length; j++) {
+          const b = L.tokens[j]!;
+          expect(Math.hypot(a.cx - b.cx, a.cy - b.cy)).toBeGreaterThanOrEqual(56);
+          expect(gap(a.label, b.label)).toBeGreaterThan(0);
+          expect(gap(a.label, circleRect(b.cx, b.cy))).toBeGreaterThan(0);
+          expect(gap(a.hit, b.hit)).toBeGreaterThanOrEqual(8);
+        }
+      }
+    });
+  }
+
+  it("reports horizontal overflow for a row that cannot fit 320px", () => {
+    const pts = Array.from({ length: 8 }, (_, i) => ({ x: i, y: 0 }));
+    const L = layoutBoard({ points: pts, names: pts.map(() => WORST_NAME), width: 320, height: 360 });
+    expect(L.scrollsX).toBe(true);
+    expect(L.width).toBeGreaterThan(320);
+    expect(L.ok).toBe(true);
+  });
+
+  it("every seeded name is at most 8 characters, which the label spacing assumes", () => {
+    // NAMES is not exported from the engine entry point, so read the list from its source text.
+    const src = readFileSync(join(here, "../../engine/src/whelk-bay.ts"), "utf8");
+    const block = /export const NAMES[^=]*=\s*\[([\s\S]*?)\];/.exec(src)![1]!;
+    const names = [...block.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
+    expect(names.length).toBeGreaterThan(50);
+    for (const n of names) expect(n.length, n).toBeLessThanOrEqual(8);
+  });
 });
 
 describe("layout coordinates", () => {
