@@ -40,7 +40,7 @@ So "better" means, in priority order:
 - **Original setting, cast, clue wording and look.** We copy game mechanics, which is legal, and never names, clue text, characters or visual layout, which are protected [02 §4]. We don't reuse Clues by Sam's grid of cards with emoji faces, and we don't use Murdle's noir portraits.
 - **Clue text must read as written by a person.** Generated clues that all sound alike sank at least one clone: Room Escape Artist publicly declined to recommend Griductive [02 §1a]. The clue templates are hand-written and varied, and the generator only fills them in.
 - **A spoiler-free share card** that explains itself, with no symbol that needs a legend. Roughly: case number, day and difficulty, one row of emoji, time, streak, and a link [03 §4].
-- **Kind streaks:** a monthly free pass, a way to repair a broken streak, and no guilt messages. A server outage never breaks anyone's streak [03 §1].
+- **Kind streaks:** a monthly free pass, a catch-up (yesterday's case can still be played), which is how a broken streak is repaired, and no guilt messages. A server outage never breaks anyone's streak [03 §1].
 - **Accessibility from day one:**
   - Nothing is shown by colour alone.
   - A high-contrast palette, which the share card also uses.
