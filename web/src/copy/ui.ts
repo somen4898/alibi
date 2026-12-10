@@ -43,6 +43,13 @@ export const UI = {
   resetYes: "Yes, delete everything",
   resetNo: "Keep my data",
   streakLine: (n: number) => `🔥 ${n}-day streak`,
+  nextHint: "Next hint",
+  close: "Close",
+  clues: "Clues",
+  clemPointing: "Clem is pointing at this clue",
+  about: (names: string[]) => `About: ${names.join(", ")}`,
+  showAllClues: (n: number) => `Show all clues (${n})`,
+  showFewerClues: "Show fewer clues",
   left: (n: number) => `${n} left to mark`,
   personLabel(name: string, role: string, status: Status | null, highlighted: boolean): string {
     const state = status === null ? "not yet marked" : VOCAB[status].label;
