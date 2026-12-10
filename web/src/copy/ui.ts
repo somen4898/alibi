@@ -25,6 +25,7 @@ export const UI = {
   loading: "Fetching the case…",
   noHint: "I've nothing to add just now. Have another look at the clues.",
   lookAgain: "Look again",
+  saidAbout: (name: string) => `What's been said about ${name}`,
   noCaseCatchUp: "Yesterday's case is still open, if you fancy it.",
   devLatest: (id: string) => `Dev: play ${id}`,
   noCase: "Clem's still setting up today's case.",

@@ -65,6 +65,8 @@ describe("CaseScreen", () => {
     await user.click(within(sheet()).getByRole("button", { name: UI.whyNot }));
     expect(within(sheet()).getByText(new RegExp(`^${whyNot("Raj", "guilty").replace(".", "\\.")}`))).toBeInTheDocument();
     expect(clue("Pearl")).toHaveAttribute("data-referenced", "true");
+    // D25: the sheet also lists the clue itself, since it may cover the panel.
+    expect(within(sheet()).getByRole("region", { name: UI.saidAbout("Raj") })).toHaveTextContent(tiny.file.clues["0"]!.text);
     expect(store.events().some((e) => e.type === "whyNot" && e.pos === 1)).toBe(true);
     expect(token("Raj")).not.toHaveAccessibleName(/Honest|Fiddler/);
   });

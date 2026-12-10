@@ -1,15 +1,19 @@
-import { render, screen } from "@testing-library/svelte";
+import { render, screen, within } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import MoveSheet from "../src/components/MoveSheet.svelte";
 import { shrugLines } from "../src/copy/clem.ts";
+import { UI } from "../src/copy/ui.ts";
 import { live } from "../src/lib/announce.svelte.ts";
 import type { Person, WhyNot } from "../src/game/model.ts";
 
 const raj: Person = { pos: 1, name: "Raj", role: "ice-cream seller", emoji: "", place: "the pier" };
 const blocked: WhyNot = { pos: 1, couldBe: "guilty", clueSpeakers: [0] };
 
-function setup(over: { blocked?: WhyNot | null; whyNotOpen?: boolean } = {}) {
+const pearl: Person = { pos: 0, name: "Pearl", role: "busker", emoji: "🎸", place: null };
+const PEARL_SAID = "My neighbours? Exactly one fiddler, I'd swear to it.";
+
+function setup(over: { blocked?: WhyNot | null; whyNotOpen?: boolean; said?: { person: Person; text: string }[] } = {}) {
   const fns = { onmark: vi.fn(), onwhynot: vi.fn(), onclose: vi.fn() };
   const view = render(MoveSheet, { person: raj, blocked: null, whyNotOpen: false, ...over, ...fns });
   return { ...fns, ...view };
@@ -101,6 +105,31 @@ describe("MoveSheet", () => {
   it("announces Not proven yet when opened blocked, then the exact Why not? sentence", async () => {
     const { rerender } = setup({ blocked, whyNotOpen: false });
     await vi.waitFor(() => expect(live.text).toBe("Not proven yet"));
+    await rerender({ whyNotOpen: true });
+    await vi.waitFor(() => expect(live.text).toBe(SENTENCE));
+  });
+
+  it("Why not? lists the clues it refers to inside the sheet, under the sentence (D25)", () => {
+    setup({ blocked, whyNotOpen: true, said: [{ person: pearl, text: PEARL_SAID }] });
+    const list = within(screen.getByRole("dialog")).getByRole("region", { name: UI.saidAbout("Raj") });
+    expect(list).toHaveTextContent("Pearl");
+    expect(list).toHaveTextContent("busker");
+    expect(list).toHaveTextContent(PEARL_SAID);
+    expect(sentence().compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Scrollable when long, so it is a focusable region for keyboard scrolling.
+    expect(list).toHaveAttribute("tabindex", "0");
+  });
+
+  it("the list is absent until Why not? opens, and absent when nobody has spoken", async () => {
+    const { rerender } = setup({ blocked, whyNotOpen: false, said: [{ person: pearl, text: PEARL_SAID }] });
+    expect(screen.queryByText(PEARL_SAID)).toBeNull();
+    await rerender({ blocked: { pos: 1, couldBe: "innocent", clueSpeakers: [] }, whyNotOpen: true, said: [] });
+    expect(screen.queryByRole("region", { name: UI.saidAbout("Raj") })).toBeNull();
+    expect(sentence().textContent).toContain("Nobody's said anything about Raj yet.");
+  });
+
+  it("announces only the sentence, never the listed clues", async () => {
+    const { rerender } = setup({ blocked, whyNotOpen: false, said: [{ person: pearl, text: PEARL_SAID }] });
     await rerender({ whyNotOpen: true });
     await vi.waitFor(() => expect(live.text).toBe(SENTENCE));
   });

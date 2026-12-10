@@ -13,10 +13,13 @@
     onmark,
     onwhynot,
     onclose,
+    said = [],
   }: {
     person: Person;
     blocked: WhyNot | null;
     whyNotOpen: boolean;
+    /** D25: the visible clues Why not? refers to, listed in the sheet (which may cover the clue panel). */
+    said?: { person: Person; text: string }[];
     onmark: (status: Status) => void;
     onwhynot: () => void;
     onclose: () => void;
@@ -94,6 +97,24 @@
     <button type="button" class="why" aria-expanded={whyNotOpen} onclick={onwhynot}>{UI.whyNot}</button>
     {#if whyNotOpen}
       <p class="why-text">{whyNotText}</p>
+      {#if said.length > 0}
+        <!-- Plain text, not announced: the status region speaks only the sentence above. -->
+        <!-- A scrollable region must be keyboard-focusable (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <div class="said" role="region" aria-label={UI.saidAbout(person.name)} tabindex="0">
+          <ul>
+            {#each said as s (s.person.pos)}
+              <li>
+                <span class="who">
+                  {#if s.person.emoji}<span aria-hidden="true">{s.person.emoji}</span>{/if}
+                  <b>{s.person.name}</b> · {s.person.role}
+                </span>
+                <span class="said-text">{s.text}</span>
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
     {/if}
   {/if}
 </div>
@@ -193,6 +214,44 @@
   .why-text {
     margin: 0;
     font-size: var(--text-body);
+  }
+  /* About three clues tall, then it scrolls inside itself. */
+  .said {
+    /* Keep its own height in the sheet's column; on a short screen the sheet scrolls, not a squashed list. */
+    flex: none;
+    max-height: 13.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-ground);
+    border-radius: var(--radius-md);
+  }
+  .said ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .said li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .said .who {
+    font-size: var(--text-small);
+    line-height: 1.3;
+    color: var(--color-ink-muted);
+  }
+  .said .who b {
+    color: var(--color-ink);
+  }
+  .said-text {
+    font-size: var(--text-body);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
   :global([data-contrast="high"]) .sheet {
     border: 2px solid var(--color-ink);

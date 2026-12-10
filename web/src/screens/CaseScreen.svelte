@@ -80,6 +80,16 @@
     if (last === "whyNot" && blocked !== null && whyNotOpen) return new Set(blocked.clueSpeakers);
     return none;
   });
+  // D25: the clues Why not? refers to, for the sheet to list (the same visible clues the panel highlights).
+  const said = $derived(
+    blocked === null
+      ? []
+      : blocked.clueSpeakers.flatMap((sp) => {
+          const c = clues.find((v) => v.speaker === sp);
+          const p = game.people.find((q) => q.pos === sp);
+          return c && p ? [{ person: p, text: c.text }] : [];
+        }),
+  );
   const selectedPerson = $derived(selected === null ? null : (game.people.find((p) => p.pos === selected) ?? null));
   const nameOf = (pos: number) => game.people.find((p) => p.pos === pos)?.name ?? "";
 
@@ -136,6 +146,7 @@
     window.addEventListener("pageshow", onpageshow);
     window.addEventListener("resize", placeSheet);
     window.addEventListener("orientationchange", placeSheet);
+    window.addEventListener("scroll", placeSheet, { passive: true });
     return () => {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onvisibility);
@@ -143,6 +154,7 @@
       window.removeEventListener("pageshow", onpageshow);
       window.removeEventListener("resize", placeSheet);
       window.removeEventListener("orientationchange", placeSheet);
+      window.removeEventListener("scroll", placeSheet);
       // Teardown reads $state as it was before the destroying update (the solve), so a plain flag records it.
       if (!done) save();
     };
@@ -151,6 +163,7 @@
   // ---- play ----
   let play: HTMLDivElement | undefined = $state();
   let askClem: AskClem | undefined = $state();
+  let barEl: HTMLDivElement | undefined = $state();
   let askSlot: HTMLDivElement | undefined = $state();
 
   async function focusPerson(pos: number) {
@@ -253,10 +266,13 @@
     last = "whyNot";
     selectedClue = null;
     store.logEvent({ ...base(), type: "whyNot", pos: blocked.pos });
-    // On short screens the sheet scrolls inside itself; show the answer, which ends the sheet.
+    // On short screens the sheet scrolls inside itself: bring the answer's first line to the top of it.
+    await tick();
+    placeSheet();
     await tick();
     const sheet = play?.querySelector<HTMLElement>('[role="dialog"]');
-    if (sheet) sheet.scrollTop = sheet.scrollHeight;
+    const answer = sheet?.querySelector<HTMLElement>(".why-text");
+    if (sheet && answer) sheet.scrollTop += answer.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 16;
   }
 
   function selectClue(speaker: number | null) {
@@ -280,7 +296,10 @@
     const token = play.querySelector<SVGGElement>(`[data-pos="${selected}"]`);
     const sheet = play.querySelector<HTMLElement>('[role="dialog"]');
     if (!token) return;
-    const area = play.getBoundingClientRect();
+    const box = play.getBoundingClientRect();
+    // Never over the docked action bar: on short screens the page scrolls and the bar overlays the play area.
+    const barTop = barEl?.getBoundingClientRect().top ?? box.bottom;
+    const area = { top: box.top, bottom: Math.min(box.bottom, barTop), left: box.left };
     const t = token.getBoundingClientRect();
     const gap = 8;
     const height = sheet?.scrollHeight ?? 0;
@@ -302,16 +321,19 @@
       const top = p.side === "below" ? p.edge : p.edge - height;
       return { ...p, fits: p.room >= height, covers: covered(top, top + height), distance: Math.abs(p.edge - (p.side === "below" ? t.bottom : t.top)) };
     });
-    // Fits first, then covers the fewest people, then stays closest to the token, then has the most room.
-    const best = scored.sort(
-      (a, b) => Number(b.fits) - Number(a.fits) || a.covers - b.covers || a.distance - b.distance || b.room - a.room,
+    // Where it fits: covers the fewest people, then stays closest to the token. Where nothing fits (a short
+    // screen, a tall sheet): the most room, and the sheet scrolls inside itself.
+    const best = scored.sort((a, b) =>
+      a.fits && b.fits
+        ? a.covers - b.covers || a.distance - b.distance || b.room - a.room
+        : Number(b.fits) - Number(a.fits) || b.room - a.room,
     )[0]!;
     const x = Math.round(t.left + t.width / 2 - area.left - gap);
     const maxHeight = Math.max(0, Math.round(best.room));
     sheetStyle =
       best.side === "below"
-        ? `top: ${Math.round(best.edge - area.top)}px; max-height: ${maxHeight}px; --sheet-origin: ${x}px 0`
-        : `bottom: ${Math.round(area.bottom - best.edge)}px; max-height: ${maxHeight}px; --sheet-origin: ${x}px 100%`;
+        ? `top: ${Math.round(best.edge - box.top)}px; max-height: ${maxHeight}px; --sheet-origin: ${x}px 0`
+        : `bottom: ${Math.round(box.bottom - best.edge)}px; max-height: ${maxHeight}px; --sheet-origin: ${x}px 100%`;
   }
   $effect(() => {
     void selected;
@@ -393,6 +415,7 @@
           person={selectedPerson}
           {blocked}
           {whyNotOpen}
+          {said}
           onmark={(status) => mark(selectedPerson.pos, status)}
           onwhynot={toggleWhyNot}
           onclose={closeSheet}
@@ -412,7 +435,7 @@
     </div>
   </div>
 
-  <div class="bar">
+  <div class="bar" bind:this={barEl}>
     <span class="frame"><Clem expression="watching" size={40} decorative /></span>
     <div class="ask-slot" bind:this={askSlot}>
       <AskClem

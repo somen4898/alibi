@@ -22,6 +22,7 @@ function corpus(): string[] {
   }
   for (const s of STATUSES) out.push(clem.whyNot("Gus", s));
   out.push(clem.whyNotClues("Gus", true), clem.whyNotClues("Gus", false));
+  out.push(UI.saidAbout("Gus"));
   return out;
 }
 
