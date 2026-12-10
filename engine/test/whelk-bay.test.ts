@@ -5,10 +5,11 @@ import {
   FLAVOUR,
   NAMES,
   ROLES,
+  SCHEDULE,
   VOCAB,
   findBanned,
 } from "../src/whelk-bay.ts";
-import { whelkBayMaps } from "./maps.ts";
+import { rawMaps, whelkBayMaps } from "./maps.ts";
 
 describe("VOCAB", () => {
   it("names the two statuses for players", () => {
@@ -95,5 +96,15 @@ describe("findBanned", () => {
     ["a.b", ["a+b"], []],
   ])("%s", (text, words, expected) => {
     expect(findBanned(text, words)).toEqual(expected);
+  });
+});
+
+describe("SCHEDULE", () => {
+  it("covers Mon to Sun", () => {
+    expect(Object.keys(SCHEDULE)).toEqual(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
+  });
+  it("names only maps that exist", () => {
+    const ids = rawMaps().map((m) => m.id);
+    for (const id of Object.values(SCHEDULE)) expect(ids).toContain(id);
   });
 });

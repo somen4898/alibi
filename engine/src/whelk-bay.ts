@@ -127,3 +127,13 @@ export function findBanned(text: string, words: readonly string[]): string[] {
     new RegExp(`(?<![\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(text),
   );
 }
+
+export const SCHEDULE = {
+  Mon: "beach-huts-10",
+  Tue: "crazy-golf-12",
+  Wed: "pier-14",
+  Thu: "harbour-15",
+  Fri: "funfair-16",
+  Sat: "promenade-18",
+  Sun: "seafront-20",
+} as const;

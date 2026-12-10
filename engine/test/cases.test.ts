@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { fromJSON, toJSON, verifyCase } from "../src/case.ts";
 import { parseMap, type MapDef } from "../src/map.ts";
 import { labelForWeekday } from "../src/rate.ts";
-import { BANNED_EVERYWHERE, FLAVOUR, NAMES, ROLES, findBanned } from "../src/whelk-bay.ts";
+import { BANNED_EVERYWHERE, FLAVOUR, NAMES, ROLES, SCHEDULE, findBanned } from "../src/whelk-bay.ts";
 
 const casesDir = new URL("../../cases/", import.meta.url);
 const mapsDir = new URL("../maps/", import.meta.url);
@@ -30,7 +30,11 @@ describe("committed cases", () => {
     const v = verifyCase(c, map!);
     expect(v.problems).toEqual([]);
     expect(v.ok).toBe(true);
-    if (/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) expect(c.difficulty.label).toBe(labelForWeekday(c.id));
+    if (/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) {
+      expect(c.difficulty.label).toBe(labelForWeekday(c.id));
+      const weekday = new Date(`${c.id}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+      expect(c.map).toBe(SCHEDULE[weekday as keyof typeof SCHEDULE]);
+    }
   });
   it.each(files)("%s round-trips byte-identically", (file) => {
     const s = readFileSync(new URL(file, casesDir), "utf8");

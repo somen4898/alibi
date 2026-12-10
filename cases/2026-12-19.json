@@ -1,167 +1,291 @@
 {
-  "answer": 344,
+  "answer": 217890,
   "clues": {
-    "1": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "The penny falls owe me a fortune."
-    },
-    "2": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I came here for a quiet day and somebody brought a kazoo."
-    },
-    "3": {
-      "group": "neighbours:7",
-      "kind": "parity",
-      "parity": "odd",
+    "0": {
+      "a": "neighbours:14",
+      "b": "neighbours:0",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
-        2,
+        1,
+        8,
+        13,
+        15
+      ],
+      "status": "guilty",
+      "text": "Just as many fiddlers among Joyce's neighbours as among my neighbours."
+    },
+    "1": {
+      "group": "role:ice-cream-seller",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 13,
+      "scope": [
+        5,
         6,
-        8
+        8,
+        9,
+        11,
+        13
       ],
       "status": "innocent",
-      "text": "There's an odd number of honest people among Enid's neighbours."
+      "text": "Sunil is one of exactly three honest people among the ice cream sellers."
     },
-    "4": {
-      "group": "back",
+    "2": {
+      "group": "role:rock-maker",
       "kind": "memberOfCount",
-      "n": 2,
-      "person": 6,
+      "n": 4,
+      "person": 10,
       "scope": [
+        0,
+        3,
+        4,
+        10,
+        14,
+        16
+      ],
+      "status": "innocent",
+      "text": "Counting Mo, who's honest, there are exactly four honest people among the rock makers."
+    },
+    "3": {
+      "group": "neighbours:13",
+      "kind": "parity",
+      "parity": "even",
+      "scope": [
+        12,
+        14
+      ],
+      "status": "guilty",
+      "text": "Among Sunil's neighbours, the number of fiddlers is even, not odd."
+    },
+    "5": {
+      "group": "neighbours:16",
+      "kind": "countInGroup",
+      "n": 1,
+      "scope": [
+        15,
+        17
+      ],
+      "status": "innocent",
+      "text": "Exactly one honest person in Marek's neighbours. I counted twice."
+    },
+    "7": {
+      "a": "role:ice-cream-seller",
+      "b": "neighbours:1",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        2,
+        5,
         6,
         7,
         8,
-        9
-      ],
-      "status": "guilty",
-      "text": "Counting Asha, who's a fiddler, there are exactly two fiddlers among the back-row huts."
-    },
-    "5": {
-      "a": "neighbours:6",
-      "b": "neighbours:8",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        1,
-        3,
-        7,
-        9
-      ],
-      "status": "guilty",
-      "text": "There are fewer fiddlers among Asha's neighbours than among Rosa's neighbours."
-    },
-    "6": {
-      "group": "role:donkey-handler",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 5,
-      "scope": [
-        2,
-        3,
-        5,
-        7,
-        8
+        9,
+        11,
+        13
       ],
       "status": "innocent",
-      "text": "Bilal is one of exactly three honest people among the donkey handlers."
-    },
-    "7": {
-      "a": "neighbours:0",
-      "b": "neighbours:9",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        1,
-        4,
-        8
-      ],
-      "status": "innocent",
-      "text": "There are more honest people among Barney's neighbours than among Tilly's neighbours."
+      "text": "The ice cream sellers and Pip's neighbours have the same number of honest people."
     },
     "8": {
-      "group": "front",
-      "kind": "memberOfCount",
-      "n": 4,
-      "person": 1,
+      "a": "neighbours:14",
+      "b": "neighbours:12",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        8,
+        11,
+        13,
+        15
+      ],
+      "status": "innocent",
+      "text": "Just as many honest people among Joyce's neighbours as among Tariq's neighbours."
+    },
+    "9": {
+      "a": "east",
+      "b": "beach",
+      "kind": "compareGroups",
+      "relation": "more",
       "scope": [
         0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        9,
+        10,
+        15,
+        16,
+        17
+      ],
+      "status": "guilty",
+      "text": "There are more fiddlers among the east-end spots than among the beach pitches."
+    },
+    "10": {
+      "group": "east",
+      "kind": "memberOfCount",
+      "n": 4,
+      "person": 5,
+      "scope": [
+        4,
+        5,
+        9,
+        10,
+        15,
+        16,
+        17
+      ],
+      "status": "guilty",
+      "text": "Jas is one of exactly four fiddlers among the east-end spots."
+    },
+    "11": {
+      "group": "neighbours:15",
+      "kind": "parity",
+      "parity": "even",
+      "scope": [
+        14,
+        16
+      ],
+      "status": "guilty",
+      "text": "Among Barney's neighbours, the number of fiddlers is even, not odd."
+    },
+    "13": {
+      "a": "neighbours:12",
+      "b": "neighbours:6",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        7,
+        11,
+        13
       ],
       "status": "innocent",
-      "text": "Among the front-row huts there are exactly four honest people, and Fatima is one of them."
+      "text": "Tariq's neighbours and Bilal's neighbours have the same number of honest people."
+    },
+    "14": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I'm on my break. I've been on my break for some time."
+    },
+    "15": {
+      "group": "neighbours:0",
+      "kind": "parity",
+      "parity": "even",
+      "scope": [
+        1
+      ],
+      "status": "innocent",
+      "text": "Count the honest people among Maeve's neighbours: it comes out even."
     }
   },
   "difficulty": {
     "label": "Expert",
     "metrics": {
-      "level2Steps": 1,
-      "level3Steps": 1,
+      "level2Steps": 3,
+      "level3Steps": 2,
       "maxLevel": 3,
-      "onlyOneMoveSteps": 5,
-      "steps": 9
+      "onlyOneMoveSteps": 7,
+      "steps": 17
     }
   },
   "id": "2026-12-19",
-  "map": "beach-huts-10",
+  "map": "promenade-18",
   "people": [
     {
-      "name": "Barney",
+      "name": "Maeve",
       "pos": 0,
-      "role": "fortune-teller"
+      "role": "rock-maker"
+    },
+    {
+      "name": "Pip",
+      "pos": 1,
+      "role": "busker"
+    },
+    {
+      "name": "Elsie",
+      "pos": 2,
+      "role": "busker"
     },
     {
       "name": "Fatima",
-      "pos": 1,
-      "role": "fortune-teller"
-    },
-    {
-      "name": "Vic",
-      "pos": 2,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Yusuf",
       "pos": 3,
-      "role": "donkey-handler"
+      "role": "rock-maker"
     },
     {
-      "name": "Yasmin",
+      "name": "Cerys",
       "pos": 4,
-      "role": "fortune-teller"
+      "role": "rock-maker"
+    },
+    {
+      "name": "Jas",
+      "pos": 5,
+      "role": "ice-cream-seller"
     },
     {
       "name": "Bilal",
-      "pos": 5,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Asha",
       "pos": 6,
-      "role": "fortune-teller"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Enid",
+      "name": "Eric",
       "pos": 7,
-      "role": "donkey-handler"
+      "role": "busker"
     },
     {
-      "name": "Rosa",
+      "name": "Keisha",
       "pos": 8,
-      "role": "donkey-handler"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Tilly",
+      "name": "Ned",
       "pos": 9,
-      "role": "fortune-teller"
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Mo",
+      "pos": 10,
+      "role": "rock-maker"
+    },
+    {
+      "name": "Ursula",
+      "pos": 11,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Tariq",
+      "pos": 12,
+      "role": "busker"
+    },
+    {
+      "name": "Sunil",
+      "pos": 13,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Joyce",
+      "pos": 14,
+      "role": "rock-maker"
+    },
+    {
+      "name": "Barney",
+      "pos": 15,
+      "role": "busker"
+    },
+    {
+      "name": "Marek",
+      "pos": 16,
+      "role": "rock-maker"
+    },
+    {
+      "name": "Hollie",
+      "pos": 17,
+      "role": "busker"
     }
   ],
   "start": [
-    4
+    15
   ],
   "version": 1
 }

@@ -1,160 +1,249 @@
 {
-  "answer": 414,
+  "answer": 5226,
   "clues": {
     "0": {
-      "a": "neighbours:2",
-      "b": "cafe-end",
+      "a": "neighbours:10",
+      "b": "neighbours:3",
       "kind": "compareGroups",
-      "relation": "more",
+      "relation": "same",
       "scope": [
-        1,
-        3,
+        2,
         4,
-        5,
-        7,
-        9
+        9,
+        11
       ],
-      "status": "guilty",
-      "text": "Fewer fiddlers among the huts by the café than among Mo's neighbours."
+      "status": "innocent",
+      "text": "Just as many honest people among Hollie's neighbours as among Sunil's neighbours."
     },
     "1": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Ask me about the old smugglers' caves. Go on. Nobody ever does."
-    },
-    "2": {
-      "a": "neighbours:2",
-      "b": "back",
+      "a": "neighbours:4",
+      "b": "middle",
       "kind": "compareGroups",
       "relation": "more",
-      "scope": [
-        1,
-        3,
-        6,
-        7,
-        8,
-        9
-      ],
-      "status": "guilty",
-      "text": "There are more fiddlers among my neighbours than among the back-row huts."
-    },
-    "3": {
-      "group": "role:donkey-handler",
-      "kind": "memberOfCount",
-      "n": 1,
-      "person": 6,
       "scope": [
         2,
         3,
-        4,
-        6,
-        8
+        5,
+        8,
+        9,
+        10
       ],
-      "status": "innocent",
-      "text": "There's just the one honest person among the donkey handlers, and it's Ned."
+      "status": "guilty",
+      "text": "There are more fiddlers among Cyril's neighbours than among the middle kiosks."
+    },
+    "2": {
+      "a": "shady",
+      "b": "sunny",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "guilty",
+      "text": "The shady-side kiosks have more fiddlers than the sunny-side kiosks."
     },
     "4": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "It's not raining, it's sea spray. Very good for the skin."
+      "a": "neighbours:11",
+      "b": "neighbours:7",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        1,
+        5,
+        6,
+        8,
+        10,
+        13
+      ],
+      "status": "guilty",
+      "text": "Count the fiddlers in Mabel's neighbours, then in Ned's neighbours: it's a tie."
     },
     "5": {
       "kind": "flavour",
       "scope": [],
-      "text": "If the deckchair folds up on you, stay put. Pretend you meant it."
+      "text": "My nan won the knobbly knees contest on this very spot."
+    },
+    "6": {
+      "from": 1,
+      "kind": "between",
+      "line": "shady-walk",
+      "n": 1,
+      "scope": [
+        2,
+        3,
+        4
+      ],
+      "status": "guilty",
+      "text": "Between Joyce and Connie, along the shady side from the turnstile to the pavilion, I count exactly one fiddler, leaving those two out.",
+      "to": 5
     },
     "7": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Mustn't grumble. Well, I might, a bit."
-    },
-    "8": {
-      "group": "role:busker",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 0,
+      "a": "neighbours:1",
+      "b": "middle",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
         0,
-        1,
-        5,
+        2,
+        3,
         7,
+        8,
         9
       ],
       "status": "innocent",
-      "text": "Counting Effie, who's honest, there are exactly three honest people among the buskers."
+      "text": "Joyce's neighbours and the middle kiosks have the same number of honest people."
     },
     "9": {
+      "group": "role:ice-cream-seller",
+      "kind": "memberOfCount",
+      "n": 5,
+      "person": 11,
+      "scope": [
+        0,
+        3,
+        4,
+        5,
+        8,
+        11,
+        13
+      ],
+      "status": "innocent",
+      "text": "Among the ice cream sellers there are exactly five honest people, and Mabel is one of them."
+    },
+    "11": {
+      "group": "arcade",
+      "kind": "memberOfCount",
+      "n": 2,
+      "person": 7,
+      "scope": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "status": "innocent",
+      "text": "Ned is one of exactly two honest people among the arcade kiosks."
+    },
+    "12": {
       "kind": "flavour",
       "scope": [],
-      "text": "Have you tried the whelks? You should. Once."
+      "text": "The tide's coming in, so I'm going out. For a paddle."
+    },
+    "13": {
+      "group": "role:lifeguard",
+      "kind": "memberOfCount",
+      "n": 4,
+      "person": 1,
+      "scope": [
+        1,
+        2,
+        6,
+        7,
+        9,
+        10,
+        12
+      ],
+      "status": "guilty",
+      "text": "Among the lifeguards there are exactly four fiddlers, and Joyce is one of them."
     }
   },
   "difficulty": {
     "label": "Medium",
     "metrics": {
-      "level2Steps": 1,
+      "level2Steps": 3,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 2,
-      "steps": 9
+      "onlyOneMoveSteps": 3,
+      "steps": 13
     }
   },
   "id": "2026-12-16",
-  "map": "beach-huts-10",
+  "map": "pier-14",
   "people": [
     {
-      "name": "Effie",
+      "name": "Priya",
       "pos": 0,
-      "role": "busker"
-    },
-    {
-      "name": "Jude",
-      "pos": 1,
-      "role": "busker"
-    },
-    {
-      "name": "Mo",
-      "pos": 2,
-      "role": "donkey-handler"
+      "role": "ice-cream-seller"
     },
     {
       "name": "Joyce",
-      "pos": 3,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Yasmin",
-      "pos": 4,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Keisha",
-      "pos": 5,
-      "role": "busker"
-    },
-    {
-      "name": "Ned",
-      "pos": 6,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Connie",
-      "pos": 7,
-      "role": "busker"
-    },
-    {
-      "name": "Kofi",
-      "pos": 8,
-      "role": "donkey-handler"
+      "pos": 1,
+      "role": "lifeguard"
     },
     {
       "name": "Cerys",
+      "pos": 2,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Sunil",
+      "pos": 3,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Cyril",
+      "pos": 4,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Connie",
+      "pos": 5,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Shona",
+      "pos": 6,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Ned",
+      "pos": 7,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Deepak",
+      "pos": 8,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Pip",
       "pos": 9,
-      "role": "busker"
+      "role": "lifeguard"
+    },
+    {
+      "name": "Hollie",
+      "pos": 10,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Mabel",
+      "pos": 11,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Asha",
+      "pos": 12,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Maeve",
+      "pos": 13,
+      "role": "ice-cream-seller"
     }
   ],
   "start": [
-    3
+    9
   ],
   "version": 1
 }

@@ -1,63 +1,46 @@
 {
-  "answer": 387,
+  "answer": 173,
   "clues": {
-    "0": {
-      "a": "neighbours:0",
-      "b": "neighbours:6",
+    "1": {
+      "a": "neighbours:8",
+      "b": "neighbours:1",
       "kind": "compareGroups",
-      "relation": "fewer",
+      "relation": "same",
       "scope": [
-        1,
-        7
-      ],
-      "status": "guilty",
-      "text": "There are fewer fiddlers among my neighbours than among Ursula's neighbours."
-    },
-    "2": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Have you tried the whelks? You should. Once."
-    },
-    "3": {
-      "a": "neighbours:2",
-      "b": "cafe-end",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        1,
-        3,
-        4,
-        5,
+        0,
+        2,
+        6,
         7,
         9
       ],
       "status": "innocent",
-      "text": "Tilly's neighbours have fewer honest people than the huts by the café."
+      "text": "Maeve's neighbours and my neighbours have the same number of honest people."
+    },
+    "3": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Fish and chips taste better by the sea. That's science."
     },
     "4": {
-      "a": "role:fortune-teller",
-      "b": "neighbours:3",
+      "a": "neighbours:6",
+      "b": "neighbours:2",
       "kind": "compareGroups",
-      "relation": "same",
+      "relation": "more",
       "scope": [
         1,
-        2,
         3,
-        4,
-        6,
-        7,
-        8
+        5,
+        7
       ],
-      "status": "innocent",
-      "text": "Count the honest people in the fortune tellers, then in Harriet's neighbours: it's a tie."
+      "status": "guilty",
+      "text": "There are more fiddlers among Ursula's neighbours than among Tilly's neighbours."
     },
     "5": {
-      "group": "front",
-      "kind": "memberOfCount",
-      "n": 2,
-      "person": 0,
+      "from": 0,
+      "kind": "between",
+      "line": "course",
+      "n": 3,
       "scope": [
-        0,
         1,
         2,
         3,
@@ -65,47 +48,102 @@
         5
       ],
       "status": "guilty",
-      "text": "Kai is one of exactly two fiddlers among the front-row huts."
+      "text": "Between Kai and Ursula, along the course from the first tee to the last hole, I count exactly three fiddlers, leaving those two out.",
+      "to": 6
     },
     "6": {
       "kind": "flavour",
       "scope": [],
-      "text": "If it's windy enough for a windbreak, it's windy enough to go home."
+      "text": "Best view in Whelk Bay is from the top of the cliff path. Don't tell my mum."
     },
     "7": {
-      "a": "neighbours:4",
-      "b": "neighbours:3",
+      "a": "neighbours:10",
+      "b": "neighbours:5",
       "kind": "compareGroups",
       "relation": "fewer",
       "scope": [
-        2,
-        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "status": "innocent",
+      "text": "There are fewer honest people among Mabel's neighbours than among Asha's neighbours."
+    },
+    "8": {
+      "group": "role:fortune-teller",
+      "kind": "memberOfCount",
+      "n": 5,
+      "person": 11,
+      "scope": [
+        1,
         4,
         5,
         8,
-        9
+        10,
+        11
+      ],
+      "status": "innocent",
+      "text": "Bea is one of exactly five honest people among the fortune tellers."
+    },
+    "9": {
+      "a": "neighbours:2",
+      "b": "neighbours:9",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        1,
+        3,
+        8,
+        10
+      ],
+      "status": "innocent",
+      "text": "More honest people among my neighbours than among Tilly's neighbours."
+    },
+    "10": {
+      "a": "neighbours:2",
+      "b": "neighbours:10",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        1,
+        3,
+        5,
+        9,
+        11
       ],
       "status": "guilty",
-      "text": "More fiddlers among Harriet's neighbours than among Ned's neighbours."
+      "text": "Count the fiddlers in Tilly's neighbours, then in my neighbours: it's a tie."
     },
-    "8": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "My sandcastle had a moat, a drawbridge and planning permission."
+    "11": {
+      "a": "waterfall",
+      "b": "neighbours:9",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "guilty",
+      "text": "The waterfall holes and Aled's neighbours have the same number of fiddlers."
     }
   },
   "difficulty": {
     "label": "Medium",
     "metrics": {
-      "level2Steps": 3,
+      "level2Steps": 2,
       "level3Steps": 0,
       "maxLevel": 2,
       "onlyOneMoveSteps": 4,
-      "steps": 9
+      "steps": 11
     }
   },
   "id": "2026-12-15",
-  "map": "beach-huts-10",
+  "map": "crazy-golf-12",
   "people": [
     {
       "name": "Kai",
@@ -125,27 +163,27 @@
     {
       "name": "Harriet",
       "pos": 3,
-      "role": "fortune-teller"
+      "role": "deckchair-attendant"
     },
     {
       "name": "Ned",
       "pos": 4,
-      "role": "deckchair-attendant"
+      "role": "fortune-teller"
     },
     {
       "name": "Asha",
       "pos": 5,
-      "role": "deckchair-attendant"
+      "role": "fortune-teller"
     },
     {
       "name": "Ursula",
       "pos": 6,
-      "role": "fortune-teller"
+      "role": "deckchair-attendant"
     },
     {
       "name": "Jas",
       "pos": 7,
-      "role": "fortune-teller"
+      "role": "deckchair-attendant"
     },
     {
       "name": "Maeve",
@@ -156,10 +194,20 @@
       "name": "Aled",
       "pos": 9,
       "role": "deckchair-attendant"
+    },
+    {
+      "name": "Mabel",
+      "pos": 10,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Bea",
+      "pos": 11,
+      "role": "fortune-teller"
     }
   ],
   "start": [
-    5
+    8
   ],
   "version": 1
 }
