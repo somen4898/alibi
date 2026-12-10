@@ -89,6 +89,12 @@ const MAP_WORDS: readonly string[] = [
   "dunroamin", "sea view", "limpet", "bide-a-wee", "sandy toes", "puffin", "shellsea",
   "wits' end", "nook", "low tide", "front-row", "back-row", "huts", "slipway", "café",
   "striped", "front", "back",
+  // promenade-18
+  "donkey stand", "deckchairs", "lifeguard tower", "sandcastle patch", "windbreaks", "rock pools",
+  "west shelter", "clock tower", "bandstand", "east shelter", "tram stop", "chippy", "rock shop",
+  "arcade", "bingo hall", "gift shop", "ice cream parlour", "b&b", "shopfronts", "spots", "prom",
+  "beach", "pitches", "west-end", "east-end", "pier", "end", "lido", "sand", "donkey", "stand",
+  "rock", "pools",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
