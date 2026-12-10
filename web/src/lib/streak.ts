@@ -47,3 +47,8 @@ export function warmupDate(
   while (weekdayName(date) !== "Monday") date = addDays(date, -1);
   return date;
 }
+
+/** Adds a result under its case date. An existing result always wins (as in import), so a replay never replaces it. */
+export function withResult(results: Record<string, Result>, r: Result): Record<string, Result> {
+  return results[r.date] ? results : { ...results, [r.date]: r };
+}

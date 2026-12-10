@@ -2,6 +2,7 @@
   import { onMount, tick, untrack, type Snippet } from "svelte";
   import AskClem from "../components/AskClem.svelte";
   import Board from "../components/Board.svelte";
+  import { BOARD_MIN_HEIGHT, naturalBoardHeight } from "../game/boardLayout.ts";
   import Clem from "../components/Clem.svelte";
   import ClueList from "../components/ClueList.svelte";
   import MoveSheet from "../components/MoveSheet.svelte";
@@ -15,6 +16,7 @@
     newState,
     remaining,
     restoreState,
+    saveKey,
     statusOf,
     visibleClues,
     type GameState,
@@ -48,7 +50,8 @@
   const game = untrack(() => createGame(loaded));
   const tutorial = untrack(() => mode === "tutorial");
   const caseId = tutorial ? "tutorial" : game.id;
-  let progress = $state<GameState>(untrack(() => (tutorial ? null : restoreState(game, store.loadGame(game.id))) ?? newState(game)));
+  const key = untrack(() => saveKey(game.id, mode));
+  let progress = $state<GameState>(untrack(() => (tutorial ? null : restoreState(game, store.loadGame(key))) ?? newState(game)));
   let clock = stoppedClock(untrack(() => progress.elapsedMs));
   const elapsed = () => readClock(clock, now());
   let done = false;
@@ -84,7 +87,7 @@
   const base = () => ({ at: now(), caseId, elapsedMs: elapsed() });
   function save() {
     if (tutorial) return;
-    store.saveGame(game.id, { ...progress, elapsedMs: elapsed() });
+    store.saveGame(key, { ...progress, elapsedMs: elapsed() });
   }
   const captioned = new Set<keyof typeof CAPTIONS>();
   function caption(key: keyof typeof CAPTIONS) {
@@ -116,16 +119,30 @@
         clockNow = now();
       }
     };
+    // pagehide also covers the back/forward cache, which may never fire visibilitychange on return.
     const onpagehide = () => {
-      if (!done) save();
+      if (tutorial || done) return;
+      clock = pauseClock(clock, now());
+      save();
+    };
+    const onpageshow = () => {
+      if (tutorial || done || document.visibilityState !== "visible") return;
+      clock = startClock(clock, now());
+      clockNow = now();
     };
     const timer = tutorial ? undefined : setInterval(() => (clockNow = now()), 15_000);
     document.addEventListener("visibilitychange", onvisibility);
     window.addEventListener("pagehide", onpagehide);
+    window.addEventListener("pageshow", onpageshow);
+    window.addEventListener("resize", placeSheet);
+    window.addEventListener("orientationchange", placeSheet);
     return () => {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onvisibility);
       window.removeEventListener("pagehide", onpagehide);
+      window.removeEventListener("pageshow", onpageshow);
+      window.removeEventListener("resize", placeSheet);
+      window.removeEventListener("orientationchange", placeSheet);
       // Teardown reads $state as it was before the destroying update (the solve), so a plain flag records it.
       if (!done) save();
     };
@@ -133,6 +150,7 @@
 
   // ---- play ----
   let play: HTMLDivElement | undefined = $state();
+  let askClem: AskClem | undefined = $state();
   let askSlot: HTMLDivElement | undefined = $state();
 
   async function focusPerson(pos: number) {
@@ -255,22 +273,45 @@
     }
   }
 
-  // ---- the sheet sits beside the chosen token, above or below, whichever has more room ----
+  // ---- the sheet sits beside the chosen token: on the side where it fits, covering the fewest people ----
   let sheetStyle = $state("");
   function placeSheet() {
     if (selected === null || !play) return;
     const token = play.querySelector<SVGGElement>(`[data-pos="${selected}"]`);
+    const sheet = play.querySelector<HTMLElement>('[role="dialog"]');
     if (!token) return;
     const area = play.getBoundingClientRect();
     const t = token.getBoundingClientRect();
     const gap = 8;
+    const height = sheet?.scrollHeight ?? 0;
+    const others = [...play.querySelectorAll<SVGGElement>("[data-pos]")]
+      .filter((el) => el !== token)
+      .map((el) => el.getBoundingClientRect());
+    const covered = (top: number, bottom: number) => others.filter((r) => r.bottom > top && r.top < bottom).length;
+    // Edges the sheet may sit against: flush to the token, or just past a further row on the same side.
+    type Spot = { side: "below" | "above"; edge: number; room: number };
+    const spots: Spot[] = [
+      ...[t.bottom, ...others.map((r) => r.bottom).filter((b) => b > t.bottom)].map(
+        (b): Spot => ({ side: "below", edge: b + gap, room: area.bottom - b - 2 * gap }),
+      ),
+      ...[t.top, ...others.map((r) => r.top).filter((v) => v < t.top)].map(
+        (v): Spot => ({ side: "above", edge: v - gap, room: v - area.top - 2 * gap }),
+      ),
+    ];
+    const scored = spots.map((p) => {
+      const top = p.side === "below" ? p.edge : p.edge - height;
+      return { ...p, fits: p.room >= height, covers: covered(top, top + height), distance: Math.abs(p.edge - (p.side === "below" ? t.bottom : t.top)) };
+    });
+    // Fits first, then covers the fewest people, then stays closest to the token, then has the most room.
+    const best = scored.sort(
+      (a, b) => Number(b.fits) - Number(a.fits) || a.covers - b.covers || a.distance - b.distance || b.room - a.room,
+    )[0]!;
     const x = Math.round(t.left + t.width / 2 - area.left - gap);
-    const below = area.bottom - t.bottom;
-    const above = t.top - area.top;
+    const maxHeight = Math.max(0, Math.round(best.room));
     sheetStyle =
-      below >= above
-        ? `top: ${Math.round(t.bottom - area.top + gap)}px; max-height: ${Math.max(0, Math.round(below - 2 * gap))}px; --sheet-origin: ${x}px 0`
-        : `bottom: ${Math.round(area.bottom - t.top + gap)}px; max-height: ${Math.max(0, Math.round(above - 2 * gap))}px; --sheet-origin: ${x}px 100%`;
+      best.side === "below"
+        ? `top: ${Math.round(best.edge - area.top)}px; max-height: ${maxHeight}px; --sheet-origin: ${x}px 0`
+        : `bottom: ${Math.round(area.bottom - best.edge)}px; max-height: ${maxHeight}px; --sheet-origin: ${x}px 100%`;
   }
   $effect(() => {
     void selected;
@@ -292,27 +333,49 @@
     return () => cancelAnimationFrame(id);
   });
 
-  // ---- fallback order: collapse the clue panel to 2 rows before the board has to scroll ----
+  // ---- the board takes its natural height (rows at full spacing) and no more; the slack goes to the clues.
+  // Fallback order: collapse the clue panel to 2 rows before the board has to scroll. ----
+  const boardCap = Math.ceil(naturalBoardHeight(game.map.layout));
+  const CLUE_PANEL_COMFORT = 200;
   let playHeight = $state(0);
-  const CLUE_PANEL_MAX = 200;
-  const compact = $derived(playHeight > 0 && playHeight < 360 + CLUE_PANEL_MAX + 8);
+  const compact = $derived(playHeight > 0 && playHeight < BOARD_MIN_HEIGHT + CLUE_PANEL_COMFORT + 8);
+
+  // ---- Clem's own line docks over the clue panel like the hint strip, so it reserves the same space ----
+  let lineEl: HTMLDivElement | undefined = $state();
+  $effect(() => {
+    if (!lineEl || typeof ResizeObserver === "undefined") return;
+    const el = lineEl;
+    const root = document.documentElement;
+    // Set from the observer (after layout), so it lands after the hint strip's own cleanup.
+    const ro = new ResizeObserver(() => root.style.setProperty("--strip-height", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.setProperty("--strip-height", "0px");
+    };
+  });
+
+  function closeLine() {
+    clemLine = null;
+    askSlot?.querySelector<HTMLButtonElement>("button")?.focus();
+  }
 </script>
 
 <div class="case-screen">
   {#if banner}
     {@render banner()}
   {:else if !tutorial}
-    <p class="case-line" data-testid="case-line">
-      {#if facts}<span>{facts}</span>{/if}
+    <div class="case-line" data-testid="case-line">
+      {#if facts}<h2 class="facts" id="case-heading" tabindex="-1">{facts}</h2>{/if}
       {#if tag}<span class="tag">{tag}</span>{/if}
       <span class="countdown">{UI.newCaseAt} · <span class="num">{countdown}</span></span>
       {#if extra}{@render extra()}{/if}
-    </p>
+    </div>
   {/if}
 
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="play" bind:this={play} bind:clientHeight={playHeight} onkeydown={onplaykeydown} onscrollcapture={placeSheet}>
-    <div class="board-slot">
+    <div class="board-slot" style:flex-basis="{boardCap}px" style:min-height="{Math.min(BOARD_MIN_HEIGHT, boardCap)}px">
       <Board
         {game}
         statusOf={(pos) => statusOf(game, progress, pos)}
@@ -320,7 +383,7 @@
         {selected}
         onselect={selectPerson}
         onmark={mark}
-        onhint={() => askSlot?.querySelector("button")?.click()}
+        onhint={() => askClem?.ask()}
       />
     </div>
     <!-- Beside the token visually; next to the board in focus order. -->
@@ -336,7 +399,7 @@
         />
       </div>
     {/if}
-    <div class="clue-slot" style:max-height="calc({CLUE_PANEL_MAX}px + var(--strip-height))">
+    <div class="clue-slot">
       <ClueList
         {clues}
         people={game.people}
@@ -353,6 +416,7 @@
     <span class="frame"><Clem expression="watching" size={40} decorative /></span>
     <div class="ask-slot" bind:this={askSlot}>
       <AskClem
+        bind:this={askClem}
         {hint}
         names={nameOf}
         onask={ask}
@@ -365,10 +429,10 @@
     <p class="left">{UI.left(left)}</p>
 
     {#if clemLine}
-      <div class="clem-line" role="group" aria-label={UI.clemStrip}>
+      <div class="clem-line" role="group" aria-label={UI.clemStrip} bind:this={lineEl}>
         <span class="line-frame"><Clem expression="watching" size={32} decorative /></span>
         <p>{clemLine}</p>
-        <button type="button" class="line-close" onclick={() => (clemLine = null)}>{UI.close}</button>
+        <button type="button" class="line-close" onclick={closeLine}>{UI.close}</button>
       </div>
     {/if}
   </div>
@@ -397,6 +461,21 @@
     line-height: 1.4;
     color: var(--color-ink-muted);
   }
+  .facts {
+    font-family: var(--font-text);
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
+    text-wrap: nowrap;
+  }
+  .facts:focus {
+    outline: none;
+  }
+  .facts:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
   .tag {
     padding: 0 var(--space-2);
     border: var(--border-control) solid var(--color-ink-muted);
@@ -417,8 +496,8 @@
     padding: 0 var(--space-2) var(--space-2);
   }
   .board-slot {
-    flex: 1 1 0;
-    min-height: var(--board-min-height);
+    /* Basis is the board's natural height (set inline); it shrinks toward the 360px minimum only on short screens. */
+    flex: 0 1 auto;
     display: flex;
     flex-direction: column;
     border-radius: var(--radius-lg);
@@ -428,7 +507,7 @@
     flex: 1;
   }
   .clue-slot {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;

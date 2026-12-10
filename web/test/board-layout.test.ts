@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { ARROWS, arrowTarget, boardHeightFor, edgeTarget, layoutBoard, type Rect } from "../src/game/boardLayout.ts";
+import { ARROWS, arrowTarget, boardHeightFor, edgeTarget, layoutBoard, naturalBoardHeight, type Rect } from "../src/game/boardLayout.ts";
 import { parseMap } from "../src/lib/engine.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -160,4 +160,20 @@ describe("keyboard reachability", () => {
     expect(edgeTarget(L.tokens, "Home")).toBe(1);
     expect(edgeTarget(L.tokens, "End")).toBe(0);
   });
+});
+
+describe("board height and alignment", () => {
+  for (const { file, map } of maps) {
+    it(`${file}: people sit under the sea band, and naturalBoardHeight holds them`, () => {
+      const names = map.layout.map(() => WORST_NAME);
+      const tall = layoutBoard({ points: map.layout, names, width: 390, height: 2000 });
+      const minCy = Math.min(...tall.tokens.map((t) => t.cy));
+      // Top-aligned: the first row sits straight under the sea band (40) plus top padding (18), not centred.
+      expect(minCy).toBeCloseTo(40 + 18 + 22, 5);
+      const natural = naturalBoardHeight(map.layout);
+      const lowest = Math.max(...tall.tokens.map((t) => t.hit.y + t.hit.h));
+      expect(natural).toBeGreaterThanOrEqual(lowest);
+      expect(natural - lowest).toBeLessThanOrEqual(40);
+    });
+  }
 });

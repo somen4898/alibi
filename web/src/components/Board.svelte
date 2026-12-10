@@ -174,7 +174,6 @@
 <style>
   .board {
     height: 100%;
-    min-height: var(--board-min-height);
     overflow-x: auto;
     overflow-y: auto;
     overscroll-behavior: contain;

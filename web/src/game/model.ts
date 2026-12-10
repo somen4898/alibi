@@ -59,6 +59,11 @@ export function createGame(l: Loaded): Game {
   return game;
 }
 
+/** Where a game is saved: a warm-up replay of a past case never shares the daily game's save. */
+export function saveKey(caseId: string, mode: "daily" | "warmup" | "tutorial"): string {
+  return mode === "warmup" ? `warmup:${caseId}` : caseId;
+}
+
 export function newState(g: Game): GameState {
   return { caseId: g.id, marks: [], blocked: 0, hints: 0, maxHintLevel: 0, hintDepth: 0, elapsedMs: 0, saidUseful: false };
 }

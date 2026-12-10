@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/svelte";
+import { render, screen, waitFor, within } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "../src/App.svelte";
@@ -71,6 +71,14 @@ function mountApp(o: { missing?: string[]; at?: string; search?: string; dev?: b
 
 const board = () => screen.findByRole("group", { name: UI.boardLabel });
 
+async function solveTiny() {
+  const user = userEvent.setup();
+  for (const [name, word] of [["Raj", UI.fiddler], ["Ivy", UI.honest]] as const) {
+    await user.click(screen.getByRole("button", { name: new RegExp(`^${name},`) }));
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: word }));
+  }
+}
+
 describe("app flow", () => {
   it("routes to today's case, with its number and weekday in the case line", async () => {
     mountApp();
@@ -112,6 +120,63 @@ describe("app flow", () => {
     expect(screen.getByRole("button", { name: /^Raj,/ })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: UI.playToday }));
     expect(await screen.findByText(/Case 2 · Tuesday/)).toBeInTheDocument();
+  });
+
+  it("solving after midnight without pressing the banner records the real solve day", async () => {
+    const app = mountApp();
+    await board();
+    app.setNow("2026-12-15T00:00:30Z");
+    await solveTiny();
+    const saved = JSON.parse(app.storage.getItem("whelkwise:v1:data")!) as { results: Record<string, unknown> };
+    expect(saved.results["2026-12-14"]).toMatchObject({ date: "2026-12-14", solvedOn: "2026-12-15" });
+  });
+
+  it("a case older than yesterday is not recorded; the app moves to today's case", async () => {
+    const app = mountApp();
+    await board();
+    app.setNow("2026-12-16T12:00:00Z");
+    await solveTiny();
+    expect(await screen.findByText(/Case 3 · Wednesday/)).toBeInTheDocument();
+    const saved = JSON.parse(app.storage.getItem("whelkwise:v1:data")!) as { results: Record<string, unknown> };
+    expect(saved.results["2026-12-14"]).toBeUndefined();
+  });
+
+  it("under the banner, no case stops offering the stale yesterday", async () => {
+    const app = mountApp({ missing: ["2026-12-14"] });
+    expect(await screen.findByRole("button", { name: UI.catchUp })).toBeInTheDocument();
+    app.setNow("2026-12-15T00:00:30Z");
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(await screen.findByRole("button", { name: UI.playToday })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: UI.catchUp })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: UI.close }));
+    expect(screen.getByRole("heading", { level: 2, name: UI.noCase })).toHaveFocus();
+  });
+
+  it("the banner closes with a 44px Close, restoring the case line until the next day change", async () => {
+    const app = mountApp();
+    await board();
+    app.setNow("2026-12-15T00:00:30Z");
+    document.dispatchEvent(new Event("visibilitychange"));
+    await userEvent.click(await screen.findByRole("button", { name: UI.close }));
+    expect(screen.queryByRole("button", { name: UI.playToday })).toBeNull();
+    expect(screen.getByTestId("case-line")).toHaveTextContent("Monday");
+    expect(screen.getByRole("heading", { level: 2, name: /Case 1 · Monday/ })).toHaveFocus();
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(screen.queryByRole("button", { name: UI.playToday })).toBeNull();
+    app.setNow("2026-12-16T00:00:30Z");
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(await screen.findByRole("button", { name: UI.playToday })).toBeInTheDocument();
+  });
+
+  it("moving to a new case puts focus on its heading", async () => {
+    const app = mountApp();
+    await board();
+    await userEvent.click(await screen.findByRole("button", { name: UI.catchUpLink }));
+    await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: /Sunday/ })).toHaveFocus());
+    app.setNow("2026-12-15T00:00:30Z");
+    document.dispatchEvent(new Event("visibilitychange"));
+    await userEvent.click(await screen.findByRole("button", { name: UI.playToday }));
+    await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: /Case 2 · Tuesday/ })).toHaveFocus());
   });
 
   it("?date= in dev loads that date and writes only whelkwise-dev keys", async () => {

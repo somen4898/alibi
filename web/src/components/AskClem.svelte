@@ -51,7 +51,8 @@
     };
   });
 
-  function ask() {
+  /** Also called by the case screen for the board's "?" key. */
+  export function ask() {
     if (disabled) return;
     open = true;
     asks++;

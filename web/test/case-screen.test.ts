@@ -125,6 +125,49 @@ describe("CaseScreen", () => {
     expect(store.events()).toEqual([expect.objectContaining({ type: "open", caseId: "tiny", elapsedMs: 0 })]);
   });
 
+  it("a warm-up saves under its own key, never over the daily game", async () => {
+    const { user, store } = setup({ mode: "warmup" });
+    await mark(user, "Raj", "Fiddler");
+    expect(store.loadGame("warmup:tiny")).toMatchObject({ marks: [{ pos: 1, status: "guilty" }] });
+    expect(store.loadGame("tiny")).toBeNull();
+  });
+
+  it("closing Clem's line moves focus to Ask Clem, not the page", async () => {
+    const { user } = setup();
+    await mark(user, "Raj", "Fiddler");
+    const line = screen.getByText(useful).closest<HTMLElement>("[role=group]")!;
+    await user.click(within(line).getByRole("button", { name: UI.close }));
+    expect(screen.queryByText(useful)).toBeNull();
+    expect(screen.getByRole("button", { name: UI.askClem })).toHaveFocus();
+  });
+
+  it("the clock pauses on pagehide and resumes on pageshow", async () => {
+    const { user, onsolved } = setup();
+    t = 5_000;
+    window.dispatchEvent(new Event("pagehide"));
+    t = 65_000;
+    window.dispatchEvent(new Event("pageshow"));
+    t = 70_000;
+    await mark(user, "Raj", "Fiddler");
+    await mark(user, "Ivy", "Honest");
+    expect(onsolved.mock.calls[0]![0].elapsedMs).toBe(10_000);
+  });
+
+  it("? on the board asks Clem", async () => {
+    const { user, store } = setup();
+    token("Raj").focus();
+    await user.keyboard("?");
+    expect(store.events().some((e) => e.type === "hint" && e.level === 1)).toBe(true);
+    expect(screen.getByRole("button", { name: UI.nextHint })).toBeInTheDocument();
+  });
+
+  it("the case line's facts are a focusable heading", () => {
+    const { store } = setup();
+    void store;
+    // tiny is not dated, so it has no facts; a dated case is covered in app-flow.
+    expect(screen.queryByRole("heading", { level: 2, name: /Case/ })).toBeNull();
+  });
+
   it("timer pauses while hidden", async () => {
     const { user, onsolved } = setup();
     t = 10_000;

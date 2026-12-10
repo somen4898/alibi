@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { streak, warmupDate, type Result } from "../src/lib/streak.ts";
+import { streak, warmupDate, withResult, type Result } from "../src/lib/streak.ts";
 
 function daily(date: string, solvedOn = date): Result {
   return { date, solvedOn, mode: "daily", seconds: 100, hints: 0, blocked: 0, maxHintLevel: 0 };
@@ -81,5 +81,17 @@ describe("warmupDate", () => {
   });
   it("is the Monday before a Tuesday-dated Hard day", () => {
     expect(warmupDate("2026-12-15", "Hard", {})).toBe("2026-12-14");
+  });
+});
+
+describe("withResult", () => {
+  const daily: Result = { date: "2026-12-14", solvedOn: "2026-12-14", mode: "daily", seconds: 90, hints: 0, blocked: 0, maxHintLevel: 0 };
+  it("adds a result for a date with none", () => {
+    expect(withResult({}, daily)).toEqual({ "2026-12-14": daily });
+  });
+  it("never replaces an existing result: a warm-up replay leaves the daily one alone", () => {
+    const warm: Result = { ...daily, solvedOn: "2026-12-17", mode: "warmup", seconds: 30 };
+    const results = { "2026-12-14": daily };
+    expect(withResult(results, warm)).toEqual({ "2026-12-14": daily });
   });
 });

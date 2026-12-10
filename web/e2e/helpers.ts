@@ -72,7 +72,10 @@ const RETURNING: PlayerData = {
 /** Fixes the browser's clock and seeds player data (a returning player by default) before any page script. */
 export async function freshDay(page: Page, isoInstant: string, data: PlayerData = RETURNING): Promise<void> {
   await page.clock.setFixedTime(isoInstant);
-  await page.addInitScript((d) => localStorage.setItem("whelkwise:v1:data", JSON.stringify(d)), data);
+  // Seed once: a reload must keep whatever the page itself saved since.
+  await page.addInitScript((d) => {
+    if (localStorage.getItem("whelkwise:v1:data") === null) localStorage.setItem("whelkwise:v1:data", JSON.stringify(d));
+  }, data);
 }
 
 export async function expectNoAxeViolations(page: Page): Promise<void> {

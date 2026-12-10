@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { onMount, untrack } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import { UI } from "./copy/ui.ts";
-  import type { GameState } from "./game/model.ts";
+  import { saveKey, type GameState } from "./game/model.ts";
   import { announce, live } from "./lib/announce.svelte.ts";
   import { addDays, namespaceFor, resolveToday, ukDate } from "./lib/dates.ts";
   import { listCases, loadCase, type Loaded } from "./lib/load.ts";
   import { mediaMatches } from "./lib/media.svelte.ts";
   import { createStore } from "./lib/storage.ts";
-  import type { Result } from "./lib/streak.ts";
+  import { withResult, type Result } from "./lib/streak.ts";
   import CaseScreen from "./screens/CaseScreen.svelte";
   import NoCase from "./screens/NoCase.svelte";
 
@@ -48,6 +48,21 @@
   let yesterday = $state<Loaded | null>(null);
   /** Set when the UK date has moved on past `today`. */
   let newDay = $state<string | null>(null);
+  /** The new day whose banner the player closed; it returns on the next day change. */
+  let dismissedDay = $state<string | null>(null);
+  const showBanner = $derived(newDay !== null && newDay !== dismissedDay);
+
+  /** The real UK date (the dev override pins it). */
+  const realToday = () => (resolved.override ? today : ukDate(now()));
+
+  /** After a view change (or closing the banner), focus lands on the view's heading, never on <body>. */
+  async function focusCaseHeading() {
+    await tick();
+    const heading = document.getElementById("case-heading") ?? document.querySelector<HTMLElement>("main h2");
+    if (!heading) return;
+    if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+    heading.focus();
+  }
   let generation = 0;
 
   async function route() {
@@ -83,6 +98,7 @@
     if (yesterday === null) return;
     view = { kind: "case", loaded: yesterday, date: yesterday.file.id, mode: "daily" };
     yesterday = null;
+    void focusCaseHeading();
   }
 
   async function playDev(id: string) {
@@ -91,19 +107,25 @@
   }
 
   function solved(state: GameState, date: string, mode: Mode) {
+    const solvedOn = realToday();
     const seconds = Math.floor(state.elapsedMs / 1000);
-    // Keyed by the case's own date, never the day it was solved, so a catch-up fills yesterday.
+    store.clearGame(saveKey(date, mode));
+    // D13: a daily case counts on its own day or as yesterday's catch-up, never later (it can be left open past midnight twice).
+    if (mode === "daily" && date < addDays(solvedOn, -1)) {
+      goToday(solvedOn);
+      return;
+    }
+    // Keyed by the case's own date, never the day it was solved, so a catch-up fills yesterday. Existing results win.
     const result: Result = {
       date,
-      solvedOn: today,
+      solvedOn,
       mode,
       seconds,
       hints: state.hints,
       blocked: state.blocked,
       maxHintLevel: state.maxHintLevel,
     };
-    store.update((d) => ({ ...d, results: { ...d.results, [date]: result } }));
-    store.clearGame(date);
+    store.update((d) => ({ ...d, results: withResult(d.results, result) }));
     store.logEvent({ at: now().getTime(), caseId: date, elapsedMs: state.elapsedMs, type: "solved", seconds });
     view = { kind: "solved", date };
   }
@@ -118,12 +140,19 @@
     }
   }
 
-  function goToday() {
-    if (newDay === null) return;
-    today = newDay;
+  async function goToday(day: string | null = newDay) {
+    if (day === null) return;
+    today = day;
     newDay = null;
+    dismissedDay = null;
     view = { kind: "loading" };
-    void route();
+    await route();
+    void focusCaseHeading();
+  }
+
+  function closeBanner() {
+    dismissedDay = newDay;
+    void focusCaseHeading();
   }
 
   onMount(() => {
@@ -142,7 +171,8 @@
 {#snippet readyBanner()}
   <div class="banner">
     <p>{UI.todayReady}</p>
-    <button type="button" onclick={goToday}>{UI.playToday}</button>
+    <button type="button" onclick={() => goToday()}>{UI.playToday}</button>
+    <button type="button" class="banner-close" onclick={closeBanner}>{UI.close}</button>
   </div>
 {/snippet}
 
@@ -173,7 +203,7 @@
 </header>
 
 <main class="app-main">
-  {#if newDay !== null && view.kind !== "case"}
+  {#if showBanner && view.kind !== "case"}
     {@render readyBanner()}
   {/if}
   {#if view.kind === "loading"}
@@ -188,7 +218,7 @@
         now={nowMs}
         {today}
         onsolved={(s) => solved(s, c.date, c.mode)}
-        banner={newDay !== null ? readyBanner : undefined}
+        banner={showBanner ? readyBanner : undefined}
         extra={catchUpLink}
       />
     {/key}
@@ -204,7 +234,7 @@
   {:else}
     {@const n = view}
     <NoCase
-      oncatchup={n.catchUp ? playCatchUp : null}
+      oncatchup={n.catchUp && newDay === null ? playCatchUp : null}
       onretry={() => {
         view = { kind: "loading" };
         void route();
@@ -224,8 +254,9 @@
   /* The banner takes the case line's slot: in the layout, never over anything. */
   .banner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2) var(--space-3);
     min-height: 56px;
     margin: 0 var(--space-2) var(--space-2);
     padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
@@ -233,10 +264,22 @@
     border-radius: var(--radius-lg);
     animation: banner-in var(--dur-sheet) var(--ease-out) both;
   }
+  /* One row when there's room; on a phone the line sits above its two buttons rather than squeezing into a column. */
   .banner p {
-    flex: 1;
+    flex: 1 1 14rem;
     margin: 0;
+    padding-block: var(--space-1);
     font-weight: 700;
+  }
+  .banner > button:first-of-type {
+    margin-inline-start: auto;
+  }
+  .banner button {
+    white-space: nowrap;
+  }
+  .banner .banner-close {
+    background: var(--color-surface);
+    color: var(--color-ink);
   }
   .banner button,
   .primary {

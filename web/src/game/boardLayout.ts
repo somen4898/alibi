@@ -33,6 +33,13 @@ const MAX_EXTRA_WIDTH = 600;
 /** Height of everything on the case screen except the board (header, case line, 2-row clue panel, action bar, gaps). */
 const SCREEN_CHROME = 304;
 
+/** The board's height with rows at their full spacing: the screen caps the board region here and gives the rest to the clues. */
+export function naturalBoardHeight(points: readonly { y: number }[]): number {
+  const ys = points.map((p) => p.y);
+  const spanY = ys.length === 0 ? 0 : Math.max(...ys) - Math.min(...ys);
+  return SEA_HEIGHT + PAD_TOP + TOKEN_R + spanY * MAX_UNIT_Y + TOKEN_R + LABEL_GAP + LABEL_H + PAD_BOTTOM;
+}
+
 export const boardHeightFor = (viewportHeight: number): number => Math.max(BOARD_MIN_HEIGHT, viewportHeight - SCREEN_CHROME);
 
 const gap = (a: Rect, b: Rect): number =>
@@ -43,6 +50,9 @@ const union = (a: Rect, b: Rect): Rect => {
   return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
 };
 
+const round2 = (n: number): number => Math.round(n * 100) / 100;
+const atLeastToken = (r: Rect): Rect => ({ ...r, w: Math.max(2 * TOKEN_R, round2(r.w)), h: Math.max(2 * TOKEN_R, round2(r.h)) });
+
 function candidate(side: Side, cx: number, cy: number, labelW: number): { label: Rect; hit: Rect } {
   const circle = circleRect(cx, cy);
   const label: Rect =
@@ -51,10 +61,11 @@ function candidate(side: Side, cx: number, cy: number, labelW: number): { label:
       : side === "right"
         ? { x: cx + TOKEN_R + 4, y: cy - LABEL_H / 2, w: labelW, h: LABEL_H }
         : { x: cx - TOKEN_R - 4 - labelW, y: cy - LABEL_H / 2, w: labelW, h: LABEL_H };
+  // Sizes are exact sums, not differences of positions, so a hit area is never 43.99999 px.
   const hit =
     side === "below"
-      ? { x: circle.x, y: circle.y, w: circle.w, h: label.y + label.h - circle.y }
-      : union(circle, label);
+      ? { x: circle.x, y: circle.y, w: 2 * TOKEN_R, h: 2 * TOKEN_R + LABEL_GAP + LABEL_H }
+      : atLeastToken(union(circle, label));
   return { label, hit };
 }
 
@@ -118,9 +129,10 @@ export function layoutBoard(input: { points: { x: number; y: number }[]; names: 
     const offX = (W - spanX * unitX) / 2;
     const build = (uy: number) => {
       const content = topCentre + spanY * uy + bottomRoom;
-      const H = Math.max(avail, content);
-      const slack = H - content;
-      const centres = points.map((p) => ({ cx: offX + (p.x - minX) * unitX, cy: topCentre + slack / 2 + (p.y - minY) * uy }));
+      // As tall as the people need, or the region offered, whichever is more (never padded up to the 360px minimum).
+      const H = Math.max(input.height, content);
+      // Top-aligned under the sea band: any spare height falls below the people (the screen gives it to the clues).
+      const centres = points.map((p) => ({ cx: offX + (p.x - minX) * unitX, cy: topCentre + (p.y - minY) * uy }));
       return { H, ...place(centres, widths, W, H) };
     };
     let unitY = Math.min(MAX_UNIT_Y, Math.max(0, fitY));
@@ -138,7 +150,7 @@ export function layoutBoard(input: { points: { x: number; y: number }[]; names: 
     W += 2;
     result = solve(W);
   }
-  return { width: W, height: result.H, seaHeight: SEA_HEIGHT, tokens: result.tokens, scrolls: result.H > avail, scrollsX: W > input.width, ok: result.ok };
+  return { width: W, height: result.H, seaHeight: SEA_HEIGHT, tokens: result.tokens, scrolls: result.H > Math.max(input.height, 0) + 0.5, scrollsX: W > input.width, ok: result.ok };
 }
 
 export const ARROWS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"] as const;
