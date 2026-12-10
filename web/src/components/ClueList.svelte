@@ -16,8 +16,9 @@
 
   const MIN_ROWS = 2;
   let expanded = $state(false);
-  // Clues present at mount are not "new"; later arrivals get the reveal motion.
+  // Clues present at mount are not "new". A later arrival animates only if it is on screen when it arrives.
   const seen = untrack(() => new Set(clues.map((c) => c.speaker)));
+  const fresh = new Set<number>();
 
   const person = (pos: number) => people.find((p) => p.pos === pos);
   const shown = $derived(
@@ -28,16 +29,25 @@
   const hiddenCount = $derived(clues.length - shown.length);
   const scopeNames = (c: ClueView) => c.scope.flatMap((p) => person(p)?.name ?? []);
 
+  const hasScope = (c: ClueView) => scopeNames(c).length > 0;
+
   function describedBy(c: ClueView): string | undefined {
     const ids: string[] = [];
-    if (c.speaker === selected) ids.push(`clue-about-${c.speaker}`);
+    if (c.speaker === selected && hasScope(c)) ids.push(`clue-about-${c.speaker}`);
     if (referenced.has(c.speaker)) ids.push("clue-pointing");
     return ids.length > 0 ? ids.join(" ") : undefined;
   }
 
+  $effect.pre(() => {
+    for (const c of clues) {
+      if (seen.has(c.speaker)) continue;
+      seen.add(c.speaker);
+      if (shown.some((s) => s.speaker === c.speaker)) fresh.add(c.speaker);
+    }
+  });
+
   function reveal(el: HTMLElement, speaker: number) {
-    if (!seen.has(speaker)) el.dataset.fresh = "true";
-    seen.add(speaker);
+    if (fresh.has(speaker)) el.dataset.fresh = "true";
   }
 
   let listEl: HTMLUListElement | undefined = $state();
@@ -50,6 +60,7 @@
 </script>
 
 <section class="clue-panel" aria-label={UI.clues}>
+  {#if shown.length > 0}
   <ul bind:this={listEl}>
     {#each shown as c (c.speaker)}
       {@const p = person(c.speaker)}
@@ -74,12 +85,13 @@
           </span>
           <span class="text">{c.text}</span>
         </button>
-        {#if c.speaker === selected}
+        {#if c.speaker === selected && hasScope(c)}
           <span class="visually-hidden" id="clue-about-{c.speaker}">{UI.about(scopeNames(c))}</span>
         {/if}
       </li>
     {/each}
   </ul>
+  {/if}
   {#if compact && (hiddenCount > 0 || expanded)}
     <button type="button" class="toggle" aria-expanded={expanded} onclick={() => (expanded = !expanded)}>
       {expanded ? UI.showFewerClues : UI.showAllClues(clues.length)}
@@ -146,7 +158,9 @@
     display: flex;
     align-items: center;
     gap: var(--space-1);
+    flex-wrap: wrap;
     font-size: var(--text-small);
+    line-height: 1.3;
     color: var(--color-ink-muted);
   }
   .who b {
@@ -154,6 +168,8 @@
   }
   .text {
     max-width: 60ch;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
     font-size: var(--text-clue);
     line-height: 1.45;
     text-decoration-line: none;

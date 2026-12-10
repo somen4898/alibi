@@ -30,7 +30,10 @@
   const visible = $derived(open && hint !== null && line !== "");
 
   // Clem's strip is visual; the one app-root status region speaks the line.
+  // `asks` makes a repeated ask (same line again) announce again.
+  let asks = $state(0);
   $effect(() => {
+    void asks;
     if (visible) announce(line);
   });
 
@@ -51,10 +54,12 @@
   function ask() {
     if (disabled) return;
     open = true;
+    asks++;
     onask();
   }
 
   async function next() {
+    asks++;
     onask();
     await tick();
     // "Next hint" disappears at level 3; keep focus inside the strip.
@@ -69,13 +74,13 @@
 
   function onkeydown(e: KeyboardEvent) {
     if (e.key === "Escape" && visible && strip?.contains(document.activeElement)) {
-      e.stopPropagation();
+      e.stopImmediatePropagation();
       close();
     }
   }
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window onkeydowncapture={onkeydown} />
 
 <div class="ask-clem">
   <button
@@ -89,7 +94,7 @@
   </button>
 
   {#if visible && hint}
-    <div class="strip" role="group" aria-label="Clem" bind:this={strip}>
+    <div class="strip" role="group" aria-label={UI.clemStrip} bind:this={strip}>
       <span class="frame"><Clem expression="pondering" size={48} /></span>
       <p>{line}</p>
       <div class="buttons">
@@ -160,6 +165,8 @@
   }
   p {
     margin: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
     font-size: var(--text-clue);
     line-height: 1.45;
   }

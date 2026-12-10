@@ -96,6 +96,33 @@ describe("AskClem", () => {
     expect(screen.getByRole("button", { name: "Ask Clem" })).toHaveFocus();
   });
 
+  it("re-asking at level 3 announces the same line again", async () => {
+    const user = userEvent.setup();
+    const l3: HintView = { level: 3, speakers: [2], area: null, pos: 1, status: "innocent" };
+    setup(l3);
+    await user.click(screen.getByRole("button", { name: "Ask Clem" }));
+    await flush();
+    const line = hintLine3("Raj", "innocent", ["Kofi"]);
+    expect(live.text).toBe(line);
+    live.text = "";
+    await user.click(screen.getByRole("button", { name: "Ask Clem" }));
+    await flush();
+    expect(live.text).toBe(line);
+  });
+
+  it("Escape closes the strip once and does not reach other window handlers", async () => {
+    const user = userEvent.setup();
+    const { onclose } = setup(level2(null));
+    await user.click(screen.getByRole("button", { name: "Ask Clem" }));
+    screen.getByRole("button", { name: "Close" }).focus();
+    const other = vi.fn();
+    window.addEventListener("keydown", other);
+    await user.keyboard("{Escape}");
+    window.removeEventListener("keydown", other);
+    expect(onclose).toHaveBeenCalledTimes(1);
+    expect(other).not.toHaveBeenCalled();
+  });
+
   it("is not itself a live region", async () => {
     const user = userEvent.setup();
     const { container } = setup(level2(null));

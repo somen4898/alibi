@@ -46,6 +46,7 @@ export const UI = {
   nextHint: "Next hint",
   close: "Close",
   clues: "Clues",
+  clemStrip: "Clem",
   clemPointing: "Clem is pointing at this clue",
   about: (names: string[]) => `About: ${names.join(", ")}`,
   showAllClues: (n: number) => `Show all clues (${n})`,

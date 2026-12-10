@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/svelte";
+import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import ClueList from "../src/components/ClueList.svelte";
@@ -83,7 +83,31 @@ describe("ClueList", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
-    expect(within(screen.getByRole("list")).queryByText("Show all clues")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Show all clues (3)" })).toBeNull();
+    const fewer = screen.getByRole("button", { name: "Show fewer clues" });
+    expect(fewer).toHaveAttribute("aria-expanded", "true");
+    await user.click(fewer);
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
+  it("a selected clue with no scope has no description", () => {
+    setup({ selected: 1 });
+    const btn = screen.getByRole("button", { name: /Raj · lifeguard/ });
+    expect(btn).not.toHaveAttribute("aria-describedby");
+    expect(document.body).not.toHaveTextContent("About:");
+  });
+
+  it("clues that arrived while hidden do not animate when later expanded", async () => {
+    const user = userEvent.setup();
+    const extra = (n: number): ClueView => ({ speaker: n, text: `clue ${n}`, scope: [], logic: false });
+    const four = [extra(0), extra(1), extra(2), extra(3)];
+    const { rerender } = setup({ compact: true, clues: [extra(0)] });
+    await rerender({ clues: four });
+    await user.click(screen.getByRole("button", { name: "Show all clues (4)" }));
+    const rows = screen.getAllByRole("listitem");
+    expect(rows).toHaveLength(4);
+    expect(rows[1]).not.toHaveAttribute("data-fresh");
+    expect(rows[3]).toHaveAttribute("data-fresh", "true");
   });
 
   it("compact keeps a referenced clue visible", () => {
