@@ -11,6 +11,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "dev:lan": "HTTPS=1 vite --host",
+    "preview:lan": "npm run build && HTTPS=1 vite preview --host",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && npm --prefix ../engine run typecheck"
