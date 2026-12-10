@@ -27,6 +27,18 @@ describe("streak", () => {
       forgiven: ["2026-12-08"],
     });
   });
+  it("forgives yesterday when today is unsolved", () => {
+    expect(streak(book("2026-12-07", "2026-12-08"), "2026-12-10")).toEqual({
+      count: 2,
+      forgiven: ["2026-12-09"],
+    });
+  });
+  it("forgives across a year boundary", () => {
+    expect(streak(book("2026-12-30", "2027-01-01"), "2027-01-01")).toEqual({
+      count: 2,
+      forgiven: ["2026-12-31"],
+    });
+  });
   it("a second gap in the same month breaks it", () => {
     expect(streak(book("2026-12-03", "2026-12-05", "2026-12-07"), "2026-12-07")).toEqual({
       count: 2,
@@ -66,5 +78,8 @@ describe("warmupDate", () => {
   });
   it("is strictly before today", () => {
     expect(warmupDate("2026-12-14", "Hard", {})).toBe("2026-12-07");
+  });
+  it("is the Monday before a Tuesday-dated Hard day", () => {
+    expect(warmupDate("2026-12-15", "Hard", {})).toBe("2026-12-14");
   });
 });
