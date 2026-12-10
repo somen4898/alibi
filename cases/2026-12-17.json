@@ -1,24 +1,88 @@
 {
-  "answer": 242,
+  "answer": 7124,
   "clues": {
-    "0": {
-      "a": "neighbours:1",
-      "b": "neighbours:4",
+    "1": {
+      "a": "north",
+      "b": "neighbours:2",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
         0,
+        1,
         2,
         3,
-        5,
-        6,
+        4,
+        13
+      ],
+      "status": "innocent",
+      "text": "Count the honest people in the north-quay boats, then in Kofi's neighbours: it's a tie."
+    },
+    "2": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "If it's windy enough for a windbreak, it's windy enough to go home."
+    },
+    "3": {
+      "a": "neighbours:8",
+      "b": "north",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
         9
       ],
       "status": "guilty",
-      "text": "Count the fiddlers in Cerys's neighbours, then in Kai's neighbours: it's a tie."
+      "text": "Connie's neighbours and the north-quay boats have the same number of fiddlers."
     },
-    "1": {
-      "group": "front",
+    "4": {
+      "from": 6,
+      "kind": "between",
+      "line": "quay",
+      "n": 2,
+      "scope": [
+        7,
+        8
+      ],
+      "status": "guilty",
+      "text": "Walk the quay from the lighthouse to the lifeboat station and you'll pass exactly two fiddlers between Priya and Winnie. Don't count either of them.",
+      "to": 9
+    },
+    "5": {
+      "a": "neighbours:13",
+      "b": "neighbours:14",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        2,
+        10,
+        13,
+        14
+      ],
+      "status": "innocent",
+      "text": "Cerys's neighbours have fewer honest people than Vic's neighbours."
+    },
+    "6": {
+      "from": 2,
+      "kind": "between",
+      "line": "quay",
+      "n": 3,
+      "scope": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "status": "innocent",
+      "text": "Between Kofi and Tomasz, along the quay from the lighthouse to the lifeboat station, I count exactly three honest people, leaving those two out.",
+      "to": 7
+    },
+    "7": {
+      "group": "north",
       "kind": "memberOfCount",
       "n": 3,
       "person": 1,
@@ -27,36 +91,74 @@
         1,
         2,
         3,
-        4,
-        5
+        4
       ],
-      "status": "guilty",
-      "text": "Counting me, and I'm a fiddler, there are exactly three fiddlers among the front-row huts."
+      "status": "innocent",
+      "text": "Among the north-quay boats there are exactly three honest people, and Asha is one of them."
     },
-    "2": {
-      "a": "neighbours:2",
-      "b": "neighbours:8",
+    "8": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I've been coming here since I was knee-high to a whelk."
+    },
+    "9": {
+      "a": "role:shrimper",
+      "b": "role:donkey-handler",
       "kind": "compareGroups",
       "relation": "more",
       "scope": [
+        0,
         1,
+        2,
         3,
-        7,
-        9
+        4,
+        6,
+        9,
+        11,
+        13,
+        14
       ],
       "status": "guilty",
-      "text": "My neighbours have more fiddlers than Mabel's neighbours."
+      "text": "There are more fiddlers among the shrimpers than among the donkey handlers."
     },
-    "3": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Mind the seaweed. It's like glass when the tide's out."
-    },
-    "4": {
-      "a": "role:deckchair-attendant",
-      "b": "front",
+    "11": {
+      "a": "south",
+      "b": "neighbours:9",
       "kind": "compareGroups",
-      "relation": "fewer",
+      "relation": "same",
+      "scope": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "status": "innocent",
+      "text": "Just as many honest people among the south-quay boats as among Winnie's neighbours."
+    },
+    "13": {
+      "a": "north",
+      "b": "fishing",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        11,
+        13
+      ],
+      "status": "innocent",
+      "text": "Fewer honest people among the fishing boats than among the north-quay boats."
+    },
+    "14": {
+      "a": "wall",
+      "b": "north",
+      "kind": "compareGroups",
+      "relation": "same",
       "scope": [
         0,
         1,
@@ -65,62 +167,10 @@
         4,
         5,
         6,
-        8,
-        9
-      ],
-      "status": "guilty",
-      "text": "The deckchair attendants have fewer fiddlers than the front-row huts."
-    },
-    "5": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "Candyfloss for breakfast is allowed on holiday. I checked."
-    },
-    "7": {
-      "a": "neighbours:6",
-      "b": "neighbours:4",
-      "kind": "compareGroups",
-      "relation": "more",
-      "scope": [
-        1,
-        3,
-        5,
-        7,
-        9
-      ],
-      "status": "guilty",
-      "text": "Fewer fiddlers among Kai's neighbours than among Fergus's neighbours."
-    },
-    "8": {
-      "a": "neighbours:8",
-      "b": "neighbours:3",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        2,
-        3,
-        4,
-        7,
-        8,
-        9
-      ],
-      "status": "guilty",
-      "text": "Just as many fiddlers among my neighbours as among Ivy's neighbours."
-    },
-    "9": {
-      "group": "role:busker",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 7,
-      "scope": [
-        2,
-        3,
-        4,
-        5,
         7
       ],
       "status": "guilty",
-      "text": "Bronwen is one of exactly three fiddlers among the buskers."
+      "text": "The harbour-wall boats and the north-quay boats have the same number of fiddlers."
     }
   },
   "difficulty": {
@@ -129,66 +179,91 @@
       "level2Steps": 4,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 3,
-      "steps": 9
+      "onlyOneMoveSteps": 2,
+      "steps": 14
     }
   },
   "id": "2026-12-17",
-  "map": "beach-huts-10",
+  "map": "harbour-15",
   "people": [
     {
-      "name": "Zak",
+      "name": "Callum",
       "pos": 0,
-      "role": "deckchair-attendant"
+      "role": "donkey-handler"
     },
     {
-      "name": "Cerys",
+      "name": "Asha",
       "pos": 1,
-      "role": "deckchair-attendant"
+      "role": "donkey-handler"
     },
     {
-      "name": "Yasmin",
+      "name": "Kofi",
       "pos": 2,
-      "role": "busker"
+      "role": "shrimper"
     },
     {
-      "name": "Ivy",
+      "name": "Ruby",
       "pos": 3,
-      "role": "busker"
+      "role": "shrimper"
     },
     {
-      "name": "Kai",
+      "name": "Joyce",
       "pos": 4,
-      "role": "busker"
+      "role": "donkey-handler"
     },
     {
-      "name": "Raj",
+      "name": "Ursula",
       "pos": 5,
       "role": "busker"
     },
     {
-      "name": "Fergus",
+      "name": "Priya",
       "pos": 6,
-      "role": "deckchair-attendant"
+      "role": "shrimper"
     },
     {
-      "name": "Bronwen",
+      "name": "Tomasz",
       "pos": 7,
       "role": "busker"
     },
     {
-      "name": "Mabel",
+      "name": "Connie",
       "pos": 8,
-      "role": "deckchair-attendant"
+      "role": "busker"
     },
     {
-      "name": "Zainab",
+      "name": "Winnie",
       "pos": 9,
-      "role": "deckchair-attendant"
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Aled",
+      "pos": 10,
+      "role": "busker"
+    },
+    {
+      "name": "Pip",
+      "pos": 11,
+      "role": "shrimper"
+    },
+    {
+      "name": "Bea",
+      "pos": 12,
+      "role": "busker"
+    },
+    {
+      "name": "Cerys",
+      "pos": 13,
+      "role": "shrimper"
+    },
+    {
+      "name": "Vic",
+      "pos": 14,
+      "role": "donkey-handler"
     }
   ],
   "start": [
-    2
+    7
   ],
   "version": 1
 }

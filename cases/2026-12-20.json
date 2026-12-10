@@ -1,163 +1,308 @@
 {
-  "answer": 161,
+  "answer": 22852,
   "clues": {
-    "1": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I've had grit in my shoes since Easter."
-    },
-    "2": {
-      "a": "slipway-end",
-      "b": "neighbours:2",
-      "kind": "compareGroups",
-      "relation": "same",
-      "scope": [
-        0,
-        1,
-        3,
-        6,
-        7
-      ],
-      "status": "guilty",
-      "text": "Just as many fiddlers among the huts by the slipway as among my neighbours."
-    },
-    "3": {
-      "group": "striped",
-      "kind": "memberOfCount",
+    "0": {
+      "kind": "countNeighbours",
       "n": 2,
-      "person": 7,
+      "person": 4,
       "scope": [
-        0,
-        2,
-        4,
-        7,
-        9
-      ],
-      "status": "guilty",
-      "text": "Among the striped huts there are exactly two fiddlers, and Archie is one of them."
-    },
-    "4": {
-      "a": "neighbours:1",
-      "b": "role:donkey-handler",
-      "kind": "compareGroups",
-      "relation": "fewer",
-      "scope": [
-        0,
-        2,
         3,
-        5,
-        6,
-        8,
+        4,
         9
       ],
       "status": "innocent",
-      "text": "Ruby's neighbours have fewer honest people than the donkey handlers."
+      "text": "Ursula's neighbours? Exactly two honest people, I'd swear to it."
     },
-    "5": {
-      "a": "cafe-end",
-      "b": "neighbours:1",
-      "kind": "compareGroups",
-      "relation": "same",
+    "1": {
+      "from": 11,
+      "kind": "between",
+      "line": "prom-walk",
+      "n": 0,
       "scope": [
-        0,
-        2,
-        4,
-        5,
-        6,
-        9
+        12
       ],
-      "status": "guilty",
-      "text": "Just as many fiddlers among the huts by the café as among Ruby's neighbours."
+      "status": "innocent",
+      "text": "Walk the prom from the pier to the funfair and you'll pass no honest people between Bea and Lucas. Don't count either of them.",
+      "to": 13
     },
-    "7": {
-      "a": "cafe-end",
+    "2": {
+      "a": "neighbours:9",
       "b": "role:shrimper",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
-        1,
-        2,
         4,
-        5,
-        6,
-        7,
-        9
+        8,
+        12,
+        13,
+        17,
+        19
       ],
       "status": "guilty",
-      "text": "Just as many fiddlers among the huts by the café as among the shrimpers."
+      "text": "Count the fiddlers in Niamh's neighbours, then in the shrimpers: it's a tie."
+    },
+    "3": {
+      "group": "neighbours:8",
+      "kind": "countInGroup",
+      "n": 3,
+      "scope": [
+        7,
+        9,
+        13
+      ],
+      "status": "innocent",
+      "text": "There are exactly three honest people among Winnie's neighbours."
+    },
+    "5": {
+      "a": "neighbours:14",
+      "b": "neighbours:17",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        13,
+        15,
+        16,
+        18
+      ],
+      "status": "guilty",
+      "text": "Enid's neighbours and Tariq's neighbours have the same number of fiddlers."
+    },
+    "6": {
+      "a": "tram",
+      "b": "prom",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "status": "guilty",
+      "text": "More fiddlers among the spots on the prom than among the tram stops."
+    },
+    "7": {
+      "group": "neighbours:9",
+      "kind": "memberOfCount",
+      "n": 1,
+      "person": 8,
+      "scope": [
+        4,
+        8
+      ],
+      "status": "guilty",
+      "text": "There's just the one fiddler among Niamh's neighbours, and it's Winnie."
     },
     "8": {
+      "group": "neighbours:12",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 13,
+      "scope": [
+        0,
+        11,
+        13,
+        15
+      ],
+      "status": "innocent",
+      "text": "Counting Lucas, who's honest, there are exactly three honest people among Nadia's neighbours."
+    },
+    "9": {
+      "a": "neighbours:10",
+      "b": "neighbours:11",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        5,
+        10,
+        11,
+        12
+      ],
+      "status": "innocent",
+      "text": "There are fewer honest people among Deepak's neighbours than among Bea's neighbours."
+    },
+    "10": {
       "kind": "flavour",
       "scope": [],
-      "text": "The penny falls owe me a fortune."
+      "text": "If it's windy enough for a windbreak, it's windy enough to go home."
+    },
+    "11": {
+      "a": "prom",
+      "b": "role:lifeguard",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        0,
+        2,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18
+      ],
+      "status": "guilty",
+      "text": "There are more fiddlers among the spots on the prom than among the lifeguards."
+    },
+    "12": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Mind the seaweed. It's like glass when the tide's out."
+    },
+    "13": {
+      "group": "role:lifeguard",
+      "kind": "memberOfCount",
+      "n": 2,
+      "person": 6,
+      "scope": [
+        0,
+        2,
+        6,
+        10,
+        18
+      ],
+      "status": "guilty",
+      "text": "Counting Bronwen, who's a fiddler, there are exactly two fiddlers among the lifeguards."
+    },
+    "15": {
+      "a": "neighbours:0",
+      "b": "neighbours:12",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        1,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "status": "guilty",
+      "text": "Just as many fiddlers among Barney's neighbours as among Nadia's neighbours."
     }
   },
   "difficulty": {
     "label": "Fiendish",
     "metrics": {
-      "level2Steps": 3,
+      "level2Steps": 0,
       "level3Steps": 3,
       "maxLevel": 3,
       "onlyOneMoveSteps": 4,
-      "steps": 9
+      "steps": 19
     }
   },
   "id": "2026-12-20",
-  "map": "beach-huts-10",
+  "map": "seafront-20",
   "people": [
     {
-      "name": "Vic",
+      "name": "Barney",
       "pos": 0,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Jude",
+      "pos": 1,
       "role": "donkey-handler"
     },
     {
-      "name": "Ruby",
-      "pos": 1,
-      "role": "shrimper"
-    },
-    {
-      "name": "Shona",
+      "name": "Gus",
       "pos": 2,
-      "role": "shrimper"
+      "role": "lifeguard"
     },
     {
-      "name": "Callum",
+      "name": "Elsie",
       "pos": 3,
       "role": "donkey-handler"
     },
     {
-      "name": "Kofi",
+      "name": "Ursula",
       "pos": 4,
       "role": "shrimper"
     },
     {
-      "name": "Hamish",
+      "name": "Hugh",
       "pos": 5,
-      "role": "donkey-handler"
+      "role": "busker"
     },
     {
-      "name": "Jude",
+      "name": "Bronwen",
       "pos": 6,
-      "role": "shrimper"
+      "role": "lifeguard"
     },
     {
-      "name": "Archie",
+      "name": "Tilly",
       "pos": 7,
-      "role": "shrimper"
+      "role": "busker"
     },
     {
-      "name": "Rosa",
+      "name": "Winnie",
       "pos": 8,
-      "role": "donkey-handler"
+      "role": "busker"
     },
     {
-      "name": "Keisha",
+      "name": "Niamh",
       "pos": 9,
       "role": "donkey-handler"
+    },
+    {
+      "name": "Deepak",
+      "pos": 10,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Bea",
+      "pos": 11,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Nadia",
+      "pos": 12,
+      "role": "shrimper"
+    },
+    {
+      "name": "Lucas",
+      "pos": 13,
+      "role": "shrimper"
+    },
+    {
+      "name": "Enid",
+      "pos": 14,
+      "role": "busker"
+    },
+    {
+      "name": "Imran",
+      "pos": 15,
+      "role": "busker"
+    },
+    {
+      "name": "Kofi",
+      "pos": 16,
+      "role": "donkey-handler"
+    },
+    {
+      "name": "Tariq",
+      "pos": 17,
+      "role": "shrimper"
+    },
+    {
+      "name": "Shona",
+      "pos": 18,
+      "role": "lifeguard"
+    },
+    {
+      "name": "Rhys",
+      "pos": 19,
+      "role": "shrimper"
     }
   ],
   "start": [
-    3
+    8
   ],
   "version": 1
 }

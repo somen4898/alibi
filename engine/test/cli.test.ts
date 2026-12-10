@@ -72,6 +72,30 @@ describe("generate and check", () => {
   });
 });
 
+describe("generate --maps", () => {
+  it("picks each date's map from the weekday schedule", () => {
+    const out = mkdtempSync(join(tmpdir(), "alibi-cli-"));
+    const r = run("generate", "--from", "2026-12-14", "--days", "2", "--maps", "maps", "--out", out);
+    expect(r.code).toBe(0);
+    const map = (f: string) => JSON.parse(readFileSync(join(out, f), "utf8")).map;
+    expect(map("2026-12-14.json")).toBe("beach-huts-10");
+    expect(map("2026-12-15.json")).toBe("crazy-golf-12");
+  });
+
+  it("needs exactly one of --map and --maps", () => {
+    const base = ["generate", "--from", "2026-12-14", "--days", "1", "--out", "/tmp/alibi-unused"];
+    expect(run(...base, "--map", "maps/round-table-10.json", "--maps", "maps").code).toBe(2);
+    expect(run(...base).code).toBe(2);
+  });
+
+  it("fails clearly when a scheduled map is missing from the directory", () => {
+    const out = mkdtempSync(join(tmpdir(), "alibi-cli-"));
+    const r = run("generate", "--from", "2026-12-14", "--days", "1", "--maps", "test/fixtures/maps", "--out", out);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('unknown map "beach-huts-10"');
+  });
+});
+
 describe("usage errors", () => {
   it("unknown command exits 2 with usage on stderr", () => {
     const r = run("frobnicate");
@@ -103,6 +127,17 @@ describe("accept-map", () => {
     expect(lines.at(-1)).toMatch(/^rejected \d\/8/);
     expect(lines.some((l) => l.includes("FAIL"))).toBe(true);
   }, 300_000);
+
+  it("--max-ms rejects successes slower than the limit", () => {
+    const r = run("accept-map", "maps/beach-huts-10.json", "--weekday", "Mon", "--max-ms", "1");
+    expect(r.code).toBe(1);
+    expect(r.out.trim().split("\n").at(-1)).toMatch(/^rejected 8\/8, slowest \d+ms$/);
+  }, 300_000);
+
+  it("bad --max-ms exits 2", () => {
+    for (const v of ["abc", "0", "-5"])
+      expect(run("accept-map", "maps/beach-huts-10.json", "--weekday", "Mon", "--max-ms", v).code).toBe(2);
+  });
 
   it("bad weekday exits 2", () => {
     expect(run("accept-map", "maps/beach-huts-10.json", "--weekday", "Funday").code).toBe(2);

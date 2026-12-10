@@ -89,6 +89,27 @@ const MAP_WORDS: readonly string[] = [
   "dunroamin", "sea view", "limpet", "bide-a-wee", "sandy toes", "puffin", "shellsea",
   "wits' end", "nook", "low tide", "front-row", "back-row", "huts", "slipway", "café",
   "striped", "front", "back",
+  // crazy-golf-12
+  "lighthouse", "holes", "pirate-ship", "waterfall", "water", "course", "first", "tee", "last", "hole",
+  // pier-14
+  "pavilion", "bandstand", "arcade", "kiosks", "middle", "far", "shady-side", "sunny-side",
+  "pier-head", "pitches", "shady", "side", "turnstile", "sunny",
+  // harbour-15
+  "lighthouse", "lifeboat station", "north-quay", "boats", "south-quay", "harbour-wall",
+  "buoys", "harbour", "mouth", "fishing", "quay", "lifeboat", "station", "punt", "run",
+  "north", "south",
+  // funfair-16
+  "big wheel", "waltzer", "helter-skelter", "hook-a-duck", "gate", "rides", "sideshows", "food",
+  "stalls", "pitches", "big", "wheel", "midway", "bunting", "walk",
+  // promenade-18
+  "donkey stand", "deckchairs", "lifeguard tower", "sandcastle patch", "windbreaks", "rock pools",
+  "west shelter", "clock tower", "bandstand", "east shelter", "tram stop", "chippy", "rock shop",
+  "arcade", "bingo hall", "gift shop", "ice cream parlour", "b&b", "shopfronts", "spots", "prom",
+  "beach", "pitches", "west-end", "east-end", "pier", "end", "lido", "sand", "donkey", "stand",
+  "rock", "pools",
+  // seafront-20
+  "pier", "stalls", "beach", "pitches", "spots", "prom", "funfair", "rides", "tram", "stops",
+  "ferry", "landings", "gate", "end", "line",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [
@@ -106,3 +127,13 @@ export function findBanned(text: string, words: readonly string[]): string[] {
     new RegExp(`(?<![\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(text),
   );
 }
+
+export const SCHEDULE = {
+  Mon: "beach-huts-10",
+  Tue: "crazy-golf-12",
+  Wed: "pier-14",
+  Thu: "harbour-15",
+  Fri: "funfair-16",
+  Sat: "promenade-18",
+  Sun: "seafront-20",
+} as const;

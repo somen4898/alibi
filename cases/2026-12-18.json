@@ -1,149 +1,283 @@
 {
-  "answer": 459,
+  "answer": 53276,
   "clues": {
+    "0": {
+      "a": "neighbours:4",
+      "b": "neighbours:1",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        2,
+        3,
+        5,
+        12,
+        13
+      ],
+      "status": "guilty",
+      "text": "There are fewer fiddlers among Yasmin's neighbours than among Jas's neighbours."
+    },
+    "1": {
+      "a": "neighbours:11",
+      "b": "wheel",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        1,
+        4,
+        7,
+        10,
+        12
+      ],
+      "status": "guilty",
+      "text": "Just as many fiddlers among Marek's neighbours as among the pitches under the big wheel."
+    },
     "2": {
-      "a": "role:fortune-teller",
-      "b": "role:donkey-handler",
+      "kind": "flavour",
+      "scope": [],
+      "text": "I've lost my sunglasses. They're on my head, aren't they."
+    },
+    "4": {
+      "group": "role:busker",
+      "kind": "countInGroup",
+      "n": 2,
+      "scope": [
+        3,
+        4,
+        8,
+        9,
+        13
+      ],
+      "status": "guilty",
+      "text": "Among the buskers, I make it exactly two fiddlers."
+    },
+    "5": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I've had grit in my shoes since Easter."
+    },
+    "6": {
+      "a": "neighbours:7",
+      "b": "rides",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
         0,
         1,
-        2,
         3,
-        4,
         5,
         6,
         7,
         8,
-        9
+        9,
+        11,
+        13,
+        14
       ],
       "status": "guilty",
-      "text": "Count the fiddlers in the fortune tellers, then in the donkey handlers: it's a tie."
+      "text": "Winnie's neighbours and the rides have the same number of fiddlers."
     },
-    "4": {
+    "8": {
       "kind": "flavour",
       "scope": [],
-      "text": "I'm only here for the crabbing, really."
+      "text": "Kiss-me-quick hats are in again. Remember who told you."
     },
-    "5": {
-      "a": "back",
-      "b": "neighbours:7",
+    "9": {
+      "a": "food",
+      "b": "role:fortune-teller",
       "kind": "compareGroups",
-      "relation": "same",
+      "relation": "more",
       "scope": [
         2,
+        4,
+        5,
         6,
         7,
-        8,
-        9
+        10,
+        11,
+        15
+      ],
+      "status": "guilty",
+      "text": "Fewer fiddlers among the fortune tellers than among the food stalls."
+    },
+    "10": {
+      "a": "neighbours:14",
+      "b": "neighbours:12",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        1,
+        7,
+        11,
+        15
       ],
       "status": "innocent",
-      "text": "Count the honest people in the back-row huts, then in Archie's neighbours: it's a tie."
+      "text": "Ivy's neighbours have fewer honest people than Mabel's neighbours."
     },
-    "6": {
-      "a": "striped",
-      "b": "cafe-end",
+    "11": {
+      "a": "wheel",
+      "b": "neighbours:10",
       "kind": "compareGroups",
       "relation": "same",
       "scope": [
         0,
-        2,
+        1,
         4,
-        5,
         7,
-        9
+        9,
+        10,
+        11
       ],
       "status": "innocent",
-      "text": "The striped huts and the huts by the café have the same number of honest people."
+      "text": "Count the honest people in the pitches under the big wheel, then in Vic's neighbours: it's a tie."
     },
-    "7": {
-      "kind": "flavour",
-      "scope": [],
-      "text": "I'm on my break. I've been on my break for some time."
-    },
-    "8": {
-      "group": "role:donkey-handler",
-      "kind": "memberOfCount",
-      "n": 3,
-      "person": 6,
+    "12": {
+      "a": "neighbours:12",
+      "b": "neighbours:0",
+      "kind": "compareGroups",
+      "relation": "fewer",
       "scope": [
-        2,
+        1,
         4,
-        6,
         7,
-        8
+        10,
+        11
       ],
       "status": "guilty",
-      "text": "Among the donkey handlers there are exactly three fiddlers, and Gus is one of them."
+      "text": "My neighbours have fewer fiddlers than Eric's neighbours."
+    },
+    "13": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I've not sat down since breakfast."
+    },
+    "14": {
+      "group": "neighbours:0",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 10,
+      "scope": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "status": "innocent",
+      "text": "Counting Vic, who's honest, there are exactly three honest people among Eric's neighbours."
+    },
+    "15": {
+      "a": "neighbours:7",
+      "b": "neighbours:4",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        3,
+        5,
+        6,
+        8,
+        14
+      ],
+      "status": "guilty",
+      "text": "Winnie's neighbours and Yasmin's neighbours have the same number of fiddlers."
     }
   },
   "difficulty": {
     "label": "Hard",
     "metrics": {
-      "level2Steps": 4,
+      "level2Steps": 9,
       "level3Steps": 0,
       "maxLevel": 2,
-      "onlyOneMoveSteps": 3,
-      "steps": 9
+      "onlyOneMoveSteps": 8,
+      "steps": 15
     }
   },
   "id": "2026-12-18",
-  "map": "beach-huts-10",
+  "map": "funfair-16",
   "people": [
     {
-      "name": "Dolores",
+      "name": "Eric",
       "pos": 0,
-      "role": "fortune-teller"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Priya",
+      "name": "Jas",
       "pos": 1,
-      "role": "fortune-teller"
+      "role": "ice-cream-seller"
     },
     {
-      "name": "Cerys",
+      "name": "Harriet",
       "pos": 2,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Zainab",
-      "pos": 3,
       "role": "fortune-teller"
     },
     {
-      "name": "Bronwen",
-      "pos": 4,
-      "role": "donkey-handler"
+      "name": "Tariq",
+      "pos": 3,
+      "role": "busker"
     },
     {
-      "name": "Rhys",
+      "name": "Yasmin",
+      "pos": 4,
+      "role": "busker"
+    },
+    {
+      "name": "Flo",
       "pos": 5,
       "role": "fortune-teller"
     },
     {
-      "name": "Gus",
+      "name": "Imran",
       "pos": 6,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Archie",
-      "pos": 7,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Fatima",
-      "pos": 8,
-      "role": "donkey-handler"
-    },
-    {
-      "name": "Lil",
-      "pos": 9,
       "role": "fortune-teller"
+    },
+    {
+      "name": "Winnie",
+      "pos": 7,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Bronwen",
+      "pos": 8,
+      "role": "busker"
+    },
+    {
+      "name": "Priya",
+      "pos": 9,
+      "role": "busker"
+    },
+    {
+      "name": "Vic",
+      "pos": 10,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Marek",
+      "pos": 11,
+      "role": "fortune-teller"
+    },
+    {
+      "name": "Mabel",
+      "pos": 12,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Niamh",
+      "pos": 13,
+      "role": "busker"
+    },
+    {
+      "name": "Ivy",
+      "pos": 14,
+      "role": "ice-cream-seller"
+    },
+    {
+      "name": "Shona",
+      "pos": 15,
+      "role": "ice-cream-seller"
     }
   ],
   "start": [
-    8
+    14
   ],
   "version": 1
 }
