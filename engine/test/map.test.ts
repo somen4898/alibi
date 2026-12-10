@@ -138,6 +138,26 @@ describe("every shipped map file", () => {
   });
 });
 
+// Clue templates say "{group} have ...", so a group label's head noun must be plural.
+const headNounIsPlural = (label: string): boolean => {
+  const phrase = label.replace(/^the /, "").split(/ (?:by|near|at|in|on|from) /)[0]!;
+  return /s$/.test(phrase.trim().split(/\s+/).at(-1)!);
+};
+
+describe("group label grammar", () => {
+  it("rejects a singular head noun and accepts plural ones", () => {
+    expect(headNounIsPlural("the middle hut")).toBe(false);
+    expect(headNounIsPlural("the huts by the café")).toBe(true);
+    expect(headNounIsPlural("the front-row huts")).toBe(true);
+  });
+
+  it("every group label in every map file has a plural head noun", () => {
+    for (const raw of rawMaps())
+      for (const [key, label] of Object.entries(raw.groupLabels ?? {}))
+        expect(headNounIsPlural(label), `${raw.id}: ${key} -> "${label}"`).toBe(true);
+  });
+});
+
 describe("beach-huts-10", () => {
   const m = parseMap(load("../maps/beach-huts-10.json"));
 

@@ -5,7 +5,7 @@ import { fromJSON, toJSON, verifyCase } from "../src/case.ts";
 import { generateCase } from "../src/generate.ts";
 import { parseMap, validateMap } from "../src/map.ts";
 import type { MapDef } from "../src/map.ts";
-import { NAMES, ROLES } from "../src/whelk-bay.ts";
+import { FLAVOUR, NAMES, ROLES } from "../src/whelk-bay.ts";
 import { labelForWeekday } from "../src/rate.ts";
 
 const USAGE = `Usage:
@@ -78,6 +78,7 @@ function generate(argv: string[]): number {
       seed: date,
       names: NAMES,
       roles: ROLES.map((r) => r.id),
+      flavour: FLAVOUR,
       onAttempt: (n) => (attempts = n),
     });
     writeFileSync(join(values.out, `${date}.json`), toJSON(c) + "\n");
