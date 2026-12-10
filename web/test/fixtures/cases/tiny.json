@@ -1,0 +1,21 @@
+{
+  "id": "tiny",
+  "version": 1,
+  "map": "tiny-3",
+  "people": [
+    { "pos": 0, "name": "Pearl", "role": "busker" },
+    { "pos": 1, "name": "Raj", "role": "shrimper" },
+    { "pos": 2, "name": "Ivy", "role": "busker" }
+  ],
+  "start": [0],
+  "answer": 2,
+  "clues": {
+    "0": { "kind": "countNeighbours", "person": 0, "status": "guilty", "n": 1, "scope": [0, 1], "text": "My neighbours? Exactly one fiddler, I'd swear to it." },
+    "1": { "kind": "countNeighbours", "person": 1, "status": "guilty", "n": 0, "scope": [0, 1, 2], "text": "Among my neighbours there are no fiddlers." },
+    "2": { "kind": "flavour", "scope": [], "text": "Sun's out, flask's out." }
+  },
+  "difficulty": {
+    "label": "Easy",
+    "metrics": { "steps": 2, "maxLevel": 1, "level2Steps": 0, "level3Steps": 0, "onlyOneMoveSteps": 2 }
+  }
+}
