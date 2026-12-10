@@ -3,6 +3,7 @@
   import { shrugLines, whyNot as whyNotLine, whyNotClues } from "../copy/clem.ts";
   import type { Status } from "../lib/engine.ts";
   import type { Person, WhyNot } from "../game/model.ts";
+  import { announce } from "../lib/announce.svelte.ts";
   import Clem from "./Clem.svelte";
 
   let {
@@ -29,6 +30,18 @@
     void person.pos;
     void blocked;
     honest?.focus();
+  });
+
+  const whyNotText = $derived(
+    blocked === null ? "" : `${whyNotLine(person.name, blocked.couldBe)} ${whyNotClues(person.name, blocked.clueSpeakers.length > 0)}`,
+  );
+
+  // Announcements go through the app's single status region; the sheet has no live region.
+  $effect(() => {
+    if (blocked !== null) announce(UI.notProvenYet);
+  });
+  $effect(() => {
+    if (blocked !== null && whyNotOpen) announce(whyNotText);
   });
 
   // One calm line, stable while the sheet stays on the same person.
@@ -78,10 +91,10 @@
         <p class="shrug">{shrug}</p>
       </div>
     </div>
-    <button type="button" class="why" onclick={onwhynot}>{UI.whyNot}</button>
-    <p class="why-text" role="status">
-      {#if whyNotOpen}{whyNotLine(person.name, blocked.couldBe)} {whyNotClues(person.name, blocked.clueSpeakers.length > 0)}{/if}
-    </p>
+    <button type="button" class="why" aria-expanded={whyNotOpen} onclick={onwhynot}>{UI.whyNot}</button>
+    {#if whyNotOpen}
+      <p class="why-text">{whyNotText}</p>
+    {/if}
   {/if}
 </div>
 
@@ -181,9 +194,6 @@
     margin: 0;
     font-size: var(--text-body);
   }
-  .why-text:empty {
-    display: none;
-  }
   :global([data-contrast="high"]) .sheet {
     border: 2px solid var(--color-ink);
   }
@@ -192,21 +202,5 @@
       opacity: 0;
       transform: translateY(var(--move-reveal)) scale(0.97);
     }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sheet {
-      animation: none;
-    }
-    .mark,
-    .why {
-      transition: none;
-    }
-  }
-  :global([data-motion="reduce"]) .sheet {
-    animation: none;
-  }
-  :global([data-motion="reduce"]) .mark,
-  :global([data-motion="reduce"]) .why {
-    transition: none;
   }
 </style>

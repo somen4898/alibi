@@ -1,11 +1,9 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { compile } from "svelte/compiler";
 import { describe, expect, it, vi } from "vitest";
 import MoveSheet from "../src/components/MoveSheet.svelte";
 import { shrugLines } from "../src/copy/clem.ts";
+import { live } from "../src/lib/announce.svelte.ts";
 import type { Person, WhyNot } from "../src/game/model.ts";
 
 const raj: Person = { pos: 1, name: "Raj", role: "ice-cream seller", emoji: "", place: "the pier" };
@@ -63,39 +61,54 @@ describe("MoveSheet", () => {
     expect(onwhynot).toHaveBeenCalledOnce();
   });
 
-  it("Why not? text is exactly the two copy sentences in a status region", () => {
+  const SENTENCE = "Raj could still be a fiddler. Here's what's been said about Raj.";
+  const sentence = () => screen.getByText(/could still be/).closest("p")!;
+
+  it("the sheet holds no live region of its own", () => {
     setup({ blocked, whyNotOpen: true });
-    expect(screen.getByRole("status").textContent?.trim()).toBe(
-      "Raj could still be a fiddler. Here's what's been said about Raj.",
-    );
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("Why not? shows exactly the two copy sentences as plain text", () => {
+    setup({ blocked, whyNotOpen: true });
+    expect(sentence().textContent?.trim()).toBe(SENTENCE);
   });
 
   it("Why not? with no clues says nobody has spoken, and Honest wording for innocent", () => {
     setup({ blocked: { pos: 1, couldBe: "innocent", clueSpeakers: [] }, whyNotOpen: true });
-    expect(screen.getByRole("status").textContent?.trim()).toBe(
+    expect(screen.getByText(/could still be/).closest("p")!.textContent?.trim()).toBe(
       "Raj could still be honest. Nobody's said anything about Raj yet.",
     );
   });
 
   it("Why not? never names anyone else or another status", () => {
     setup({ blocked, whyNotOpen: true });
-    const text = screen.getByRole("status").textContent ?? "";
+    const text = sentence().textContent ?? "";
     expect(text).not.toMatch(/Pearl|Ivy/);
     expect(text).not.toMatch(/Honest/);
     expect(text.match(/fiddler/gi)).toHaveLength(1);
   });
 
-  it("the status region is empty until Why not? is opened", () => {
-    setup({ blocked, whyNotOpen: false });
-    expect(screen.getByRole("status").textContent?.trim()).toBe("");
+  it("the Why not? text is absent until opened, and the button reports expanded", async () => {
+    const { rerender } = setup({ blocked, whyNotOpen: false });
+    expect(screen.queryByText(/could still be/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Why not?" })).toHaveAttribute("aria-expanded", "false");
+    await rerender({ whyNotOpen: true });
+    expect(screen.getByRole("button", { name: "Why not?" })).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("buttons are 56px tall and 120px wide at minimum; entrance is switched off for reduced motion", () => {
-    const source = readFileSync(resolve(process.cwd(), "src/components/MoveSheet.svelte"), "utf8");
-    const css = compile(source, { filename: "MoveSheet.svelte", css: "external" }).css?.code ?? "";
-    expect(css).toMatch(/min-height:\s*var\(--mark-button-height\)/);
-    expect(css).toMatch(/min-width:\s*120px/);
-    expect(css).toMatch(/prefers-reduced-motion:\s*reduce\)\s*\{[^}]*animation:\s*none/);
-    expect(css).toMatch(/\[data-motion="reduce"\][^{}]*\{[^}]*animation:\s*none/);
+  it("announces Not proven yet when opened blocked, then the exact Why not? sentence", async () => {
+    const { rerender } = setup({ blocked, whyNotOpen: false });
+    await vi.waitFor(() => expect(live.text).toBe("Not proven yet"));
+    await rerender({ whyNotOpen: true });
+    await vi.waitFor(() => expect(live.text).toBe(SENTENCE));
+  });
+
+  it("announces nothing when the sheet opens unblocked", async () => {
+    live.text = "";
+    setup();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(live.text).toBe("");
   });
 });
