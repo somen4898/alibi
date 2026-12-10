@@ -1,0 +1,318 @@
+{
+  "answer": 147054,
+  "clues": {
+    "0": {
+      "group": "neighbours:1",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 2,
+      "scope": [
+        0,
+        2,
+        4,
+        5,
+        6
+      ],
+      "status": "guilty",
+      "text": "Jonas belongs to Rosa's neighbours and is guilty; in all, exactly three guilty people are in that group, Jonas included."
+    },
+    "2": {
+      "a": "neighbours:9",
+      "b": "role:maid",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "status": "guilty",
+      "text": "Bram's neighbours and the maids hold the same number of guilty people."
+    },
+    "3": {
+      "a": "neighbours:15",
+      "b": "neighbours:1",
+      "kind": "compareGroups",
+      "relation": "fewer",
+      "scope": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        10,
+        11,
+        14,
+        18,
+        19
+      ],
+      "status": "guilty",
+      "text": "Among Rosa's neighbours you will find more guilty people than among Ada's neighbours."
+    },
+    "4": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Nobody ever listens to me at these dinners."
+    },
+    "8": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I have never liked that grandfather clock."
+    },
+    "9": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "My shoes still pinch from the dancing."
+    },
+    "10": {
+      "group": "corners",
+      "kind": "memberOfCount",
+      "n": 3,
+      "person": 0,
+      "scope": [
+        0,
+        3,
+        16,
+        19
+      ],
+      "status": "innocent",
+      "text": "Moses is innocent, and across corners there are exactly three innocent people in total, counting Moses."
+    },
+    "11": {
+      "a": "row 5",
+      "b": "role:driver",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        3,
+        5,
+        10,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "status": "innocent",
+      "text": "Among the drivers you will find fewer innocent people than among row 5."
+    },
+    "12": {
+      "group": "edges",
+      "kind": "memberOfCount",
+      "n": 6,
+      "person": 12,
+      "scope": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "status": "guilty",
+      "text": "Sid belongs to edges and is guilty; in all, exactly six guilty people are in that group, Sid included."
+    },
+    "14": {
+      "a": "neighbours:4",
+      "b": "row 2",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "innocent",
+      "text": "There are just as many innocent people among Uma's neighbours as among row 2."
+    },
+    "15": {
+      "a": "neighbours:5",
+      "b": "row 4",
+      "kind": "compareGroups",
+      "relation": "more",
+      "scope": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "status": "innocent",
+      "text": "Among row 4 you will find fewer innocent people than among Vic's neighbours."
+    },
+    "17": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "Nobody ever listens to me at these dinners."
+    },
+    "18": {
+      "a": "neighbours:0",
+      "b": "neighbours:11",
+      "kind": "compareGroups",
+      "relation": "same",
+      "scope": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        14,
+        15
+      ],
+      "status": "guilty",
+      "text": "Count the guilty people in Moses's neighbours and in Nell's neighbours; the two counts match."
+    },
+    "19": {
+      "kind": "flavour",
+      "scope": [],
+      "text": "I only came for the soup."
+    }
+  },
+  "difficulty": {
+    "label": "Hard",
+    "metrics": {
+      "level2Steps": 10,
+      "level3Steps": 0,
+      "maxLevel": 2,
+      "onlyOneMoveSteps": 5,
+      "steps": 19
+    }
+  },
+  "id": "2026-12-18",
+  "map": "rect-5x4",
+  "people": [
+    {
+      "name": "Moses",
+      "pos": 0,
+      "role": "butler"
+    },
+    {
+      "name": "Rosa",
+      "pos": 1,
+      "role": "clerk"
+    },
+    {
+      "name": "Jonas",
+      "pos": 2,
+      "role": "maid"
+    },
+    {
+      "name": "Owen",
+      "pos": 3,
+      "role": "driver"
+    },
+    {
+      "name": "Uma",
+      "pos": 4,
+      "role": "clerk"
+    },
+    {
+      "name": "Vic",
+      "pos": 5,
+      "role": "driver"
+    },
+    {
+      "name": "Cyril",
+      "pos": 6,
+      "role": "clerk"
+    },
+    {
+      "name": "Dora",
+      "pos": 7,
+      "role": "butler"
+    },
+    {
+      "name": "Edith",
+      "pos": 8,
+      "role": "butler"
+    },
+    {
+      "name": "Bram",
+      "pos": 9,
+      "role": "maid"
+    },
+    {
+      "name": "Cleo",
+      "pos": 10,
+      "role": "driver"
+    },
+    {
+      "name": "Nell",
+      "pos": 11,
+      "role": "maid"
+    },
+    {
+      "name": "Sid",
+      "pos": 12,
+      "role": "maid"
+    },
+    {
+      "name": "Lena",
+      "pos": 13,
+      "role": "maid"
+    },
+    {
+      "name": "Quinn",
+      "pos": 14,
+      "role": "driver"
+    },
+    {
+      "name": "Ada",
+      "pos": 15,
+      "role": "clerk"
+    },
+    {
+      "name": "Gwen",
+      "pos": 16,
+      "role": "clerk"
+    },
+    {
+      "name": "Bea",
+      "pos": 17,
+      "role": "driver"
+    },
+    {
+      "name": "Zara",
+      "pos": 18,
+      "role": "butler"
+    },
+    {
+      "name": "Yusuf",
+      "pos": 19,
+      "role": "butler"
+    }
+  ],
+  "start": [
+    10
+  ],
+  "version": 1
+}
