@@ -1,6 +1,6 @@
 <script lang="ts">
   import { UI } from "../copy/ui.ts";
-  import { BOARD_MIN_HEIGHT, TOKEN_R, layoutBoard } from "../game/boardLayout.ts";
+  import { ARROWS, BOARD_MIN_HEIGHT, TOKEN_R, arrowTarget, edgeTarget, layoutBoard } from "../game/boardLayout.ts";
   import type { Game } from "../game/model.ts";
   import { VOCAB, type Status } from "../lib/engine.ts";
 
@@ -33,54 +33,34 @@
     }),
   );
   // Roving tabindex: the board is one tab stop, on the last focused person, else the selected one, else the first.
-  const tabStop = $derived(current ?? selected ?? game.people[0]?.pos ?? null);
+  const isPerson = (pos: number | null): pos is number => pos !== null && game.people.some((p) => p.pos === pos);
+  const tabStop = $derived(isPerson(current) ? current : isPerson(selected) ? selected : (game.people[0]?.pos ?? null));
+  $effect(() => {
+    void game;
+    current = null;
+  });
   const personAt = (pos: number) => game.people.find((p) => p.pos === pos);
   const reduceMotion = () => document.documentElement.dataset["motion"] === "reduce";
 
-  const DIRECTIONS: Record<string, [number, number]> = {
-    ArrowUp: [0, -1],
-    ArrowDown: [0, 1],
-    ArrowLeft: [-1, 0],
-    ArrowRight: [1, 0],
-  };
-
-  /** Linked neighbour that best matches the key; else the nearest person within 60 degrees of it. */
-  function neighbourToward(from: number, key: string): number | null {
-    const dir = DIRECTIONS[key]!;
-    const a = layout.tokens[from]!;
-    const cosine = (to: number): number => {
-      const b = layout.tokens[to]!;
-      const d = Math.hypot(b.cx - a.cx, b.cy - a.cy);
-      return d === 0 ? -1 : ((b.cx - a.cx) * dir[0] + (b.cy - a.cy) * dir[1]) / d;
-    };
-    const linked = game.map.links.flatMap(([p, q]) => (p === from ? [q] : q === from ? [p] : []));
-    const inCone = (to: number) => cosine(to) >= 0.5;
-    const best = linked.filter(inCone).sort((x, y) => cosine(y) - cosine(x))[0];
-    if (best !== undefined) return best;
-    const dist = (to: number) => Math.hypot(layout.tokens[to]!.cx - a.cx, layout.tokens[to]!.cy - a.cy);
-    const others = layout.tokens.map((_, i) => i).filter((i) => i !== from && inCone(i));
-    return others.sort((x, y) => dist(x) - dist(y))[0] ?? null;
-  }
-
   function onkeydown(e: KeyboardEvent, pos: number) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key in DIRECTIONS) {
+    const isArrow = (ARROWS as readonly string[]).includes(e.key);
+    if (isArrow || e.key === "Home" || e.key === "End") {
       e.preventDefault();
-      const to = neighbourToward(pos, e.key);
+      const to = isArrow ? arrowTarget(layout.tokens, game.map.links, pos, e.key) : edgeTarget(layout.tokens, e.key);
       if (to !== null) box?.querySelector<SVGGElement>(`[data-pos="${to}"]`)?.focus();
       return;
     }
-    if (e.repeat) {
-      if (["h", "f", "?", "Enter", " "].includes(e.key.toLowerCase())) e.preventDefault();
-      return;
-    }
-    const k = e.key.toLowerCase();
-    if (k === "h") onmark(pos, "innocent");
-    else if (k === "f") onmark(pos, "guilty");
-    else if (e.key === "?") onhint();
-    else if (e.key === "Enter" || e.key === " ") onselect(pos);
-    else return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const action =
+      k === "h" ? () => onmark(pos, "innocent")
+      : k === "f" ? () => onmark(pos, "guilty")
+      : k === "?" ? () => onhint()
+      : k === "Enter" || k === " " ? () => onselect(pos)
+      : null;
+    if (action === null) return;
     e.preventDefault();
+    if (!e.repeat) action();
   }
 
   function onfocus(e: FocusEvent, pos: number) {

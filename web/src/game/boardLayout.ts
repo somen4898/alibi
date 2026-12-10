@@ -140,3 +140,45 @@ export function layoutBoard(input: { points: { x: number; y: number }[]; names: 
   }
   return { width: W, height: result.H, seaHeight: SEA_HEIGHT, tokens: result.tokens, scrolls: result.H > avail, scrollsX: W > input.width, ok: result.ok };
 }
+
+export const ARROWS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"] as const;
+const DIRECTIONS: Record<string, [number, number]> = {
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+};
+type Spot = { cx: number; cy: number };
+
+/**
+ * Where an arrow key goes from `from`: the linked neighbour that best matches the direction (within 60 degrees),
+ * else the nearest person within 60 degrees, else the nearest person anywhere in that half-plane.
+ */
+export function arrowTarget(
+  spots: readonly Spot[],
+  links: readonly (readonly [number, number])[],
+  from: number,
+  key: string,
+): number | null {
+  const dir = DIRECTIONS[key];
+  const a = spots[from];
+  if (!dir || !a) return null;
+  const dist = (to: number) => Math.hypot(spots[to]!.cx - a.cx, spots[to]!.cy - a.cy);
+  const cosine = (to: number) => {
+    const d = dist(to);
+    return d === 0 ? -1 : ((spots[to]!.cx - a.cx) * dir[0] + (spots[to]!.cy - a.cy) * dir[1]) / d;
+  };
+  const nearest = (ids: number[]) => ids.sort((x, y) => dist(x) - dist(y))[0] ?? null;
+  const others = spots.map((_, i) => i).filter((i) => i !== from);
+  const linked = links.flatMap(([p, q]) => (p === from ? [q] : q === from ? [p] : []));
+  const best = linked.filter((i) => cosine(i) >= 0.5).sort((x, y) => cosine(y) - cosine(x))[0];
+  if (best !== undefined) return best;
+  return nearest(others.filter((i) => cosine(i) >= 0.5)) ?? nearest(others.filter((i) => cosine(i) > 0));
+}
+
+/** First (Home) or last (End) person in reading order: top row first, left to right. */
+export function edgeTarget(spots: readonly Spot[], key: string): number | null {
+  if (spots.length === 0) return null;
+  const order = spots.map((_, i) => i).sort((x, y) => spots[x]!.cy - spots[y]!.cy || spots[x]!.cx - spots[y]!.cx);
+  return key === "Home" ? order[0]! : order[order.length - 1]!;
+}

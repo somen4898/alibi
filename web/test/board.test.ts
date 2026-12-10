@@ -140,7 +140,10 @@ describe("Board", () => {
   it("ignores auto-repeat for H, F, Enter and Space", async () => {
     const { onmark, onselect } = setup();
     const raj = screen.getByRole("button", { name: /^Raj/ });
-    for (const key of ["h", "f", "Enter", " "]) await fireEvent.keyDown(raj, { key, repeat: true });
+    for (const key of ["h", "f", "?", "Enter", " "]) {
+      const notPrevented = await fireEvent.keyDown(raj, { key, repeat: true });
+      expect(notPrevented, `repeat of ${JSON.stringify(key)} should be preventDefault-ed`).toBe(false);
+    }
     expect(onmark).not.toHaveBeenCalled();
     expect(onselect).not.toHaveBeenCalled();
   });
@@ -151,10 +154,33 @@ describe("Board", () => {
     const defined = new Set([...block.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
     const src = readFileSync(join(here, "../src/components/Board.svelte"), "utf8");
     const used = [...src.matchAll(/var\((--[a-z0-9-]+)(\s*,)?/g)];
+    // Switch this guard to src/app.css once the shell lands (it is the source of truth for the tokens).
+    expect(defined.has("--board-min-height")).toBe(true);
+    expect(defined.has("--z-board")).toBe(true);
     expect(used.length).toBeGreaterThan(5);
     for (const m of used) {
       expect(defined.has(m[1]!), `${m[1]} is not a DESIGN.md token`).toBe(true);
       expect(m[2], `${m[1]} has a fallback`).toBeUndefined();
     }
+  });
+
+  it("keeps exactly one tab stop when the game changes under a stale focus", async () => {
+    const { user, view } = setup();
+    screen.getByRole("button", { name: /^Ivy/ }).focus();
+    await user.keyboard("{ArrowLeft}{ArrowRight}");
+    const smaller: Game = { ...g, id: "other", people: g.people.filter((p) => p.pos !== 2) };
+    await view.rerender({ game: smaller });
+    const stops = screen.getAllByRole("button").filter((b) => b.getAttribute("tabindex") === "0");
+    expect(stops).toHaveLength(1);
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+  });
+
+  it("Home and End focus the first and last person", async () => {
+    const { user } = setup();
+    screen.getByRole("button", { name: /^Raj/ }).focus();
+    await user.keyboard("{End}");
+    expect(screen.getByRole("button", { name: /^Ivy/ })).toHaveFocus();
+    await user.keyboard("{Home}");
+    expect(screen.getByRole("button", { name: /^Pearl/ })).toHaveFocus();
   });
 });

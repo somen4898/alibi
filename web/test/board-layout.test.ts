@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { boardHeightFor, layoutBoard, type Rect } from "../src/game/boardLayout.ts";
+import { ARROWS, arrowTarget, boardHeightFor, edgeTarget, layoutBoard, type Rect } from "../src/game/boardLayout.ts";
 import { parseMap } from "../src/lib/engine.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -120,5 +120,44 @@ describe("layout coordinates", () => {
   it("leaves a sea band above the first row", () => {
     const L = layoutBoard({ points: [{ x: 0, y: 0 }, { x: 1, y: 0 }], names: ["A", "B"], width: 390, height: 360 });
     expect(L.tokens[0]!.cy - 22).toBeGreaterThanOrEqual(L.seaHeight);
+  });
+});
+
+describe("keyboard reachability", () => {
+  for (const { file, map } of maps) {
+    for (const width of [320, 390]) {
+      it(`${file} at ${width}: arrow keys from the first person reach everyone`, () => {
+        const L = layoutBoard({
+          points: map.layout,
+          names: map.layout.map(() => WORST_NAME),
+          width,
+          height: boardHeightFor(664),
+        });
+        const seen = new Set<number>([0]);
+        const queue = [0];
+        while (queue.length > 0) {
+          const from = queue.shift()!;
+          for (const key of ARROWS) {
+            const to = arrowTarget(L.tokens, map.links, from, key);
+            if (to !== null && !seen.has(to)) {
+              seen.add(to);
+              queue.push(to);
+            }
+          }
+        }
+        expect([...seen].sort((a, b) => a - b)).toEqual(map.layout.map((_, i) => i));
+      });
+    }
+  }
+
+  it("Home and End go to the first and last person in reading order", () => {
+    const L = layoutBoard({
+      points: [{ x: 1, y: 1 }, { x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }],
+      names: ["A", "B", "C", "D"],
+      width: 390,
+      height: 360,
+    });
+    expect(edgeTarget(L.tokens, "Home")).toBe(1);
+    expect(edgeTarget(L.tokens, "End")).toBe(0);
   });
 });
