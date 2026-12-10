@@ -9,8 +9,8 @@ Research pass by `web-effects-library` (2026-12-10), for app UI (Operate mode): 
    - Borrow: a strong horizon. Sea as a flat band at the top of the board, sand below.
    - Don't copy: any poster composition, figure, lettering or the LNER wordmark. No faux-vintage grain, distressing or sepia.
 2. **Refero Styles: Steep, "serif analytics on warm paper"** — [styles.refero.design/style/75fdb89f…](https://styles.refero.design/style/75fdb89f-ca64-41b3-af36-7a78bd09448e)
-   - Borrow: a warm, near-flat canvas with **one** rationed warm accent; content surfaces stay flat, only floating things (the move sheet) get elevation; hairline borders.
-   - Don't copy: its near-monochrome palette (ours is sand, sea and coral), pill-everything buttons, editorial display sizes (a phone game has no 90px headings).
+   - Borrow: a warm, near-flat canvas with **one** rationed warm accent; content surfaces stay flat, only floating things (the move sheet) get elevation.
+   - Don't copy: its hairline borders (our surfaces are borderless and control boundaries are 2px; DESIGN.md), its near-monochrome palette (ours is sand, sea and coral), pill-everything buttons, editorial display sizes (a phone game has no 90px headings).
 3. **Refero Styles: Notion, "warm paper notebook"** — [styles.refero.design/style/2bf4c61f…](https://styles.refero.design/style/2bf4c61f-de10-4614-ba1b-20c0453bd2a9)
    - Borrow: colour as punctuation, not decoration; text hierarchy by weight and alpha of one ink; 4px spacing base; 200ms ease for state changes, with springier character motion reserved for the mascot only.
    - Don't copy: its decorative character doodles (Clem is the only character mark and he carries meaning), its blue CTA.
