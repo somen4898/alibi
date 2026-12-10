@@ -6,7 +6,7 @@ import { compileClue } from "../src/clue.ts";
 import { generateCase } from "../src/generate.ts";
 import type { GenerateOptions } from "../src/generate.ts";
 import { parseMap } from "../src/map.ts";
-import { PLACEHOLDER_NAMES, PLACEHOLDER_ROLES } from "../src/placeholder-cast.ts";
+import { NAMES, ROLES } from "../src/whelk-bay.ts";
 import { replay } from "../src/rate.ts";
 import type { Label } from "../src/rate.ts";
 
@@ -21,15 +21,8 @@ const options = (map: typeof rect, target: Label, seed = "t"): GenerateOptions =
   map,
   target,
   seed,
-  names: PLACEHOLDER_NAMES,
-  roles: PLACEHOLDER_ROLES,
-});
-
-describe("placeholder cast", () => {
-  it("has 30 distinct names and 6 distinct roles", () => {
-    expect(new Set(PLACEHOLDER_NAMES).size).toBe(30);
-    expect(new Set(PLACEHOLDER_ROLES).size).toBe(6);
-  });
+  names: NAMES,
+  roles: ROLES.map((r) => r.id),
 });
 
 describe("generateCase", () => {

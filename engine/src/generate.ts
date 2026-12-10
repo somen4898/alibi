@@ -19,8 +19,8 @@ export type GenerateOptions = {
   map: MapDef;
   target: Label;
   seed: string;
-  names: string[];
-  roles: string[];
+  names: readonly string[];
+  roles: readonly string[];
   maxAttempts?: number;
   /** Called with the 1-based attempt number before each attempt. */
   onAttempt?: (n: number) => void;

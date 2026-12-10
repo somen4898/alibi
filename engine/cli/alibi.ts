@@ -5,7 +5,7 @@ import { fromJSON, toJSON, verifyCase } from "../src/case.ts";
 import { generateCase } from "../src/generate.ts";
 import { parseMap, validateMap } from "../src/map.ts";
 import type { MapDef } from "../src/map.ts";
-import { PLACEHOLDER_NAMES, PLACEHOLDER_ROLES } from "../src/placeholder-cast.ts";
+import { NAMES, ROLES } from "../src/whelk-bay.ts";
 import { labelForWeekday } from "../src/rate.ts";
 
 const USAGE = `Usage:
@@ -76,8 +76,8 @@ function generate(argv: string[]): number {
       map,
       target,
       seed: date,
-      names: PLACEHOLDER_NAMES,
-      roles: PLACEHOLDER_ROLES,
+      names: NAMES,
+      roles: ROLES.map((r) => r.id),
       onAttempt: (n) => (attempts = n),
     });
     writeFileSync(join(values.out, `${date}.json`), toJSON(c) + "\n");
