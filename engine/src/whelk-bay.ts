@@ -107,6 +107,9 @@ const MAP_WORDS: readonly string[] = [
   "arcade", "bingo hall", "gift shop", "ice cream parlour", "b&b", "shopfronts", "spots", "prom",
   "beach", "pitches", "west-end", "east-end", "pier", "end", "lido", "sand", "donkey", "stand",
   "rock", "pools",
+  // seafront-20
+  "pier", "stalls", "beach", "pitches", "spots", "prom", "funfair", "rides", "tram", "stops",
+  "ferry", "landings", "gate", "end", "line",
 ];
 
 export const BANNED_IN_FLAVOUR: readonly string[] = [

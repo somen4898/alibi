@@ -12,7 +12,7 @@ const USAGE = `Usage:
   node cli/alibi.ts check-map <map.json>
   node cli/alibi.ts check <case.json> --maps <dir>
   node cli/alibi.ts generate --from <YYYY-MM-DD> --days <n> --map <map.json> --out <dir>
-  node cli/alibi.ts accept-map <map.json> --weekday <Mon|Tue|Wed|Thu|Fri|Sat|Sun>`;
+  node cli/alibi.ts accept-map <map.json> --weekday <Mon|Tue|Wed|Thu|Fri|Sat|Sun> [--max-ms <n>]`;
 
 class UsageError extends Error {}
 
@@ -97,8 +97,10 @@ function acceptMap(argv: string[]): number {
   const { positionals, values } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { weekday: { type: "string" } },
+    options: { weekday: { type: "string" }, "max-ms": { type: "string" } },
   });
+  const maxMs = values["max-ms"] === undefined ? 30_000 : Number(values["max-ms"]);
+  if (!(maxMs > 0)) throw new UsageError("--max-ms must be a positive number");
   const weekday = WEEKDAYS.indexOf(values.weekday ?? "");
   if (positionals.length !== 1 || weekday < 0)
     throw new UsageError("accept-map needs <map.json> and --weekday <Mon|Tue|Wed|Thu|Fri|Sat|Sun>");
@@ -124,7 +126,7 @@ function acceptMap(argv: string[]): number {
     console.log(`${date} ${opts.target} ${ok ? attempts : "FAIL"} ${ms}ms`);
     if (ok) {
       accepted++;
-      if (ms >= 30_000) allFast = false;
+      if (ms >= maxMs) allFast = false;
     }
     slowest = Math.max(slowest, ms);
   }
